@@ -112,6 +112,8 @@ const FJ = {
   'fj-mono-r': F('Monochrome + R', mono({ contrast: 0.16, mixer: MIXERS.red })),
   'fj-mono-g': F('Monochrome + G', mono({ contrast: 0.08, mixer: MIXERS.green })),
   'fj-sepia': F('Sepia', mono({ toning: SEPIA, contrast: 0.02 })),
+  // Advanced Filter: one hue stays in colour, the rest goes to clean neutral monochrome
+  'fj-partial-color': F('Partial Color', mono({ keepColor: { hue: 2, width: 26, amount: 1 }, saturation: 0.22, contrast: 0.12, highlights: 0.04 }), { locked: true, extra: ['fujiPartial'] }),
 };
 
 // ---------------- Leica Q3 ----------------
@@ -169,8 +171,8 @@ const RX = {
   'rx-sunset': F('Sunset', { temperature: 0.22, saturation: 0.1, hsl: { red: [0, 0.25, 0], orange: [0, 0.3, 0] } }),
   'rx-night': F('Night Scene', { exposure: -0.3, contrast: -0.2, saturation: -0.1 }),
   'rx-autumn': F('Autumn Leaves', { contrast: 0.1, saturation: 0.05, hsl: { red: [0, 0.35, 0], orange: [0, 0.35, 0], yellow: [0, 0.3, 0] } }),
-  'rx-bw': F('Black & White', mono()),
-  'rx-sepia': F('Sepia', mono({ toning: SEPIA })),
+  'rx-bw': F('Black & White', mono({ contrast: 0.06, toning: { hue: 215, amount: 0.03 } })), // Sony: neutral, faintly cool
+  'rx-sepia': F('Sepia', mono({ toning: { hue: 27, amount: 0.42 }, contrast: 0.1, blacks: 0.02 })), // deeper brown than Creative Look SE
   'rx-toy': F('Toy Camera', { ...TOY }, { locked: true, extra: ['toyVariant'] }),
   'rx-pop': F('Pop Color', { saturation: 0.8, vibrance: 0.3, contrast: 0.15 }, { locked: true }),
   'rx-poster': F('Posterization', { posterize: 4, saturation: 0.4, contrast: 0.2 }, { locked: true, extra: ['posterVariant'] }),
@@ -195,19 +197,19 @@ const CN = {
   'cn-fine-detail': F('Fine Detail', { sharpness: 0.6, sharpRadius: 0.7, clarity: 0.1 }),
   'cn-neutral': F('Neutral', { saturation: -0.25, contrast: -0.1 }),
   'cn-faithful': F('Faithful', { saturation: -0.08, contrast: -0.03 }),
-  'cn-monochrome': F('Monochrome', mono(), { extra: ['canonFilter', 'canonToning'] }),
+  'cn-monochrome': F('Monochrome', mono({ contrast: 0.16, sharpness: 0.12, shadows: -0.05 }), { extra: ['canonFilter', 'canonToning'] }), // Canon: crisper, firmer
   'cn-grainy-bw': F('Grainy B/W', mono({ contrast: 0.55, blacks: -0.02, grain: { amount: 0.85, size: 1.8 } }), { locked: true }),
   'cn-soft-focus': F('Soft Focus', { sharpness: -0.5, diffusion: { amount: 0.5, threshold: 0.25, radius: 0.022 } }, { locked: true }),
   'cn-fisheye': F('Fish-eye', { warp: 0.75, saturation: 0.1, contrast: 0.08 }, { locked: true }),
   'cn-art-bold': F('Art Bold', { saturation: 0.45, contrast: 0.3, hdrTone: 0.45, clarity: 0.3 }, { locked: true }),
   'cn-water-painting': F('Water Painting', { watercolor: 1, saturation: 0.1, posterize: 10, grain: { amount: 0.25, size: 3 } }, { locked: true }),
   'cn-toy': F('Toy Camera', { ...TOY, temperature: 0.12 }, { locked: true }),
-  'cn-miniature': F('Miniature', { ...MINI }, { locked: true, extra: ['miniPos'] }),
+  'cn-miniature': F('Miniature', { ...MINI, miniature: { amount: 1, center: 0.55, width: 0.24 }, saturation: 0.5, exposure: 0.1, contrast: 0.12 }, { locked: true, extra: ['miniPos'] }), // brighter, toy-like
 };
 
 // ---------------- Panasonic Lumix L10 ----------------
 const LX = {
-  'lx-standard': F('Standard', { contrast: 0.08, saturation: 0.05 }),
+  'lx-standard': F('Standard', { contrast: 0.05, saturation: 0.08, temperature: 0.03, hsl: { green: [0, 0.12, 0], blue: [0, 0.14, -0.03], orange: [0, 0, 0.04] } }), // memory colours
   'lx-vivid': F('Vivid', { saturation: 0.35, contrast: 0.2 }),
   'lx-natural': F('Natural', { saturation: -0.1, contrast: -0.08, sharpness: -0.05 }),
   'lx-l-classic': F('L.Classic', { saturation: -0.3, contrast: -0.15, blacks: 0.02, hsl: { green: [0, 0.06, 0.05] }, curve: [[0, 0.02], [0.3, 0.3], [0.7, 0.71], [1, 0.98]] }),
@@ -219,7 +221,7 @@ const LX = {
   'lx-cinelike-d2': F('Cinelike D2', { contrast: -0.36, highlights: -0.2, shadows: 0.2, saturation: -0.12 }),
   'lx-cinelike-v2': F('Cinelike V2', { contrast: 0.2, saturation: -0.05, highlights: -0.1, shadowTint: { hue: 190, amount: 0.04 } }),
   'lx-cinelike-a2': F('Cinelike A2', { contrast: -0.1, saturation: -0.08, highlights: -0.12, temperature: 0.04 }),
-  'lx-monochrome': F('Monochrome', mono()),
+  'lx-monochrome': F('Monochrome', mono({ contrast: 0.03, toning: { hue: 35, amount: 0.04 } })), // Lumix: neutral contrast, faintly warm
   'lx-l-monochrome': F('L.Monochrome', mono({ contrast: 0.2, blacks: -0.03, curve: [[0, 0], [0.25, 0.22], [0.75, 0.8], [1, 1]] })),
   'lx-l-monochrome-d': F('L.Monochrome D', mono({ hdrTone: 0.4, contrast: 0.3, highlights: 0.1, shadows: -0.1 })),
   'lx-l-monochrome-s': F('L.Monochrome S', mono({ contrast: -0.2, highlights: -0.05, shadows: 0.08 })),

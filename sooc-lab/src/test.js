@@ -63,7 +63,7 @@ root.append(og);
 
 const EXPECTED = {
   'ricoh-gr-iv': 14, 'ricoh-gr-iv-hdf': 14, 'ricoh-gr-iiix': 12, 'ricoh-gr-iv-mono': 6,
-  'fujifilm-x100vi': 20, 'fujifilm-gfx100rf': 20, 'leica-q3': 19, 'sony-rx1r-iii': 12, 'sony-zv-1-ii': 10,
+  'fujifilm-x100vi': 21, 'fujifilm-gfx100rf': 21, 'leica-q3': 19, 'sony-rx1r-iii': 12, 'sony-zv-1-ii': 10, // Fujifilm: 20 film simulations + Partial Color
   'sony-rx100-vii': 26, 'canon-g7x-iii': 15, 'panasonic-lumix-l10': 17, 'kodak-charmera': 8,
 };
 const summary = document.createElement('h2');

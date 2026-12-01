@@ -128,6 +128,15 @@ export const CONTROLS = {
   partialVariant: variant('保留色', ['紅', '綠', '藍', '黃'], [
     null, { keepColor: { hue: 120, width: 45 } }, { keepColor: { hue: 215, width: 40 } }, { keepColor: { hue: 55, width: 25 } },
   ]),
+  // Fujifilm Advanced Filter: Partial Color (red / orange / yellow / green / blue / purple)
+  fujiPartial: variant('保留色', ['紅', '橙', '黃', '綠', '藍', '紫'], [
+    null,
+    { keepColor: { hue: 28, width: 22 } },
+    { keepColor: { hue: 55, width: 22 } },
+    { keepColor: { hue: 120, width: 42 } },
+    { keepColor: { hue: 215, width: 38 } },
+    { keepColor: { hue: 285, width: 32 } },
+  ]),
   miniPos: slider('清晰位置', -5, 5, (p, v) => { p.miniature.center = Math.min(0.95, Math.max(0.05, p.miniature.center + v * 0.07)); }),
 
   // ---------- Canon ----------

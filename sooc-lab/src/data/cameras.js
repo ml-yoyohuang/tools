@@ -18,7 +18,9 @@ const FUJI_FILTERS = [
   'fj-provia', 'fj-velvia', 'fj-astia', 'x100vi-classic-chrome', 'fj-reala-ace', 'fj-pro-neg-hi', 'fj-pro-neg-std',
   'fj-classic-neg', 'fj-nostalgic-neg', 'fj-eterna', 'fj-eterna-bb',
   'fj-acros', 'fj-acros-ye', 'fj-acros-r', 'fj-acros-g', 'fj-mono', 'fj-mono-ye', 'fj-mono-r', 'fj-mono-g', 'fj-sepia',
+  'fj-partial-color',
 ];
+const FUJI_GROUPS = [['底片模擬', 20], ['進階濾鏡', 1]];
 const FUJI_CONTROLS = ['fujiGrain', 'fujiGrainSize', 'colorChrome', 'colorChromeBlue', 'wbR', 'wbB', 'highlightTone', 'shadowTone', 'color', 'sharpness', 'clarity'];
 const SONY_LOOK_CONTROLS = ['sContrast', 'sHighlights', 'sShadows', 'sFade', 'sSaturation', 'sSharpness', 'sClarity'];
 const HDF_BASE = { diffusion: { amount: 0.5, threshold: 0.55, radius: 0.03 }, contrast: -0.06 };
@@ -44,11 +46,11 @@ export const CAMERAS = [
   },
   {
     id: 'fujifilm-x100vi', name: 'Fujifilm X100VI', short: 'X100VI', focal: '35mm', desc: '底片模擬與配方',
-    controls: FUJI_CONTROLS, filters: FUJI_FILTERS,
+    controls: FUJI_CONTROLS, filters: FUJI_FILTERS, groups: FUJI_GROUPS,
   },
   {
     id: 'fujifilm-gfx100rf', name: 'Fujifilm GFX100RF', short: 'GFX100RF', focal: '28mm', desc: '中片幅的細膩階調',
-    controls: FUJI_CONTROLS, always: ['mediumFormat', 'aspect'], filters: FUJI_FILTERS,
+    controls: FUJI_CONTROLS, always: ['mediumFormat', 'aspect'], filters: FUJI_FILTERS, groups: FUJI_GROUPS,
   },
   {
     id: 'leica-q3', name: 'Leica Q3', short: 'Q3', focal: '28mm', desc: '內斂、深沉的色彩',
