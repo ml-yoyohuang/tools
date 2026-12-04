@@ -1,0 +1,82 @@
+/* dt-range — two-thumb range slider: two native range inputs stacked on one track (each keeps native keys).
+   Only the thumbs take pointer events; the fill between them is drawn on the control.
+   Head / value / scale / sizes come from slider.css. */
+
+@layer dt.components {
+  .dt-range-control {
+    position: relative;
+    block-size: var(--dt-target);
+  }
+  /* rest track + fill between the thumbs (positions match where the native thumbs sit) */
+  .dt-range-control::before,
+  .dt-range-control::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - var(--_track) / 2);
+    block-size: var(--_track);
+    border-radius: var(--dt-pill);
+    pointer-events: none;
+  }
+  .dt-range-control::before { inset-inline: 0; background: var(--dt-surface-3); }
+  .dt-range-control::after {
+    inset-inline-start: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_lo, 0));
+    inset-inline-end: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * (1 - var(--_hi, 1)));
+    background: var(--dt-accent-ui);
+  }
+
+  .dt-range-input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    touch-action: pan-y;
+  }
+  .dt-range-input[data-top] { z-index: 2; }
+  .dt-range-input:focus-visible { outline: 0; }
+  .dt-range-input::-webkit-slider-runnable-track { block-size: var(--_track); background: transparent; }
+  .dt-range-input::-moz-range-track { background: transparent; }
+  .dt-range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+    border: var(--dt-slider-thumb-ring) solid var(--dt-accent-ui);
+    border-radius: var(--dt-round);
+    background: var(--dt-bg);
+    pointer-events: auto;
+    cursor: grab;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-range-input::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border: var(--dt-slider-thumb-ring) solid var(--dt-accent-ui);
+    border-radius: var(--dt-round);
+    background: var(--dt-bg);
+    pointer-events: auto;
+    cursor: grab;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  @media (hover: hover) {
+    .dt-range-input:hover::-webkit-slider-thumb { transform: scale(1.1); }
+    .dt-range-input:hover::-moz-range-thumb { transform: scale(1.1); }
+  }
+  .dt-range-input:active::-webkit-slider-thumb { transform: scale(1.2); cursor: grabbing; }
+  .dt-range-input:active::-moz-range-thumb { transform: scale(1.2); cursor: grabbing; }
+  .dt-range-input:focus-visible::-webkit-slider-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-range-input:focus-visible::-moz-range-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-range[data-force~="focus"] .dt-range-input:first-child::-webkit-slider-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-range[data-force~="hover"] .dt-range-input::-webkit-slider-thumb { transform: scale(1.1); }
+
+  .dt-range-input:disabled::-webkit-slider-thumb { border-color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-range-input:disabled::-moz-range-thumb { border-color: var(--dt-ink-3); }
+  .dt-range:has(.dt-range-input:disabled) .dt-range-control::after { background: var(--dt-ink-3); }
+}

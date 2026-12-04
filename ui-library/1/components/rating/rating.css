@@ -1,0 +1,117 @@
+/* dt-rating — star rating on native radios (arrow keys, form value native). CSS-only fill and hover preview.
+   data-readonly: an image of a score (role="img"), fractional via --_value (e.g. 4.3).
+   sizes: sm | md | lg (every star has a 44px target) · states: hover preview · focus-visible · pressed · selected · disabled */
+
+@layer dt.components {
+  :where(.dt-rating, .dt-rating *) { box-sizing: border-box; }
+
+  .dt-rating {
+    --_star: var(--dt-rating-star-md);
+    display: grid;
+    gap: var(--dt-space-1);
+    justify-items: start;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+  }
+  .dt-rating[data-size="sm"] { --_star: var(--dt-rating-star-sm); }
+  .dt-rating[data-size="lg"] { --_star: var(--dt-rating-star-lg); }
+  .dt-rating-legend { padding: 0; margin-block-end: var(--dt-space-1); font-weight: var(--dt-weight-bold); user-select: none; -webkit-user-select: none; }
+  .dt-rating-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-space-3); }
+  .dt-rating-stars { display: flex; }
+  .dt-rating-value { color: var(--dt-ink-2); font-variant-numeric: tabular-nums; }
+
+  .dt-rating-star {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: max(var(--dt-target), var(--_star));
+    block-size: max(var(--dt-target), var(--_star));
+    border-radius: var(--dt-round);
+    color: var(--dt-line-strong);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-rating-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .dt-rating-star svg {
+    inline-size: var(--_star);
+    block-size: var(--_star);
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linejoin: round;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+
+  /* filled: the checked star and every star before it */
+  .dt-rating-star:has(.dt-rating-input:checked),
+  .dt-rating-star:has(~ .dt-rating-star .dt-rating-input:checked) { color: var(--dt-accent-ui); }
+  .dt-rating-star:has(.dt-rating-input:checked) svg,
+  .dt-rating-star:has(~ .dt-rating-star .dt-rating-input:checked) svg { fill: currentColor; }
+  .dt-rating-star:has(.dt-rating-input:checked) svg { animation: dt-rating-pop var(--dt-move-slower) var(--dt-ease-bouncy); }
+  @keyframes dt-rating-pop { from { transform: scale(var(--dt-enter-scale)); } }
+
+  /* hover preview (pointer only): the hovered star and those before it */
+  @media (hover: hover) {
+    .dt-rating:not(:has(:disabled)) .dt-rating-stars:hover .dt-rating-star { color: var(--dt-line-strong); }
+    .dt-rating:not(:has(:disabled)) .dt-rating-stars:hover .dt-rating-star svg { fill: transparent; }
+    .dt-rating:not(:has(:disabled)) .dt-rating-stars:hover :is(.dt-rating-star:hover, .dt-rating-star:has(~ .dt-rating-star:hover)) { color: var(--dt-accent-ui); }
+    .dt-rating:not(:has(:disabled)) .dt-rating-stars:hover :is(.dt-rating-star:hover, .dt-rating-star:has(~ .dt-rating-star:hover)) svg { fill: currentColor; }
+    .dt-rating-star:hover svg { transform: scale(1.1); }
+  }
+  .dt-rating[data-force~="hover"] .dt-rating-star:nth-child(-n + 4) { color: var(--dt-accent-ui); }
+  .dt-rating[data-force~="hover"] .dt-rating-star:nth-child(-n + 4) svg { fill: currentColor; }
+  .dt-rating-star:active svg { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-rating-star:has(.dt-rating-input:focus-visible),
+  .dt-rating[data-force~="focus"] .dt-rating-star:first-child {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: calc(var(--dt-focus-width) * -1);
+  }
+
+  /* disabled */
+  .dt-rating:has(.dt-rating-input:disabled) { color: var(--dt-ink-3); }
+  .dt-rating:has(.dt-rating-input:disabled) .dt-rating-star { color: var(--dt-ink-3); cursor: not-allowed; }
+
+  /* read-only score image */
+  .dt-rating[data-readonly] .dt-rating-stars { position: relative; }
+  .dt-rating[data-readonly] .dt-rating-stars > svg {
+    inline-size: var(--_star);
+    block-size: var(--_star);
+    fill: transparent;
+    stroke: var(--dt-line-strong);
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linejoin: round;
+  }
+  .dt-rating-fill {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    color: var(--dt-accent-ui);
+    clip-path: inset(0 calc((1 - var(--_value, 0) / 5) * 100%) 0 0);
+  }
+  .dt-rating-fill:dir(rtl) { clip-path: inset(0 0 0 calc((1 - var(--_value, 0) / 5) * 100%)); }
+  .dt-rating-fill > svg {
+    flex: none;
+    inline-size: var(--_star);
+    block-size: var(--_star);
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linejoin: round;
+  }
+}

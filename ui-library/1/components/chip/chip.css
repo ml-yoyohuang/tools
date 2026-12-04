@@ -1,0 +1,168 @@
+/* dt-chip — filter (toggle, aria-pressed) | input (removable value) | suggestion (one-tap action)
+   sizes: sm | md | lg (visual 28 / 32 / 40px; every chip and remove button has an invisible 44px hit area)
+   states: hover · focus-visible · pressed · selected · disabled · leaving (removed) */
+
+@layer dt.components {
+  :where(.dt-chip, .dt-chip::before, .dt-chip::after, .dt-chip *, .dt-chip *::before, .dt-chip *::after, .dt-chip-group) { box-sizing: border-box; }
+
+  .dt-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dt-space-3) var(--dt-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dt-chip {
+    --_h: var(--dt-chip-h-md);
+    --_bg: transparent;
+    --_line: var(--dt-line-strong);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    max-inline-size: 100%;
+    min-block-size: var(--_h);
+    margin: 0;
+    padding-inline: var(--dt-chip-pad);
+    border: var(--dt-line-2) solid var(--_line);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-chip-leaf);
+    border-end-end-radius: var(--dt-chip-leaf);
+    background: var(--_bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  button.dt-chip { cursor: pointer; }
+  .dt-chip[data-size="sm"] { --_h: var(--dt-chip-h-sm); padding-inline: var(--dt-space-2); font-size: var(--dt-text-xs); }
+  .dt-chip[data-size="lg"] { --_h: var(--dt-chip-h-lg); font-size: var(--dt-text-md); }
+  button.dt-chip::after {                         /* invisible 44px hit area */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc((var(--dt-target) - var(--_h)) / -2);
+  }
+  .dt-chip-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+  .dt-chip svg {
+    flex: none;
+    inline-size: var(--dt-chip-icon);
+    block-size: var(--dt-chip-icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* state layer */
+  .dt-chip::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--dt-line-2) * -1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    button.dt-chip:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-chip[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  button.dt-chip:is(:active, [data-force~="pressed"])::before { opacity: var(--dt-state-press); }
+  button.dt-chip:is(:active, [data-force~="pressed"]):not(:disabled) {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-dur-fast), var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-snappy);
+  }
+  button.dt-chip:is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  /* filter: ink dot before the label when selected (slot reserved) */
+  .dt-chip-dot {
+    flex: none;
+    inline-size: var(--dt-dot-sm);
+    block-size: var(--dt-dot-sm);
+    margin-inline-start: calc(var(--dt-space-1) * -1);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-chip[aria-pressed="true"] { --_bg: var(--dt-accent-soft); --_line: var(--dt-accent-ui); }
+  .dt-chip[aria-pressed="true"] .dt-chip-dot { opacity: 1; transform: none; }
+
+  /* suggestion: quieter, dashed */
+  .dt-chip[data-variant="suggestion"] { border-style: dashed; color: var(--dt-ink); }
+
+  /* input chip: a value with a remove button */
+  .dt-chip[data-variant="input"] { --_bg: var(--dt-bg); --_line: var(--dt-ink); padding-inline-end: var(--dt-space-1); }
+  .dt-chip-remove {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--_h) - var(--dt-space-2));
+    block-size: calc(var(--_h) - var(--dt-space-2));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-round);
+    background: transparent;
+    color: var(--dt-ink-2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-chip-remove::after { content: ""; position: absolute; inset: calc((var(--dt-target) - var(--_h) + var(--dt-space-2)) / -2); }
+  .dt-chip-remove::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-chip-remove:hover { color: var(--dt-ink); }
+    .dt-chip-remove:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-chip-remove:active { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-chip-remove:active::before { opacity: var(--dt-state-press); }
+  .dt-chip-remove:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-line-1); }
+  .dt-chip-remove svg { inline-size: var(--dt-icon-sm); block-size: var(--dt-icon-sm); }
+
+  /* entering / leaving */
+  .dt-chip[data-entering] { animation: dt-chip-in var(--dt-move-slow) var(--dt-ease-bouncy); }
+  @keyframes dt-chip-in { from { opacity: 0; transform: scale(var(--dt-enter-scale)); } }
+  .dt-chip[data-leaving] { opacity: 0; transform: scale(var(--dt-enter-scale)); pointer-events: none; }
+
+  /* disabled */
+  .dt-chip:is(:disabled, [aria-disabled="true"]) { --_line: var(--dt-line); color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-chip:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
+  .dt-chip:is(:disabled, [aria-disabled="true"])[aria-pressed="true"] { --_bg: var(--dt-surface-2); --_line: var(--dt-surface-2); }
+  .dt-chip:is(:disabled, [aria-disabled="true"]) .dt-chip-dot { background: var(--dt-ink-3); }
+}

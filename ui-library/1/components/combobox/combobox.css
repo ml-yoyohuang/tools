@@ -1,0 +1,166 @@
+/* dt-combobox — autocomplete input + listbox. Built on .dt-field (text-field.css) for label / control / foot.
+   Also defines .dt-listbox, the suggestion popup shared by dt-search and dt-tag-input.
+   states: hover · focus-visible · open · option active / selected · empty result · error · disabled */
+
+@layer dt.components {
+  :where(.dt-listbox, .dt-listbox *, .dt-combobox *) { box-sizing: border-box; }
+
+  .dt-combobox-toggle {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    margin-inline-end: calc(var(--dt-space-2) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-round);
+    background: transparent;
+    color: var(--dt-ink-2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .dt-combobox-toggle svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-combobox-toggle::before {
+    content: "";
+    position: absolute;
+    inset: var(--dt-space-1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) { .dt-combobox-toggle:hover::before { opacity: var(--dt-state-hover); } }
+  .dt-combobox-toggle:active::before { opacity: var(--dt-state-press); }
+  .dt-field[data-open] .dt-combobox-toggle svg { transform: rotate(180deg); }
+  .dt-field[data-open] .dt-field-control::after { transform: none; }
+
+  /* ── shared listbox popup (top layer; positioned by JS through --_x / --_y / --_w / --_avail) ── */
+  .dt-listbox {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0);
+    top: var(--_y, 0);
+    margin: 0;
+    padding: var(--dt-space-1);
+    inline-size: var(--_w, auto);
+    max-inline-size: calc(100vw - var(--dt-viewport-gap) * 2);
+    max-block-size: min(var(--dt-listbox-max-h), var(--_avail, var(--dt-listbox-max-h)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--dt-line-2) solid var(--dt-ink);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-md);
+    border-end-end-radius: var(--dt-leaf-md);
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans);
+    opacity: 0;
+    transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(var(--dt-press-scale-soft));
+    transform-origin: top;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy);
+  }
+  .dt-listbox[data-placement="top"] { transform: translateY(var(--dt-shift-sm)) scale(var(--dt-press-scale-soft)); transform-origin: bottom; }
+  .dt-listbox[data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-fast), var(--dt-move-slow);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+  }
+  .dt-listbox ul { margin: 0; padding: 0; list-style: none; }
+
+  .dt-listbox-group {
+    padding: var(--dt-space-2) var(--dt-space-3) var(--dt-space-1);
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-listbox-option {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    min-block-size: var(--dt-listbox-option-h);
+    padding-inline: var(--dt-space-3);
+    border-radius: var(--dt-corner);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .dt-listbox-option::before {                      /* selected ink dot — slot always reserved */
+    content: "";
+    flex: none;
+    inline-size: var(--dt-dot-md);
+    block-size: var(--dt-dot-md);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-listbox-option::after {                       /* active layer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-instant) var(--dt-ease-smooth);
+  }
+  .dt-listbox-option[data-active]::after { opacity: var(--dt-state-hover); }
+  .dt-listbox-option:active::after { opacity: var(--dt-state-press); }
+  .dt-listbox-option[aria-selected="true"] { font-weight: var(--dt-weight-bold); }
+  .dt-listbox-option[aria-selected="true"]::before { opacity: 1; transform: none; }
+  .dt-listbox-option[aria-disabled="true"] { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-listbox-option[aria-disabled="true"]::after { opacity: 0; }
+  .dt-listbox-option svg {
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--dt-ink-2);
+  }
+  .dt-listbox-option:has(svg)::before { display: none; }   /* an icon replaces the dot slot */
+  .dt-listbox-text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dt-listbox-text mark { background: transparent; color: inherit; font-weight: var(--dt-weight-heavy); text-decoration: underline; text-decoration-thickness: var(--dt-line-2); text-underline-offset: var(--dt-space-1); }
+  .dt-listbox-desc {
+    margin-inline-start: auto;
+    padding-inline-start: var(--dt-space-4);
+    color: var(--dt-ink-2);
+    font-size: var(--dt-text-sm);
+    font-weight: var(--dt-weight-regular);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dt-listbox-empty {
+    padding: var(--dt-space-3);
+    color: var(--dt-ink-2);
+    font-size: var(--dt-text-sm);
+  }
+  .dt-listbox-option[data-new] .dt-listbox-text::before { content: attr(data-new-label); margin-inline-end: var(--dt-space-1); color: var(--dt-ink-2); font-weight: var(--dt-weight-regular); }
+}

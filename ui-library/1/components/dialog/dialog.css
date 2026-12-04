@@ -1,0 +1,166 @@
+/* dt-dialog — native <dialog>; modal by default, or confined to a positioned host with data-contained.
+   sizes: sm | md | lg     Small container (< 30rem): becomes a bottom sheet.
+   The <dialog> is a full-size transparent layer (its own container); .dt-dialog-panel is the surface. */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-dialog, .dt-dialog::before, .dt-dialog::after, .dt-dialog *, .dt-dialog *::before, .dt-dialog *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-dialog {
+    --_w: var(--dt-dialog-w-md);
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: var(--dt-space-4);
+    border: 0;
+    background: transparent;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-normal) var(--dt-font-sans);
+    overflow: hidden;
+    container: dt-dialog / inline-size;
+  }
+  .dt-dialog[data-size="sm"] { --_w: var(--dt-dialog-w-sm); }
+  .dt-dialog[data-size="lg"] { --_w: var(--dt-dialog-w-lg); }
+  .dt-dialog[open] { display: grid; place-items: center; }
+  .dt-dialog[data-contained] { position: absolute; }
+  .dt-dialog::backdrop { background: transparent; }
+  :root:has(.dt-dialog:modal) { overflow: hidden; }
+
+  /* scrim */
+  .dt-dialog::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--dt-scrim);
+    opacity: 0;
+    transition: opacity var(--dt-dur-base) var(--dt-ease-smooth);
+  }
+  .dt-dialog[data-state="open"]::before { opacity: 1; }
+
+  .dt-dialog-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    max-inline-size: var(--_w);
+    max-block-size: 100%;
+    overflow: hidden;
+    border-block-end: var(--dt-dialog-edge) solid var(--dt-accent-ui);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-dialog-leaf);
+    border-end-end-radius: var(--dt-dialog-leaf);
+    background: var(--dt-bg);
+    opacity: 0;
+    transform: translateY(var(--dt-shift-md)) scale(var(--dt-enter-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slower) var(--dt-ease-bouncy);
+  }
+  .dt-dialog[data-state="open"] .dt-dialog-panel { opacity: 1; transform: none; }
+  .dt-dialog[data-state="closing"] .dt-dialog-panel {
+    transition-duration: var(--dt-dur-fast), var(--dt-move-base);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-snappy);
+  }
+
+  .dt-dialog-head {
+    display: flex;
+    align-items: start;
+    gap: var(--dt-space-3);
+    padding: var(--dt-dialog-pad) var(--dt-dialog-pad) 0;
+  }
+  .dt-dialog-title {
+    flex: 1;
+    margin: 0;
+    padding-block-start: var(--dt-space-2);
+    font: var(--dt-weight-heavy) var(--dt-text-xl) / var(--dt-leading-tight) var(--dt-font-sans);
+    letter-spacing: var(--dt-tracking-tight);
+  }
+  .dt-dialog-close {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    margin-block-start: calc(var(--dt-space-1) * -1);
+    margin-inline-end: calc(var(--dt-space-3) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-round);
+    background: transparent;
+    color: var(--dt-ink-2);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-dialog-close::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-dialog-close:hover { color: var(--dt-ink); }
+    .dt-dialog-close:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-dialog-close:active { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-dialog-close:active::before { opacity: var(--dt-state-press); }
+  .dt-dialog-close:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-inset); }
+  .dt-dialog-close svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+  }
+
+  .dt-dialog-body {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--dt-space-3) var(--dt-dialog-pad) 0;
+    color: var(--dt-ink-2);
+  }
+  .dt-dialog-body > :first-child { margin-block-start: 0; }
+  .dt-dialog-body > :last-child { margin-block-end: 0; }
+  .dt-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--dt-space-2);
+    padding: var(--dt-space-5) var(--dt-dialog-pad) var(--dt-dialog-pad);
+  }
+
+  /* bottom sheet in small containers */
+  /* container queries can't read var(): breakpoint literal 30rem */
+  @container dt-dialog (max-width: 30rem) {
+    .dt-dialog-panel {
+      align-self: end;
+      inline-size: calc(100% + var(--dt-space-4) * 2);
+      max-inline-size: none;
+      max-block-size: calc(100% + var(--dt-space-4));
+      margin-inline: calc(var(--dt-space-4) * -1);
+      margin-block-end: calc(var(--dt-space-4) * -1);
+      border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+      border-start-start-radius: var(--dt-dialog-leaf);
+      border-block-end: 0;
+      border-block-start: var(--dt-dialog-edge) solid var(--dt-accent-ui);
+      transform: translateY(var(--dt-sheet-shift));
+    }
+    .dt-dialog-actions { flex-direction: column-reverse; align-items: stretch; }
+  }
+}

@@ -1,0 +1,125 @@
+/* dt-split-button — a main action + a menu of related actions.
+   Both halves are .dt-button (so variants, sizes, loading → success all apply); this file joins them
+   and styles the action menu (role="menu" popover, positioned by JS via --_x / --_y / --_w / --_avail). */
+
+@layer dt.components {
+  :where(.dt-split-button, .dt-split-button *, .dt-split-menu, .dt-split-menu *) { box-sizing: border-box; }
+
+  .dt-split-button {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+  .dt-split-button > .dt-button { border-radius: 0; }
+  .dt-split-button > .dt-split-main {
+    min-inline-size: 0;
+    border-start-start-radius: var(--dt-button-leaf);
+    border-end-start-radius: var(--dt-corner);
+  }
+  .dt-split-button > .dt-split-toggle {
+    --_pad: var(--dt-split-toggle-pad);
+    margin-inline-start: var(--dt-line-2);       /* a hairline gap shows the two halves */
+    border-start-end-radius: var(--dt-corner);
+    border-end-end-radius: var(--dt-button-leaf);
+  }
+  .dt-split-button > .dt-button:is(:hover, :focus-visible) { z-index: 1; }
+  .dt-split-toggle svg { transition: transform var(--dt-move-slow) var(--dt-ease-bouncy); }
+  .dt-split-button[data-open] .dt-split-toggle svg { transform: rotate(180deg); }
+
+  /* ── action menu ── */
+  .dt-split-menu {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0);
+    top: var(--_y, 0);
+    margin: 0;
+    padding: var(--dt-space-1);
+    min-inline-size: max(var(--dt-menu-min-w), var(--_w, 0px));
+    max-inline-size: calc(100vw - var(--dt-viewport-gap) * 2);
+    max-block-size: var(--_avail, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--dt-line-2) solid var(--dt-ink);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-md);
+    border-end-end-radius: var(--dt-leaf-md);
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    opacity: 0;
+    transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(var(--dt-press-scale-soft));
+    transform-origin: top right;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy);
+  }
+  .dt-split-menu[data-placement="top"] { transform: translateY(var(--dt-shift-sm)) scale(var(--dt-press-scale-soft)); transform-origin: bottom right; }
+  .dt-split-menu[data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-fast), var(--dt-move-slow);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+  }
+
+  .dt-split-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    inline-size: 100%;
+    min-block-size: var(--dt-menu-item-h);
+    margin: 0;
+    padding-inline: var(--dt-space-3);
+    border: 0;
+    border-radius: var(--dt-corner);
+    background: transparent;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans);
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-split-item svg {
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--dt-ink-2);
+  }
+  .dt-split-item-hint {
+    margin-inline-start: auto;
+    padding-inline-start: var(--dt-space-4);
+    color: var(--dt-ink-2);
+    font-size: var(--dt-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .dt-split-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-instant) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-split-item:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-split-item:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-inset); }
+  .dt-split-item:focus::before { opacity: var(--dt-state-hover); }
+  .dt-split-item:active::before { opacity: var(--dt-state-press); }
+  .dt-split-item:is(:disabled, [aria-disabled="true"]) { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-split-item:is(:disabled, [aria-disabled="true"]) svg { color: var(--dt-ink-3); }
+  .dt-split-item:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
+  .dt-split-sep { block-size: var(--dt-line-1); margin: var(--dt-space-1) var(--dt-space-2); border: 0; background: var(--dt-line); }
+}

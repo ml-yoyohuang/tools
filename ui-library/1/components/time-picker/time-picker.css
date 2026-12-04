@@ -1,0 +1,17 @@
+/* dt-time-picker — HH:MM text field with a list of time slots (the shared .dt-listbox popup).
+   Booked slots are listed but disabled, with the reason as text. Depends on: text-field, combobox. */
+
+@layer dt.components {
+  .dt-time-picker .dt-field-input { font-variant-numeric: tabular-nums; }
+  .dt-time-icon {
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--dt-ink-2);
+  }
+}

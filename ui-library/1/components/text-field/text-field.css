@@ -1,0 +1,224 @@
+/* dt-field — text field with prefix / suffix, clear button, character count
+   sizes: sm | md | lg     states: hover · focus-visible · filled · error · disabled · read-only */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-field, .dt-field::before, .dt-field::after, .dt-field *, .dt-field *::before, .dt-field *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-field {
+    --_h: var(--dt-field-height-md);
+    --_font: var(--dt-input-text);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dt-space-2);
+    min-inline-size: 0;
+  }
+  .dt-field[data-size="sm"] { --_h: var(--dt-field-height-sm); }
+  .dt-field[data-size="lg"] { --_h: var(--dt-field-height-lg); --_font: max(var(--dt-input-text), var(--dt-text-lg)); }
+
+  .dt-field-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    justify-self: start;
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* ink dot after the label: appears while the field has focus (space is reserved, nothing shifts) */
+  .dt-field-label::after {
+    content: "";
+    inline-size: var(--dt-dot-md);
+    block-size: var(--dt-dot-md);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-field:focus-within .dt-field-label::after,
+  .dt-field[data-force~="focus"] .dt-field-label::after { opacity: 1; transform: none; }
+
+  .dt-field-control {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    min-block-size: var(--_h);
+    padding-inline: var(--dt-field-pad);
+    background: var(--dt-field-bg);
+    border-block-end: var(--dt-field-baseline) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-field-leaf);
+    color: var(--dt-ink-2);
+    cursor: text;
+  }
+  /* hover layer */
+  .dt-field-control::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-field-control:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-field[data-force~="hover"] .dt-field-control::before { opacity: var(--dt-state-hover); }
+
+  /* accent baseline drawn from the start edge on focus */
+  .dt-field-control::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--dt-field-baseline) * -1);
+    block-size: var(--dt-field-baseline);
+    background: var(--dt-accent-ui);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-smooth);
+  }
+  .dt-field-control:dir(rtl)::after { transform-origin: right; }
+  .dt-field-control:focus-within::after,
+  .dt-field[data-force~="focus"] .dt-field-control::after { transform: none; }
+  .dt-field-control:has(.dt-field-input:focus-visible),
+  .dt-field[data-force~="focus"] .dt-field-control {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  .dt-field-input {
+    flex: 1;
+    inline-size: 0;              /* ignore the input's intrinsic size; flex fills the row */
+    min-inline-size: 0;
+    block-size: var(--_h);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--_font) / var(--dt-leading-normal) var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--dt-accent-ui);
+    outline: 0;
+  }
+  .dt-field-input::placeholder { color: var(--dt-ink-2); opacity: 1; }
+  .dt-field-input::-webkit-search-cancel-button { display: none; }
+
+  .dt-field-affix {
+    flex: none;
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / 1 var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-field-affix svg,
+  .dt-field-clear svg,
+  .dt-field-help svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* clear button — present only when the field has a value */
+  .dt-field-clear {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    margin-inline: calc(var(--dt-space-2) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-round);
+    background: transparent;
+    color: var(--dt-ink-2);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(var(--dt-enter-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-bouncy),
+      visibility 0s linear var(--dt-dur-fast);
+  }
+  .dt-field-clear::before {
+    content: "";
+    position: absolute;
+    inset: var(--dt-space-1);
+    z-index: -1;
+    border-radius: var(--dt-round);
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-field-clear:hover { color: var(--dt-ink); }
+    .dt-field-clear:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-field-clear:active { transform: scale(var(--dt-press-scale)); }
+  .dt-field-clear:active::before { opacity: var(--dt-state-press); }
+  .dt-field-clear:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-inset); }
+  .dt-field[data-filled] .dt-field-clear { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+  .dt-field-foot {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--dt-space-3);
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-regular) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+  }
+  .dt-field-foot:empty { display: none; }
+  .dt-field-help { display: inline-flex; align-items: start; gap: var(--dt-space-1); }
+  .dt-field-help svg { flex: none; inline-size: var(--dt-icon-sm); block-size: var(--dt-icon-sm); }
+  .dt-field-count {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-field[data-near-limit] .dt-field-count { color: var(--dt-ink); font-weight: var(--dt-weight-bold); }
+
+  /* error */
+  .dt-field:has(.dt-field-input[aria-invalid="true"]) .dt-field-control { border-block-end-style: dashed; }
+  .dt-field:has(.dt-field-input[aria-invalid="true"]) .dt-field-help { color: var(--dt-danger); font-weight: var(--dt-weight-bold); }
+  .dt-field[data-shake] .dt-field-control { animation: dt-field-shake var(--dt-dur-slower) var(--dt-ease-smooth); }
+  @keyframes dt-field-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(calc(var(--dt-shake) * -1)); }
+    45% { transform: translateX(var(--dt-shake)); }
+    70% { transform: translateX(calc(var(--dt-shake) / -2)); }
+  }
+
+  /* disabled / read-only */
+  .dt-field:has(.dt-field-input:disabled) .dt-field-label,
+  .dt-field:has(.dt-field-input:disabled) .dt-field-input,
+  .dt-field:has(.dt-field-input:disabled) .dt-field-affix { color: var(--dt-ink-3); }
+  .dt-field:has(.dt-field-input:disabled) .dt-field-control {
+    border-block-end-color: var(--dt-line);
+    cursor: not-allowed;
+  }
+  .dt-field:has(.dt-field-input:disabled) .dt-field-control::before { opacity: 0; }
+  .dt-field:has(.dt-field-input:read-only:not(:disabled)) .dt-field-control { border-block-end-style: dotted; }
+}

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>墨點 Inkdot｜元件文件</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/motion.css">
+<link rel="stylesheet" href="../components/button/button.css">
+<link rel="stylesheet" href="../components/icon-button/icon-button.css">
+<link rel="stylesheet" href="../components/toggle-button/toggle-button.css">
+<link rel="stylesheet" href="../components/button-group/button-group.css">
+<link rel="stylesheet" href="../components/split-button/split-button.css">
+<link rel="stylesheet" href="../components/segmented/segmented.css">
+<link rel="stylesheet" href="../components/fab/fab.css">
+<link rel="stylesheet" href="../components/fab-menu/fab-menu.css">
+<link rel="stylesheet" href="../components/copy-button/copy-button.css">
+<link rel="stylesheet" href="../components/link/link.css">
+<link rel="stylesheet" href="../components/toolbar/toolbar.css">
+<link rel="stylesheet" href="../components/text-field/text-field.css">
+<link rel="stylesheet" href="../components/textarea/textarea.css">
+<link rel="stylesheet" href="../components/password/password.css">
+<link rel="stylesheet" href="../components/number/number.css">
+<link rel="stylesheet" href="../components/search/search.css">
+<link rel="stylesheet" href="../components/combobox/combobox.css">
+<link rel="stylesheet" href="../components/tag-input/tag-input.css">
+<link rel="stylesheet" href="../components/chip/chip.css">
+<link rel="stylesheet" href="../components/slider/slider.css">
+<link rel="stylesheet" href="../components/range-slider/range-slider.css">
+<link rel="stylesheet" href="../components/rating/rating.css">
+<link rel="stylesheet" href="../components/otp/otp.css">
+<link rel="stylesheet" href="../components/calendar/calendar.css">
+<link rel="stylesheet" href="../components/date-picker/date-picker.css">
+<link rel="stylesheet" href="../components/date-range/date-range.css">
+<link rel="stylesheet" href="../components/time-picker/time-picker.css">
+<link rel="stylesheet" href="../components/color-picker/color-picker.css">
+<link rel="stylesheet" href="../components/upload/upload.css">
+<link rel="stylesheet" href="../components/form/form.css">
+<link rel="stylesheet" href="../components/checkbox/checkbox.css">
+<link rel="stylesheet" href="../components/radio/radio.css">
+<link rel="stylesheet" href="../components/switch/switch.css">
+<link rel="stylesheet" href="../components/select/select.css">
+<link rel="stylesheet" href="../components/tabs/tabs.css">
+<link rel="stylesheet" href="../components/card/card.css">
+<link rel="stylesheet" href="../components/dialog/dialog.css">
+<link rel="stylesheet" href="../components/tooltip/tooltip.css">
+<link rel="stylesheet" href="../components/snackbar/snackbar.css">
+<link rel="stylesheet" href="../components/progress/progress.css">
+<style>
+@layer dt.tokens, dt.components, docs;
+@layer docs {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-normal) var(--dt-font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body { margin: 0; overflow-x: clip; }
+  h1, h2, h3, p { margin: 0; }
+
+  .d-bar { position: sticky; inset-block-start: 0; z-index: 2; background: var(--dt-bg); border-block-end: var(--dt-line-1) solid var(--dt-line); }
+  .d-bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-space-1) var(--dt-space-5); max-inline-size: 1680px; margin-inline: auto; padding-inline: var(--dt-space-5); }
+  .d-brand { margin: 0; font-size: var(--dt-text-md); display: inline-flex; align-items: center; gap: var(--dt-space-2); min-block-size: var(--dt-control-lg); font-weight: var(--dt-weight-heavy); white-space: nowrap; user-select: none; -webkit-user-select: none; }
+  .d-brand::before { content: ""; inline-size: var(--dt-dot-lg); block-size: var(--dt-dot-lg); border-radius: var(--dt-round); background: var(--dt-accent-ui); }
+  .d-brand a { color: inherit; text-decoration: none; }
+  .d-controls { display: flex; align-items: center; gap: var(--dt-space-4); margin-inline-start: auto; }
+  .d-controls .dt-select { inline-size: 9.5em; }
+  .d-controls .dt-select-label, .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .d-layout { display: grid; grid-template-columns: minmax(0, 1fr); max-inline-size: 1680px; margin-inline: auto; padding-inline: var(--dt-space-5); }
+  @media (min-width: 60rem) { .d-layout { grid-template-columns: 200px minmax(0, 1fr); gap: var(--dt-space-8); } }
+  .d-toc { padding-block: var(--dt-space-4); }
+  .d-toc ol { display: flex; gap: var(--dt-space-1); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  @media (min-width: 60rem) {
+    .d-toc { position: sticky; inset-block-start: 56px; align-self: start; max-block-size: calc(100dvh - 56px); overflow-y: auto; }
+    .d-toc ol { flex-direction: column; overflow: visible; }
+  }
+  .d-toc a {
+    display: flex; align-items: center; min-block-size: var(--dt-target); padding-inline: var(--dt-space-3);
+    border-radius: var(--dt-corner); color: var(--dt-ink-2); font-size: var(--dt-text-sm); font-weight: var(--dt-weight-bold);
+    text-decoration: none; white-space: nowrap; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) { .d-toc a:hover { color: var(--dt-ink); background: var(--dt-surface); } }
+  .d-toc a[aria-current="true"] { color: var(--dt-ink); background: var(--dt-surface-2); }
+  .d-toc a:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-inset); }
+
+  .d-main { min-inline-size: 0; padding-block: var(--dt-space-4) var(--dt-space-12); }
+  .d-section { padding-block: var(--dt-space-8); border-block-end: var(--dt-line-1) solid var(--dt-line); container-type: inline-size; }
+  .d-section > header { display: grid; gap: var(--dt-space-1); margin-block-end: var(--dt-space-5); }
+  .d-section h2 { font: var(--dt-weight-heavy) var(--dt-text-xl) / var(--dt-leading-tight) var(--dt-font-sans); letter-spacing: var(--dt-tracking-tight); }
+  .d-section h2 small { margin-inline-start: var(--dt-space-2); color: var(--dt-ink-2); font-size: var(--dt-text-sm); font-weight: var(--dt-weight-bold); }
+  .d-section header p { color: var(--dt-ink-2); font-size: var(--dt-text-sm); max-inline-size: var(--dt-measure); }
+  .d-section h3 { margin-block: var(--dt-space-6) var(--dt-space-3); font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans); color: var(--dt-ink-2); }
+
+  .d-example { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dt-space-4); padding: var(--dt-space-5); border-radius: var(--dt-corner); border-start-start-radius: var(--dt-leaf-lg); border-end-end-radius: var(--dt-leaf-lg); background: var(--dt-surface); container-type: inline-size; }
+  .d-example-live { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--dt-space-3); min-inline-size: 0; }
+  .d-example-live > * { min-inline-size: 0; }
+  .d-example-live > .dt-field, .d-example-live > .dt-select, .d-example-live > .dt-progress, .d-example-live > .dt-tabs,
+  .d-example-live > .dt-card, .d-example-live > fieldset, .d-example-live > .d-host,
+  .d-example-live > .dt-slider, .d-example-live > .dt-range, .d-example-live > .dt-segmented,
+  .d-example-live > .dt-upload, .d-example-live > .dt-form, .d-example-live > .dt-calendar { flex: 1 1 280px; }
+  .d-code { overflow: hidden; border-radius: var(--dt-corner); background: var(--dt-bg); }
+  .d-code-head { display: flex; align-items: center; justify-content: space-between; gap: var(--dt-space-3); padding-inline: var(--dt-space-4) var(--dt-space-2); border-block-end: var(--dt-line-1) solid var(--dt-line); color: var(--dt-ink-2); font: var(--dt-weight-bold) var(--dt-text-xs) / 1 var(--dt-font-mono); user-select: none; -webkit-user-select: none; }
+  .d-code pre { margin: 0; padding: var(--dt-space-4); overflow-x: auto; font: var(--dt-text-xs) / 1.6 var(--dt-font-mono); color: var(--dt-ink); }
+
+  .d-matrix-wrap { position: relative; overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--dt-corner); background: var(--dt-surface); }
+  .d-matrix { border-collapse: collapse; min-inline-size: 100%; }
+  .d-matrix th { padding: var(--dt-space-2) var(--dt-space-3); color: var(--dt-ink-2); font-size: var(--dt-text-xs); font-weight: var(--dt-weight-bold); text-align: start; white-space: nowrap; }
+  .d-matrix thead th { border-block-end: var(--dt-line-1) solid var(--dt-line); }
+  .d-matrix td { padding: var(--dt-space-3); vertical-align: middle; }
+  .d-matrix td > * { min-inline-size: max-content; }
+  .d-matrix .dt-field, .d-matrix .dt-select, .d-matrix .dt-slider, .d-matrix .dt-range { min-inline-size: 220px; }
+  .d-matrix .dt-progress { min-inline-size: 160px; }
+  .d-matrix .dt-card { min-inline-size: 220px; }
+  .d-matrix .dt-calendar { min-inline-size: 280px; }
+  .d-matrix .dt-upload { min-inline-size: 260px; }
+  .d-matrix .dt-form { min-inline-size: 320px; }
+  .d-host { position: relative; overflow: hidden; block-size: 300px; border: var(--dt-line-1) solid var(--dt-line); border-radius: var(--dt-corner); background: var(--dt-bg); container-type: inline-size; }
+  .d-host[data-w="wide"] { inline-size: 520px; }
+  .d-host[data-w="narrow"] { inline-size: 300px; }
+  .d-host p { padding: var(--dt-space-4); color: var(--dt-ink-2); font-size: var(--dt-text-sm); }
+  .d-static-tip .dt-tooltip { position: static; display: inline-block; opacity: 1; transform: none; }
+  .d-static-snack { position: relative; display: grid; inline-size: 360px; }
+  .d-static-snack .dt-snackbar-timer { animation: none; transform: scaleX(0.6); }
+
+  .d-table { inline-size: 100%; border-collapse: collapse; font-size: var(--dt-text-sm); }
+  .d-table th, .d-table td { padding: var(--dt-space-2) var(--dt-space-3); border-block-end: var(--dt-line-1) solid var(--dt-line); text-align: start; vertical-align: top; }
+  .d-table th { color: var(--dt-ink-2); font-size: var(--dt-text-xs); }
+  .d-table kbd { display: inline-block; padding: 0 var(--dt-space-1); border-radius: var(--dt-corner); background: var(--dt-surface-2); font: var(--dt-weight-bold) var(--dt-text-xs) / 1.8 var(--dt-font-mono); white-space: nowrap; }
+  .d-tokens { display: flex; flex-wrap: wrap; gap: var(--dt-space-1) var(--dt-space-2); margin: 0; padding: 0; list-style: none; }
+  .d-inline-sample { font-size: var(--dt-text-sm); white-space: nowrap; }
+  .d-matrix .dt-fab-menu { min-block-size: 200px; justify-content: flex-end; }
+  .d-tokens li { padding: 0 var(--dt-space-2); border-radius: var(--dt-corner); background: var(--dt-surface); font: var(--dt-text-xs) / 1.9 var(--dt-font-mono); }
+}
+</style>
+</head>
+<body>
+
+<header class="d-bar">
+  <div class="d-bar-inner">
+    <h1 class="d-brand"><a href="../showcase/">墨點 Inkdot</a>　文件</h1>
+    <div class="d-controls">
+      <label class="dt-switch" data-size="sm">
+        <input class="dt-switch-input" type="checkbox" role="switch" id="theme-switch">
+        <span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span>
+        <span class="dt-switch-text">深色</span>
+      </label>
+      <div class="dt-select" data-size="sm">
+        <label class="dt-select-label" for="accent-select">強調色</label>
+        <div class="dt-select-control">
+          <select class="dt-select-native" id="accent-select">
+            <option value="#2B4BFF">鈷藍</option>
+            <option value="#E5391F">朱紅</option>
+            <option value="#1F8A55">森綠</option>
+            <option value="#F0A500">琥珀</option>
+            <option value="#D12A78">洋紅</option>
+          </select>
+          <svg class="dt-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="d-layout">
+  <nav class="d-toc" aria-label="元件目錄"><ol id="toc"></ol></nav>
+  <main class="d-main" id="docs"></main>
+</div>
+
+<script type="module">
+import * as button from '../components/button/button.js';
+import * as field from '../components/text-field/text-field.js';
+import * as checkbox from '../components/checkbox/checkbox.js';
+import * as select from '../components/select/select.js';
+import * as tabs from '../components/tabs/tabs.js';
+import * as dialog from '../components/dialog/dialog.js';
+import * as tooltip from '../components/tooltip/tooltip.js';
+import * as snackbar from '../components/snackbar/snackbar.js';
+import * as progress from '../components/progress/progress.js';
+import * as toggleButton from '../components/toggle-button/toggle-button.js';
+import * as splitButton from '../components/split-button/split-button.js';
+import * as fab from '../components/fab/fab.js';
+import * as fabMenu from '../components/fab-menu/fab-menu.js';
+import * as copyButton from '../components/copy-button/copy-button.js';
+import * as toolbar from '../components/toolbar/toolbar.js';
+import * as textarea from '../components/textarea/textarea.js';
+import * as password from '../components/password/password.js';
+import * as number from '../components/number/number.js';
+import * as search from '../components/search/search.js';
+import * as combobox from '../components/combobox/combobox.js';
+import * as tagInput from '../components/tag-input/tag-input.js';
+import * as chip from '../components/chip/chip.js';
+import * as slider from '../components/slider/slider.js';
+import * as rangeSlider from '../components/range-slider/range-slider.js';
+import * as rating from '../components/rating/rating.js';
+import * as otp from '../components/otp/otp.js';
+import * as calendar from '../components/calendar/calendar.js';
+import * as datePicker from '../components/date-picker/date-picker.js';
+import * as dateRange from '../components/date-range/date-range.js';
+import * as timePicker from '../components/time-picker/time-picker.js';
+import * as colorPicker from '../components/color-picker/color-picker.js';
+import * as upload from '../components/upload/upload.js';
+import * as form from '../components/form/form.js';
+
+const MODULES = [copyButton, button, field, checkbox, select, tabs, dialog, tooltip, snackbar, progress, toggleButton, splitButton, fab, fabMenu, toolbar, textarea, password, number, search, combobox, chip, tagInput, slider, rangeSlider, rating, otp, calendar, datePicker, dateRange, timePicker, colorPicker, upload, form];
+let n = 0;
+const uid = (p) => `${p}-${++n}`;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ── icons (24px grid) ── */
+const I = {
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17v.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/></svg>',
+  chevron: '<svg class="dt-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  box: '<span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span>',
+};
+const force = (s) => (['hover', 'focus', 'pressed'].includes(s) ? ` data-force="${s}"` : '');
+const SIZES = ['sm', 'md', 'lg'];
+const SIZE_LABEL = { sm: 'sm', md: 'md', lg: 'lg' };
+
+/* ── builders ── */
+const btn = (variant, state, size = 'md', label = '儲存變更') =>
+  `<button class="dt-button" type="button"${variant ? ` data-variant="${variant}"` : ''}${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}${state === 'disabled' ? ' disabled' : ''}${['loading', 'success'].includes(state) ? ` data-doc="${state}"` : ''}>${label}</button>`;
+
+const fieldHTML = (size, state) => {
+  const id = uid('f');
+  const val = ['filled', 'error', 'disabled', 'readonly', 'focus'].includes(state) ? (state === 'error' ? 'hello@dadaocheng' : '春季選物') : '';
+  const attrs = `${state === 'error' ? ' aria-invalid="true"' : ''}${state === 'disabled' ? ' disabled' : ''}${state === 'readonly' ? ' readonly' : ''}`;
+  const help = state === 'error' ? `<span class="dt-field-help">${I.alert}<span>缺少網域結尾</span></span>` : '<span class="dt-field-help">最多 24 字</span>';
+  return `<div class="dt-field"${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}><label class="dt-field-label" for="${id}">專案名稱</label><div class="dt-field-control"><input class="dt-field-input" id="${id}" type="text" maxlength="24" value="${val}" placeholder="例如 Spring Drop"${attrs}><button class="dt-field-clear" type="button" aria-label="清除">${I.x}</button></div><div class="dt-field-foot">${help}<span class="dt-field-count"></span></div></div>`;
+};
+
+const cbHTML = (size, state, label = '訂單編號') =>
+  `<label class="dt-checkbox"${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}><input class="dt-checkbox-input" type="checkbox"${['checked', 'disabled-checked'].includes(state) ? ' checked' : ''}${state === 'indeterminate' ? ' data-indeterminate' : ''}${state === 'error' ? ' aria-invalid="true"' : ''}${state.startsWith('disabled') ? ' disabled' : ''}>${I.box}<span class="dt-checkbox-text">${label}</span></label>`;
+
+const radioHTML = (size, state) => {
+  const name = uid('r');
+  return `<label class="dt-radio"${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}><input class="dt-radio-input" type="radio" name="${name}"${state === 'checked' ? ' checked' : ''}${state === 'error' ? ' aria-invalid="true"' : ''}${state === 'disabled' ? ' disabled' : ''}><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text">宅配到府</span></label>`;
+};
+
+const switchHTML = (size, state) =>
+  `<label class="dt-switch"${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}><input class="dt-switch-input" type="checkbox" role="switch"${['on', 'disabled-on'].includes(state) ? ' checked' : ''}${state.startsWith('disabled') ? ' disabled' : ''}><span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span><span class="dt-switch-text">自動同步</span></label>`;
+
+const selectHTML = (size, state) => {
+  const id = uid('s');
+  return `<div class="dt-select"${size !== 'md' ? ` data-size="${size}"` : ''}${force(state)}><label class="dt-select-label" for="${id}">取貨門市</label><div class="dt-select-control"><select class="dt-select-native" id="${id}"${state === 'error' ? ' aria-invalid="true"' : ''}${state === 'disabled' ? ' disabled' : ''}>${state === 'placeholder' ? '<option value="" selected>請選擇門市</option>' : ''}<option value="dihua">台北・迪化街</option><option value="chifeng">台北・赤峰街</option><option value="tainan">台南・正興街</option></select>${I.chevron}</div></div>`;
+};
+
+const tabHTML = (state) =>
+  `<div class="dt-tabs-list" role="tablist" aria-label="狀態示意" style="--_h: var(--dt-tabs-height-md); --_font: var(--dt-text-sm)"><button class="dt-tab" role="tab" type="button" aria-selected="${state === 'selected'}"${force(state)}${state === 'disabled' ? ' aria-disabled="true"' : ''}><span class="dt-tab-label">訂單 <span class="dt-tab-count">128</span></span></button></div>`;
+
+const cardHTML = (variant, state) => {
+  const t = uid('c');
+  const selectable = state === 'selected';
+  return `<div class="dt-card"${variant ? ` data-variant="${variant}"` : ''}${force(state)}${state === 'disabled' ? ' aria-disabled="true"' : ''}><div class="dt-card-head"><div><p class="dt-card-eyebrow">週報・第 45 週</p><h4 class="dt-card-title" id="${t}">${selectable ? 'Team 方案' : `<a class="dt-card-link" href="#card">迪化街選物店</a>`}</h4></div>${selectable ? `<label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" checked aria-labelledby="${t}">${I.box}</label>` : ''}</div><p class="dt-card-text">本週營收 NT$ 48,260，比上週多 37 筆訂單。</p></div>`;
+};
+
+const dialogHTML = (size, w) => {
+  const id = uid('d');
+  return `<div class="d-host" data-w="${w}"><p>${w === 'wide' ? '寬容器' : '窄容器'}</p><dialog class="dt-dialog" id="${id}" data-contained${size !== 'md' ? ` data-size="${size}"` : ''} aria-labelledby="${id}-t" data-doc="open"><div class="dt-dialog-panel"><header class="dt-dialog-head"><h2 class="dt-dialog-title" id="${id}-t">刪除「秋冬目錄 v3」？</h2><button class="dt-dialog-close" type="button" data-dt-close="cancel" aria-label="關閉">${I.close}</button></header><div class="dt-dialog-body"><p>42 個品項會一起移除。</p></div><footer class="dt-dialog-actions"><button class="dt-button" data-variant="ghost" type="button" data-dt-close="cancel">取消</button><button class="dt-button" data-variant="danger" type="button" data-dt-close="delete">${I.trash}刪除</button></footer></div></dialog></div>`;
+};
+
+const snackHTML = (tone, state) => {
+  const icon = tone === 'success' ? `<svg class="dt-snackbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>` : tone === 'danger' ? `<svg class="dt-snackbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17v.5"/></svg>` : '';
+  const msg = { default: '已封存 3 筆訂單', success: '已復原 3 筆訂單', danger: '同步失敗，請檢查網路' }[tone];
+  return `<div class="d-static-snack"><div class="dt-snackbar" data-tone="${tone}" data-state="open"><span class="dt-snackbar-dot" aria-hidden="true"></span>${icon}<p class="dt-snackbar-message">${msg}</p><button class="dt-snackbar-action" type="button"${force(state)}>${tone === 'danger' ? '重試' : '復原'}</button><button class="dt-snackbar-close" type="button" aria-label="關閉通知">${I.close}</button><span class="dt-snackbar-timer"></span></div></div>`;
+};
+
+const progressHTML = (size, state) => {
+  const value = { zero: 0, mid: 40, complete: 100, error: 62, paused: 35 }[state];
+  return `<div class="dt-progress"${size !== 'md' ? ` data-size="${size}"` : ''}${value !== undefined ? ` data-value="${value}"` : ''}${['error', 'paused'].includes(state) ? ` data-doc="${state}"` : ''}><div class="dt-progress-head"><span class="dt-progress-label">上傳照片</span><span class="dt-progress-value"></span></div><div class="dt-progress-track"></div><p class="dt-progress-help">4 個檔案・8.4 MB</p></div>`;
+};
+
+const grid = (cols, rows) => ({ cols, rows });
+
+/* ── batch 1 builders ── */
+const IC = {
+  pencil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>',
+  bold: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg>',
+  italic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14 5l-4 14"/></svg>',
+  alignL: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>',
+  alignC: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>',
+  chevDown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  chevL: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  chevR: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.5"/><path d="M20 4v5.5h-5.5"/></svg>',
+  order: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  product: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>',
+};
+const sz = (z) => (z !== 'md' ? ` data-size="${z}"` : '');
+const iconBtn = (v, s, z = 'md', icon = IC.pencil, label = '編輯') =>
+  `<button class="dt-icon-button" type="button" aria-label="${label}"${v ? ` data-variant="${v}"` : ''}${sz(z)}${force(s)}${s === 'disabled' ? ' disabled' : ''}${s === 'loading' ? ' aria-busy="true"' : ''}>${s === 'loading' ? IC.refresh : icon}</button>`;
+const toggleBtn = (s, z = 'md', iconOnly = false) =>
+  iconOnly
+    ? `<button class="dt-toggle-button" data-icon-only type="button" aria-label="收藏" aria-pressed="${s.startsWith('on')}"${sz(z)}${force(s.replace('on-', ''))}${s.endsWith('disabled') ? ' disabled' : ''}>${IC.star}</button>`
+    : `<button class="dt-toggle-button" type="button" aria-pressed="${s.startsWith('on')}"${sz(z)}${force(s.replace('on-', ''))}${s.endsWith('disabled') ? ' disabled' : ''}>${IC.pin}釘選</button>`;
+const group = (attached, v, s) =>
+  `<div class="dt-button-group"${attached ? ' data-attached' : ''} role="group" aria-label="切換訂單"><button class="dt-button" data-variant="${v}" data-size="sm" type="button"${force(s)}${s === 'disabled' ? ' disabled' : ''}>${IC.chevL}上一筆</button><button class="dt-button" data-variant="${v}" data-size="sm" type="button">下一筆${IC.chevR}</button></div>`;
+const split = (v, s, z = 'md') => {
+  const id = uid('sm');
+  return `<div class="dt-split-button"><button class="dt-button dt-split-main" type="button"${v ? ` data-variant="${v}"` : ''}${sz(z)}${force(s)}${s === 'disabled' ? ' disabled' : ''}${['loading', 'success'].includes(s) ? ` data-doc="${s}"` : ''}>發佈</button><button class="dt-button dt-split-toggle" type="button" aria-label="更多發佈方式"${v ? ` data-variant="${v}"` : ''}${sz(z)}${s === 'disabled' ? ' disabled' : ''}>${IC.chevDown}</button><div class="dt-split-menu" id="${id}" aria-label="發佈方式"><button class="dt-split-item" type="button">排程發佈</button><button class="dt-split-item" type="button">存成草稿</button></div></div>`;
+};
+const seg = (z, s) => {
+  const name = uid('seg');
+  const lab = (v, t, extra = '') => `<label class="dt-segment"${extra}><input class="dt-segment-input" type="radio" name="${name}" value="${v}"${v === 'week' ? ' checked' : ''}${s === 'disabled' && v === 'year' ? ' disabled' : ''}><span class="dt-segment-label">${t}</span></label>`;
+  return `<div class="dt-segmented" role="radiogroup" aria-label="期間"${sz(z)}>${lab('day', '日', force(s))}${lab('week', '週')}${lab('month', '月')}${lab('year', '年')}</div>`;
+};
+const fabHTML = (s, z = 'md', extended = false) =>
+  `<button class="dt-fab" type="button"${extended ? ' data-extended' : ' aria-label="新增訂單"'}${sz(z)}${force(s)}${s === 'disabled' ? ' disabled' : ''}${s === 'collapsed' ? ' data-collapsed' : ''}>${extended ? `${IC.pencil}<span class="dt-fab-label">建立訂單</span>` : I.plus}</button>`;
+const fabMenuHTML = (open) =>
+  `<div class="dt-fab-menu"${open ? ' data-doc="fab-open"' : ''}><div class="dt-fab-menu-list" aria-label="快速新增"><button class="dt-fab-menu-item" type="button"><span class="dt-fab-menu-label">新增訂單</span><span class="dt-fab-menu-icon">${IC.order}</span></button><button class="dt-fab-menu-item" type="button"><span class="dt-fab-menu-label">新增商品</span><span class="dt-fab-menu-icon">${IC.product}</span></button></div><button class="dt-fab" type="button" aria-label="快速新增">${I.plus}</button></div>`;
+const copyHTML = (iconOnly, s) =>
+  iconOnly
+    ? `<button class="dt-icon-button dt-copy-button" type="button" aria-label="複製訂單編號" data-copy-text="A-20931"${force(s)}${s === 'disabled' ? ' disabled' : ''}${['copied', 'error'].includes(s) ? ` data-doc="copy-${s}"` : ''}></button>`
+    : `<button class="dt-button dt-copy-button" data-variant="outline" data-size="sm" type="button" data-copy-text="https://dt.tw/s/9fK2x"${force(s)}${s === 'disabled' ? ' disabled' : ''}${['copied', 'error'].includes(s) ? ` data-doc="copy-${s}"` : ''}>複製連結</button>`;
+const linkHTML = (variant, s, z = 'md') => {
+  const attrs = `${force(s)}${s === 'disabled' ? ' aria-disabled="true"' : ''}`;
+  if (variant === 'inline') return `<span class="d-inline-sample">可在<a class="dt-link" href="#rules"${attrs}>出貨規則</a>查看</span>`;
+  if (variant === 'external') return `<a class="dt-link" data-variant="standalone" href="#tracking" target="_blank" rel="noopener"${sz(z)}${attrs}>物流追蹤${IC.external}<span class="dt-link-sr">（另開新視窗）</span></a>`;
+  return `<a class="dt-link" data-variant="standalone" href="#orders"${sz(z)}${attrs}>查看全部訂單${IC.arrow}</a>`;
+};
+const toolbarHTML = (vertical = false) =>
+  `<div class="dt-toolbar" aria-label="格式"${vertical ? ' aria-orientation="vertical"' : ''}><div class="dt-toolbar-group" role="group" aria-label="樣式"><button class="dt-toggle-button" data-icon-only type="button" aria-pressed="true" aria-label="粗體">${IC.bold}</button><button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="斜體">${IC.italic}</button></div><span class="dt-toolbar-divider"></span><div class="dt-toolbar-group" role="radiogroup" aria-label="對齊"><button class="dt-toggle-button" data-icon-only type="button" aria-checked="true" aria-label="靠左">${IC.alignL}</button><button class="dt-toggle-button" data-icon-only type="button" aria-checked="false" aria-label="置中">${IC.alignC}</button></div><span class="dt-toolbar-divider"></span><button class="dt-icon-button" type="button" aria-label="插入連結">${IC.link}</button></div>`;
+const ST = ['default', 'hover', 'focus', 'pressed', 'disabled'];
+const ST_LABEL = ['default', 'hover', 'focus-visible', 'pressed', 'disabled'];
+
+
+/* ── batch 2 builders ── */
+const FS = ['default', 'hover', 'focus', 'filled', 'error', 'disabled'];
+const FS_LABEL = ['default', 'hover', 'focus-visible', 'filled', 'error', 'disabled'];
+const fieldShell = (cls, z, s, label, control, help, extraAttrs = '') => `<div class="dt-field ${cls}"${sz(z)}${force(s)}${extraAttrs}><label class="dt-field-label" for="${control.id}">${label}</label><div class="dt-field-control">${control.html}</div><div class="dt-field-foot">${s === 'error' ? `<span class="dt-field-help">${I.alert}<span>${help.error}</span></span>` : `<span class="dt-field-help">${help.text}</span>`}${help.count ? '<span class="dt-field-count"></span>' : ''}</div></div>`;
+const stAttr = (s) => `${s === 'error' ? ' aria-invalid="true"' : ''}${s === 'disabled' ? ' disabled' : ''}`;
+const taHTML = (z, s) => { const id = uid('ta'); const v = ['filled', 'error', 'disabled', 'focus'].includes(s) ? '請放一樓管理室，週六下午再送。' : ''; return fieldShell('', z, s, '出貨備註', { id, html: `<textarea class="dt-field-input dt-textarea" id="${id}" rows="2" maxlength="120" placeholder="例如：請放管理室"${stAttr(s)}>${v}</textarea>` }, { text: '會印在出貨單上', error: '備註不能超過 120 字', count: true }); };
+const pwHTML = (z, s) => { const id = uid('pw'); const v = ['filled', 'error', 'disabled', 'focus'].includes(s) ? (s === 'error' ? 'spring' : 'Time2026!') : ''; return fieldShell('dt-password', z, s, '新密碼', { id, html: `<input class="dt-field-input" id="${id}" type="password" value="${v}"${stAttr(s)}><button class="dt-password-reveal" type="button"${s === 'disabled' ? ' disabled' : ''}></button>` }, { text: '至少 8 個字元', error: '太短了，至少 8 個字元' }, ' data-strength'); };
+const numHTML = (z, s) => { const id = uid('qty'); const v = s === 'max' ? 10 : (s === 'error' ? 12 : 2); return fieldShell('dt-number', z, s === 'max' ? 'default' : s, '購買數量', { id, html: `<button class="dt-number-step" type="button" data-step="-1"></button><input class="dt-field-input" id="${id}" type="number" min="1" max="10" value="${v}"${stAttr(s)}><span class="dt-field-affix">件</span><button class="dt-number-step" type="button" data-step="1"></button>` }, { text: '每人限購 10 件', error: '超過限購數量' }); };
+const searchHTML = (z, s) => { const id = uid('q'); const list = uid('ql'); const v = ['filled', 'focus'].includes(s) ? '帆布' : ''; return `<form class="dt-field dt-search" role="search"${sz(z)}${force(s)}><label class="dt-field-label" for="${id}">搜尋商品</label><div class="dt-field-control"><svg class="dt-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input class="dt-field-input" id="${id}" type="search" list="${list}" value="${v}" placeholder="商品名稱或編號"${s === 'disabled' ? ' disabled' : ''}><button class="dt-field-clear" type="button" aria-label="清除">${I.x}</button><kbd class="dt-search-kbd" aria-hidden="true">/</kbd></div><datalist id="${list}"><option value="帆布托特包"></option><option value="帆布零錢包"></option><option value="麻布圍裙"></option></datalist></form>`; };
+const cbHTML2 = (z, s) => { const id = uid('city'); const list = uid('cl'); const v = ['filled', 'focus'].includes(s) ? 'TNN' : (s === 'error' ? '台南' : ''); return fieldShell('dt-combobox', z, s, '寄件縣市', { id, html: `<input class="dt-field-input" id="${id}" list="${list}" value="${v}" placeholder="輸入或選擇"${stAttr(s)}><button class="dt-combobox-toggle" type="button" aria-label="顯示所有縣市"${s === 'disabled' ? ' disabled' : ''}>${IC.chevDown}</button><datalist id="${list}"><option value="TPE">台北市</option><option value="TXG">台中市</option><option value="TNN">台南市</option></datalist>` }, { text: '只能選擇清單中的縣市', error: '請從清單選擇' }, ' data-strict'); };
+const tagHTML = (z, s) => { const id = uid('tags'); const list = uid('tl'); const chips = s === 'default' ? '' : '<span class="dt-chip" data-value="handmade"><span class="dt-chip-label">手作</span><button class="dt-chip-remove" type="button"></button></span><span class="dt-chip" data-value="eco"><span class="dt-chip-label">環保材質</span><button class="dt-chip-remove" type="button"></button></span>'; return `<div class="dt-field dt-tag-input" data-allow-new data-max="5"${sz(z)}${force(s)}><label class="dt-field-label" for="${id}">商品標籤</label><div class="dt-field-control"><span class="dt-tag-list">${chips}</span><input class="dt-field-input" id="${id}" name="tags" list="${list}" placeholder="輸入後按 Enter"${stAttr(s)}></div><div class="dt-field-foot">${s === 'error' ? `<span class="dt-field-help">${I.alert}<span>至少選 3 個標籤</span></span>` : '<span class="dt-field-help">按 Enter 新增</span>'}<span class="dt-tag-count"></span></div><datalist id="${list}"><option value="handmade">手作</option><option value="eco">環保材質</option><option value="gift">送禮推薦</option></datalist></div>`; };
+const chipHTML = (v, s, z = 'md') => {
+  const st = `${sz(z)}${force(s.replace('on-', ''))}${s.endsWith('disabled') ? ' disabled' : ''}`;
+  if (v === 'filter') return `<button class="dt-chip" type="button" aria-pressed="${s.startsWith('on')}"${st}>免運</button>`;
+  if (v === 'suggestion') return `<button class="dt-chip" data-variant="suggestion" type="button"${st}>${I.plus}加上贈品卡</button>`;
+  return `<span class="dt-chip" data-variant="input"${sz(z)}${force(s)}><span class="dt-chip-label">台北市</span><button class="dt-chip-remove" type="button"${s === 'disabled' ? ' disabled' : ''}></button></span>`;
+};
+const sliderHTML = (z, s) => { const id = uid('sl'); return `<div class="dt-slider"${sz(z)}${force(s)}><div class="dt-slider-head"><label class="dt-slider-label" for="${id}">預算上限</label><output class="dt-slider-value" for="${id}"></output></div><div class="dt-slider-control"><input class="dt-slider-input" id="${id}" type="range" min="0" max="30000" step="1000" value="12000" data-format="currency"${s === 'disabled' ? ' disabled' : ''}></div></div>`; };
+const rangeHTML = (z, s) => { const l = uid('rl'); return `<div class="dt-range" role="group" aria-labelledby="${l}"${sz(z)}${force(s)}><div class="dt-slider-head"><span class="dt-slider-label" id="${l}">價格區間</span><output class="dt-slider-value"></output></div><div class="dt-range-control"><input class="dt-range-input" type="range" min="0" max="5000" step="100" value="800" aria-label="最低價格" data-format="currency"${s === 'disabled' ? ' disabled' : ''}><input class="dt-range-input" type="range" min="0" max="5000" step="100" value="3200" aria-label="最高價格" data-format="currency"${s === 'disabled' ? ' disabled' : ''}></div></div>`; };
+const ratingHTML = (z, s) => { const n = uid('rt'); const val = s === 'selected' ? 4 : 0; const stars = [['很差', 1], ['不太好', 2], ['普通', 3], ['很好', 4], ['超棒', 5]].map(([t, v]) => `<label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="${n}" value="${v}" aria-label="${v} 星：${t}"${v === val ? ' checked' : ''}${s === 'disabled' ? ' disabled' : ''}></label>`).join(''); return `<fieldset class="dt-rating"${sz(z)}${force(s)}><legend class="dt-rating-legend">購物體驗</legend><div class="dt-rating-row"><span class="dt-rating-stars">${stars}</span><output class="dt-rating-value">尚未評分</output></div></fieldset>`; };
+const ratingRO = (v, z = 'md') => `<div class="dt-rating" data-readonly${sz(z)} style="--_value: ${v}"><div class="dt-rating-row"><span class="dt-rating-stars"></span><span class="dt-rating-value">${v}</span></div></div>`;
+
+const DOCS_BATCH2 = [
+  {
+    id: 'textarea', title: '多行文字', en: 'Textarea', css: 'textarea',
+    summary: '多行輸入，隨內容長高（rows 是最少行數，上限 --dt-textarea-max-h 後內部捲動）。長高是瞬間的，不做高度動畫。放在 .dt-field 內。',
+    example: `<div class="dt-field">\n  <label class="dt-field-label" for="note">出貨備註</label>\n  <div class="dt-field-control">\n    <textarea class="dt-field-input dt-textarea" id="note" rows="2" maxlength="120"></textarea>\n  </div>\n  <div class="dt-field-foot"><span class="dt-field-help">會印在出貨單上</span><span class="dt-field-count"></span></div>\n</div>`,
+    live: taHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => taHTML(z, s)) }))) }],
+    keys: [['Tab', '進入欄位'], ['Enter', '換行'], ['Shift + Tab', '離開欄位']],
+  },
+  {
+    id: 'password', title: '密碼欄位', en: 'Password', css: 'password',
+    summary: '顯示／隱藏切換（保留游標位置）、大寫鎖定提示；加 data-strength 顯示 4 段強度並以文字說明（停止輸入後才朗讀，避免逐字打斷）。',
+    example: `<div class="dt-field dt-password" data-strength>\n  <label class="dt-field-label" for="pw">新密碼</label>\n  <div class="dt-field-control">\n    <input class="dt-field-input" id="pw" type="password" autocomplete="new-password">\n    <button class="dt-password-reveal" type="button"></button>\n  </div>\n  <div class="dt-field-foot"><span class="dt-field-help">至少 8 個字元，混合大小寫、數字或符號</span></div>\n</div>`,
+    live: pwHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => pwHTML(z, s)) }))) }],
+    keys: [['Tab', '欄位 → 顯示密碼按鈕'], ['Enter／Space（按鈕）', '切換顯示／隱藏']],
+  },
+  {
+    id: 'number', title: '數字加減', en: 'Number stepper', css: 'number',
+    summary: '原生 number 輸入（↑ ↓ 是原生的）加上 − ／ + 按鈕；按住會連續加減，到上下限時按鈕停用。按鈕不在 Tab 順序中（APG spinbutton）。',
+    example: `<div class="dt-field dt-number">\n  <label class="dt-field-label" for="qty">購買數量</label>\n  <div class="dt-field-control">\n    <button class="dt-number-step" type="button" data-step="-1" aria-label="減少數量"></button>\n    <input class="dt-field-input" id="qty" type="number" min="1" max="10" value="2" inputmode="numeric">\n    <span class="dt-field-affix">件</span>\n    <button class="dt-number-step" type="button" data-step="1" aria-label="增加數量"></button>\n  </div>\n</div>`,
+    live: numHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible', '到上限', 'error', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'max', 'error', 'disabled'].map((s) => numHTML(z, s)) }))) }],
+    keys: [['↑ ↓', '加減一個 step'], ['PageUp／PageDown', '原生大步加減（依瀏覽器）'], ['輸入後 Tab', '超出範圍時自動夾回上下限']],
+  },
+  {
+    id: 'search', title: '搜尋框', en: 'Search', css: 'search',
+    summary: '<form role="search"> 加上建議清單（來自 <datalist>，相符字標示），空白時顯示這次的最近搜尋。data-shortcut="/" 讓 / 鍵從頁面任何地方聚焦。依賴 text-field 與 combobox。',
+    example: `<form class="dt-field dt-search" role="search" data-shortcut="/">\n  <label class="dt-field-label" for="q">搜尋商品</label>\n  <div class="dt-field-control">\n    <svg class="dt-search-icon" …/>\n    <input class="dt-field-input" id="q" type="search" list="q-list">\n    <button class="dt-field-clear" type="button" aria-label="清除搜尋">…</button>\n    <kbd class="dt-search-kbd" aria-hidden="true">/</kbd>\n  </div>\n  <datalist id="q-list"><option value="帆布托特包" data-desc="12 件"></option></datalist>\n</form>\n<!-- 送出時派發 dt-search { query } -->`,
+    live: searchHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'filled', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'filled', 'disabled'].map((s) => searchHTML(z, s)) }))) }],
+    keys: [['/', '從頁面任何地方聚焦（有 data-shortcut 時）'], ['↓ ↑', '開啟建議並移動'], ['Enter', '有選中建議時搜尋該建議，否則搜尋輸入文字'], ['Esc', '關閉建議；再按一次清空']],
+  },
+  {
+    id: 'combobox', title: '自動完成', en: 'Combobox', css: 'combobox',
+    summary: '從 <input list> + <datalist> 漸進增強：無 JS 時是瀏覽器原生建議；有 JS 時是 APG combobox，表單值由隱藏欄位送出，data-strict 只接受清單中的值。',
+    example: `<div class="dt-field dt-combobox" data-strict>\n  <label class="dt-field-label" for="city">寄件縣市</label>\n  <div class="dt-field-control">\n    <input class="dt-field-input" id="city" name="city" list="city-list">\n    <button class="dt-combobox-toggle" type="button" aria-label="顯示所有縣市">…</button>\n  </div>\n  <datalist id="city-list"><option value="TPE">台北市</option><option value="TXG">台中市</option></datalist>\n</div>`,
+    live: cbHTML2('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => cbHTML2(z, s)) }))) }],
+    keys: [['↓／Alt + ↓', '開啟清單（Alt + ↓ 只開不移動）'], ['↑ ↓', '移動選項（循環）'], ['Home／End', '第一個／最後一個選項'], ['Enter', '選取'], ['Esc', '關閉；再按一次清空'], ['Tab', '離開；data-strict 時未相符的文字會還原']],
+  },
+  {
+    id: 'tag-input', title: '標籤多選', en: 'Tag input', css: 'tag-input',
+    summary: '把多個值變成可移除的 Chip，建議來自 <datalist>（已選的不再出現）；data-allow-new 允許新增、data-max 設上限。新增與移除都會朗讀。依賴 text-field、chip、combobox。',
+    example: `<div class="dt-field dt-tag-input" data-allow-new data-max="5">\n  <label class="dt-field-label" for="tags">商品標籤</label>\n  <div class="dt-field-control">\n    <span class="dt-tag-list">\n      <span class="dt-chip" data-value="handmade"><span class="dt-chip-label">手作</span><button class="dt-chip-remove" type="button"></button></span>\n    </span>\n    <input class="dt-field-input" id="tags" name="tags" list="tag-list">\n  </div>\n  <div class="dt-field-foot"><span class="dt-field-help">按 Enter 新增</span><span class="dt-tag-count"></span></div>\n  <datalist id="tag-list"><option value="gift">送禮推薦</option></datalist>\n</div>`,
+    live: tagHTML('md', 'filled'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['空白', 'hover', 'focus-visible', '有標籤', 'error', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'filled', 'error', 'disabled'].map((s) => tagHTML(z, s)) }))) }],
+    keys: [['↓ ↑', '開啟並移動建議'], ['Enter／,', '加入選中的建議或輸入的文字'], ['Backspace（空白時）', '移除最後一個標籤'], ['Tab', '移到每個標籤的 ×'], ['Enter／Backspace／Delete（×）', '移除該標籤，焦點移到下一個']],
+  },
+  {
+    id: 'chip', title: 'Chip', en: 'Chip', css: 'chip',
+    summary: '篩選（aria-pressed，選取時文字前出現墨點）、輸入（可移除的值）、建議（虛線，一鍵動作）。視覺 28／32／40px，點擊範圍一律延伸到 44px。',
+    example: `<div class="dt-chip-group" role="group" aria-label="篩選商品">\n  <button class="dt-chip" type="button" aria-pressed="true">有庫存</button>\n  <button class="dt-chip" type="button" aria-pressed="false">免運</button>\n</div>\n<span class="dt-chip" data-variant="input"><span class="dt-chip-label">台北市</span><button class="dt-chip-remove" type="button"></button></span>\n<button class="dt-chip" data-variant="suggestion" type="button">加上贈品卡</button>`,
+    live: `<div class="dt-chip-group" role="group" aria-label="範例">${chipHTML('filter', 'on')}${chipHTML('filter', 'off')}${chipHTML('input', 'default')}${chipHTML('suggestion', 'default')}</div>`,
+    matrices: [{ title: '類型 × 狀態', ...grid(['default', 'selected', 'hover', 'focus-visible', 'pressed', 'disabled'], [
+      { label: 'filter', cells: ['off', 'on', 'hover', 'focus', 'pressed', 'disabled'].map((s) => chipHTML('filter', s)) },
+      { label: 'suggestion', cells: ['default', 'default', 'hover', 'focus', 'pressed', 'disabled'].map((s) => chipHTML('suggestion', s)) },
+      { label: 'input', cells: ['default', 'default', 'hover', 'default', 'default', 'disabled'].map((s) => chipHTML('input', s)) },
+    ]) }, { title: '尺寸', ...grid(['sm', 'md', 'lg'], ['filter', 'input', 'suggestion'].map((v) => ({ label: v, cells: SIZES.map((z) => chipHTML(v, v === 'filter' ? 'on' : 'default', z)) }))) }],
+    keys: [['Tab', '移到 Chip（輸入 Chip 移到 ×）'], ['Enter／Space', '切換篩選或執行建議'], ['Backspace／Delete（×）', '移除輸入 Chip']],
+  },
+  {
+    id: 'slider', title: '滑桿', en: 'Slider', css: 'slider',
+    summary: '原生 range（鍵盤、表單值、讀屏原生），填色軌道、環形墨點滑塊，拖曳或聚焦時上方浮出數值。data-format="currency" 顯示 NT$，同時寫入 aria-valuetext。',
+    example: `<div class="dt-slider">\n  <div class="dt-slider-head"><label class="dt-slider-label" for="budget">單筆預算上限</label><output class="dt-slider-value" for="budget"></output></div>\n  <div class="dt-slider-control"><input class="dt-slider-input" id="budget" type="range" min="0" max="30000" step="1000" value="12000" data-format="currency"></div>\n</div>`,
+    live: sliderHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed（拖曳）', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'pressed', 'disabled'].map((s) => sliderHTML(z, s)) }))) }],
+    keys: [['← → ↑ ↓', '加減一個 step'], ['PageUp／PageDown', '大步加減'], ['Home／End', '最小值／最大值']],
+  },
+  {
+    id: 'range-slider', title: '範圍滑桿', en: 'Range slider', css: 'range-slider',
+    summary: '兩個原生 range 疊在同一條軌道上，各自保有原生鍵盤；data-min-gap（以 step 計）讓兩端不會交錯，最後移動的滑塊在上層。依賴 slider。',
+    example: `<div class="dt-range" role="group" aria-labelledby="price-l" data-min-gap="2">\n  <div class="dt-slider-head"><span class="dt-slider-label" id="price-l">價格區間</span><output class="dt-slider-value"></output></div>\n  <div class="dt-range-control">\n    <input class="dt-range-input" type="range" min="0" max="5000" step="100" value="800" aria-label="最低價格" data-format="currency">\n    <input class="dt-range-input" type="range" min="0" max="5000" step="100" value="3200" aria-label="最高價格" data-format="currency">\n  </div>\n</div>`,
+    live: rangeHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible（最低）', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'disabled'].map((s) => rangeHTML(z, s)) }))) }],
+    keys: [['Tab', '最低 → 最高'], ['← → ↑ ↓', '加減一個 step（不會越過另一端）'], ['Home／End', '各自的最小值／最大值']],
+  },
+  {
+    id: 'rating', title: '星星評分', en: 'Rating', css: 'rating',
+    summary: '原生 radio 群組（方向鍵原生），滑鼠移過時預覽、選取時星星彈一下；每顆星 44px 點擊範圍。data-readonly 是可帶小數的分數圖示（role="img"）。',
+    example: `<fieldset class="dt-rating">\n  <legend class="dt-rating-legend">這次購物體驗</legend>\n  <div class="dt-rating-row">\n    <span class="dt-rating-stars">\n      <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="rate" value="1" aria-label="1 星：很差"></label>\n      …（共 5 顆）\n    </span>\n    <output class="dt-rating-value">尚未評分</output>\n  </div>\n</fieldset>\n<div class="dt-rating" data-readonly style="--_value: 4.6"><div class="dt-rating-row"><span class="dt-rating-stars"></span></div></div>`,
+    live: `${ratingHTML('md', 'default')}${ratingRO(4.6)}`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['未評分', 'hover（預覽 4 星）', 'focus-visible', '已選 4 星', 'disabled'], SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'selected', 'disabled'].map((s) => ratingHTML(z, s)) }))) },
+      { title: '唯讀分數', ...grid(['2.5', '4.6', '5'], SIZES.map((z) => ({ label: z, cells: [2.5, 4.6, 5].map((v) => ratingRO(v, z)) }))) }],
+    keys: [['Tab', '進入群組（落在已選星數）'], ['← → ↑ ↓', '改變星數'], ['Space', '選取聚焦中的星數']],
+  },
+];
+
+
+/* ── batch 3 builders ── */
+const otpHTML = (s) => { const id = uid('otp'); const v = { filled: '1357', error: '135790', success: '246810' }[s] || ''; return `<div class="dt-otp" data-length="6"${force(s)}${['error', 'success'].includes(s) ? ` data-doc="otp-${s}"` : ''}><label class="dt-otp-label" for="${id}">簡訊驗證碼</label><div class="dt-otp-control"><input class="dt-otp-input" id="${id}" type="text" value="${v}"${s === 'disabled' ? ' disabled' : ''}></div><p class="dt-otp-help">已傳送到 0912-***-678</p></div>`; };
+const calHTML = (mode) => { const t = new Date(); const p = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; const add = (n) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + n);
+  if (mode === 'range') return `<div class="dt-calendar" data-mode="range" data-start="${p(add(1))}" data-end="${p(add(6))}"></div>`;
+  if (mode === 'limits') return `<div class="dt-calendar" data-min="${p(t)}" data-max="${p(add(20))}" data-disabled="${p(add(3))} ${p(add(4))}"></div>`;
+  return `<div class="dt-calendar" data-value="${p(add(2))}"></div>`; };
+const dpHTML = (z, s) => { const id = uid('dp'); return `<div class="dt-field dt-date-picker"${sz(z)}${force(s)}><label class="dt-field-label" for="${id}">預計出貨日</label><div class="dt-field-control"><input class="dt-field-input" id="${id}" type="date" value="${['filled', 'focus'].includes(s) ? '2026-12-18' : ''}"${stAttr(s)}><button class="dt-picker-toggle" type="button"${s === 'disabled' ? ' disabled' : ''}></button></div><div class="dt-field-foot">${s === 'error' ? `<span class="dt-field-help">${I.alert}<span>日期格式：2026/12/04</span></span>` : '<span class="dt-field-help">可直接輸入</span>'}</div></div>`; };
+const drHTML = (z, s) => { const id = uid('dr'); return `<div class="dt-field dt-date-range"${sz(z)}${force(s)}><label class="dt-field-label" for="${id}">報表期間</label><div class="dt-field-control"><input class="dt-field-input" id="${id}" type="date" aria-label="開始日期" value="${['filled', 'focus'].includes(s) ? '2026-12-01' : ''}"${stAttr(s)}><span class="dt-date-range-sep" aria-hidden="true">–</span><input class="dt-field-input" type="date" aria-label="結束日期" value="${['filled', 'focus'].includes(s) ? '2026-12-07' : ''}"${stAttr(s)}><button class="dt-picker-toggle" type="button"${s === 'disabled' ? ' disabled' : ''}></button></div><div class="dt-field-foot">${s === 'error' ? `<span class="dt-field-help">${I.alert}<span>結束日期要在開始日期之後</span></span>` : '<span class="dt-field-help">可用快速選項</span>'}</div></div>`; };
+const tpHTML = (z, s) => { const id = uid('tp'); return `<div class="dt-field dt-time-picker" data-min="10:00" data-max="19:00" data-step="30" data-booked="12:00"${sz(z)}${force(s)}><label class="dt-field-label" for="${id}">取件時間</label><div class="dt-field-control"><svg class="dt-time-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><input class="dt-field-input" id="${id}" type="time" value="${['filled', 'focus'].includes(s) ? '14:30' : (s === 'error' ? '20:00' : '')}"${stAttr(s)}><button class="dt-combobox-toggle" type="button" aria-label="顯示所有時段"${s === 'disabled' ? ' disabled' : ''}>${IC.chevDown}</button></div><div class="dt-field-foot">${s === 'error' ? `<span class="dt-field-help">${I.alert}<span>請選 10:00–19:00 之間</span></span>` : '<span class="dt-field-help">營業時間 10:00–19:00</span>'}</div></div>`; };
+const SW = [['鈷藍', '#2B4BFF'], ['朱紅', '#E5391F'], ['琥珀', '#F0A500'], ['石墨', '#3A3A3A']];
+const colorHTML = (s) => { const n = uid('cl'); const id = uid('hex'); return `<fieldset class="dt-color"><legend class="dt-color-legend">標籤顏色</legend><div class="dt-color-swatches">${SW.map(([name, hex], i) => `<label class="dt-color-swatch" style="--_swatch: ${hex}"${i === 1 ? force(s) : ''}><input class="dt-color-input" type="radio" name="${n}" value="${hex}" aria-label="${name}"${(s === 'selected' && i === 1) || (s !== 'selected' && i === 0) ? ' checked' : ''}${s === 'disabled' ? ' disabled' : ''}><span class="dt-color-chip"></span></label>`).join('')}<label class="dt-color-swatch" data-custom><input class="dt-color-native" type="color" aria-label="自訂顏色"${s === 'disabled' ? ' disabled' : ''}><span class="dt-color-chip"></span></label></div><div class="dt-field dt-color-hex" data-size="sm"><label class="dt-field-label" for="${id}">色碼</label><div class="dt-field-control"><span class="dt-color-preview" aria-hidden="true"></span><span class="dt-field-affix">#</span><input class="dt-field-input" id="${id}" type="text" maxlength="7"${s === 'disabled' ? ' disabled' : ''}></div><div class="dt-field-foot"><span class="dt-field-help">6 位十六進位</span></div></div></fieldset>`; };
+const uploadHTML = (s) => `<div class="dt-upload" data-max-size="10"${s === 'files' ? ' data-doc="upload-files"' : ''}><label class="dt-upload-zone"${force(s)}${s === 'drag' ? ' data-drag' : ''}><input class="dt-upload-input" type="file" multiple accept="image/*,.pdf"${s === 'disabled' ? ' disabled' : ''}><svg class="dt-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v5h14v-5"/></svg><span class="dt-upload-title">拖曳檔案到這裡，或 <u>選擇檔案</u></span><span class="dt-upload-hint">JPG、PNG、PDF・單檔 10 MB 以內</span></label><ul class="dt-upload-list"></ul></div>`;
+const formHTML = (s) => { const a = uid('fa'), b = uid('fb'); return `<form class="dt-form" data-mark-optional${s === 'error' ? ' data-doc="form-error"' : ''}><div class="dt-form-summary" hidden></div><fieldset class="dt-form-group"><legend class="dt-form-legend">收件資訊</legend><p class="dt-form-desc">只用來寄送這筆訂單。</p><div class="dt-form-grid"><div class="dt-field" data-size="sm"><label class="dt-field-label" for="${a}">收件人</label><div class="dt-field-control"><input class="dt-field-input" id="${a}" required></div><div class="dt-field-foot"><span class="dt-field-help">與證件相同的姓名</span></div></div><div class="dt-field" data-size="sm"><label class="dt-field-label" for="${b}">電子信箱</label><div class="dt-field-control"><input class="dt-field-input" id="${b}" type="email" value="${s === 'error' ? 'hello@' : ''}"></div><div class="dt-field-foot"><span class="dt-field-help">寄送電子發票</span></div></div></div></fieldset><div class="dt-form-actions"><button class="dt-button" type="submit">確認收件資訊</button></div></form>`; };
+
+const DOCS_BATCH3 = [
+  {
+    id: 'otp', title: '驗證碼輸入', en: 'One-time code', css: 'otp',
+    summary: '一個真正的輸入框（autocomplete="one-time-code"，可貼上、可簡訊自動填入）疊在畫出來的格子上，讀屏器看到的是一般文字欄位。填滿時派發 dt-complete，由主程式回覆 success() 或 error()。',
+    example: `<div class="dt-otp" data-length="6">\n  <label class="dt-otp-label" for="otp">輸入簡訊驗證碼</label>\n  <div class="dt-otp-control"><input class="dt-otp-input" id="otp" type="text"></div>\n  <p class="dt-otp-help">已傳送到 0912-***-678</p>\n</div>\n<!-- el.addEventListener('dt-complete', e => verify(e.detail.code)) -->`,
+    live: otpHTML('default'),
+    matrices: [{ title: '狀態', ...grid(['空白', 'hover', 'focus-visible', '輸入中', 'error', 'success', 'disabled'], [{ label: '6 碼', cells: ['default', 'hover', 'focus', 'filled', 'error', 'success', 'disabled'].map(otpHTML) }]) }],
+    keys: [['數字鍵', '依序填入'], ['Backspace', '刪除最後一碼'], ['Ctrl／⌘ + V', '貼上整組驗證碼（非數字自動去除）']],
+  },
+  {
+    id: 'calendar', title: '日曆', en: 'Calendar', css: 'calendar',
+    summary: '月份格線（APG 日期選擇格線）。今天以細框標示，選取是葉形強調色填色；區間模式在兩端之間畫出淺色帶。換月時從移動方向滑入。日期格隨容器寬度縮放，最大 44px。',
+    example: `<div class="dt-calendar" data-value="2026-12-18" data-min="2026-12-04" data-disabled="2026-12-25"></div>\n<div class="dt-calendar" data-mode="range" data-start="2026-12-01" data-end="2026-12-07"></div>\n<!-- 派發 dt-change { value } 或 { start, end } -->`,
+    live: calHTML('single'),
+    matrices: [{ title: '模式', ...grid(['單日', '區間', '最小／最大與停用日'], [{ label: 'calendar', cells: [calHTML('single'), calHTML('range'), calHTML('limits')] }]) }],
+    keys: [['Tab', '進入格線（落在選取日或今天）'], ['← →', '前一天／後一天'], ['↑ ↓', '上週／下週同一天'], ['Home／End', '這週第一天／最後一天'], ['PageUp／PageDown', '上個月／下個月'], ['Shift + PageUp／PageDown', '去年／明年'], ['Enter／Space', '選取']],
+  },
+  {
+    id: 'date-picker', title: '日期選擇器', en: 'Date picker', css: 'date-picker',
+    summary: '從 <input type="date"> 增強：可直接輸入（2026/12/4、12/4），也可開日曆選擇；ISO 值由隱藏欄位送出。日曆浮層是非 modal 對話框，Tab 在其中循環，Esc 回到按鈕；窄螢幕變成底部面板。依賴 text-field、icon-button、calendar。',
+    example: `<div class="dt-field dt-date-picker">\n  <label class="dt-field-label" for="ship">預計出貨日</label>\n  <div class="dt-field-control">\n    <input class="dt-field-input" id="ship" type="date" name="ship_date" min="2026-12-04">\n    <button class="dt-picker-toggle" type="button"></button>\n  </div>\n</div>`,
+    live: dpHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => dpHTML(z, s)) }))) }],
+    keys: [['輸入日期後 Tab', '解析並驗證（格式錯誤會顯示訊息）'], ['Alt + ↓', '開啟日曆'], ['Enter／Space（按鈕）', '開啟日曆並聚焦選取日'], ['日曆內', '同「日曆」的方向鍵'], ['Esc', '關閉並回到按鈕']],
+  },
+  {
+    id: 'date-range', title: '日期區間選擇器', en: 'Date range picker', css: 'date-range',
+    summary: '開始與結束兩個輸入共用一個欄位，浮層裡有快速選項（今天、最近 7 天、本月…）與區間日曆：第一次點開始、第二次點結束，移過時預覽區間，底部朗讀天數。依賴 date-picker、calendar、chip。',
+    example: `<div class="dt-field dt-date-range">\n  <label class="dt-field-label" for="from">報表期間</label>\n  <div class="dt-field-control">\n    <input class="dt-field-input" id="from" type="date" name="from" aria-label="開始日期">\n    <span class="dt-date-range-sep" aria-hidden="true">–</span>\n    <input class="dt-field-input" type="date" name="to" aria-label="結束日期">\n    <button class="dt-picker-toggle" type="button"></button>\n  </div>\n</div>`,
+    live: drHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => drHTML(z, s)) }))) }],
+    keys: [['Tab', '開始 → 結束 → 日曆按鈕'], ['Enter／Space（按鈕）', '開啟浮層'], ['浮層內 Tab', '快速選項 → 日曆 → 完成（循環）'], ['Esc', '關閉並回到按鈕']],
+  },
+  {
+    id: 'time-picker', title: '時間選擇器', en: 'Time picker', css: 'time-picker',
+    summary: '從 <input type="time"> 增強成 HH:MM 文字＋時段清單（data-min／max／step），已預約的時段列出但停用並寫明原因。可輸入「930」自動變成 09:30。依賴 text-field、combobox。',
+    example: `<div class="dt-field dt-time-picker" data-min="10:00" data-max="19:00" data-step="30" data-booked="12:00 15:30">\n  <label class="dt-field-label" for="pickup">門市取件時間</label>\n  <div class="dt-field-control">\n    <input class="dt-field-input" id="pickup" type="time" name="pickup">\n    <button class="dt-combobox-toggle" type="button" aria-label="顯示所有時段">…</button>\n  </div>\n</div>`,
+    live: tpHTML('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(FS_LABEL, SIZES.map((z) => ({ label: z, cells: FS.map((s) => tpHTML(z, s)) }))) }],
+    keys: [['↓ ↑', '開啟時段並移動（略過已預約）'], ['數字', '篩選時段'], ['Enter', '選取'], ['Esc', '關閉'], ['Tab', '離開並整理格式']],
+  },
+  {
+    id: 'color-picker', title: '顏色選擇器', en: 'Color picker', css: 'color-picker',
+    summary: '預設色票（原生 radio，方向鍵原生）＋自訂顏色（原生 color 輸入）＋色碼欄位，三者同步。勾號依色票本身的亮度選黑或白；每個色票都有名稱。',
+    example: `<fieldset class="dt-color">\n  <legend class="dt-color-legend">標籤顏色</legend>\n  <div class="dt-color-swatches">\n    <label class="dt-color-swatch" style="--_swatch: #2B4BFF"><input class="dt-color-input" type="radio" name="color" value="#2B4BFF" aria-label="鈷藍" checked><span class="dt-color-chip"></span></label>\n    …\n    <label class="dt-color-swatch" data-custom><input class="dt-color-native" type="color" aria-label="自訂顏色"><span class="dt-color-chip"></span></label>\n  </div>\n  <div class="dt-field dt-color-hex">…<div class="dt-field-control"><span class="dt-color-preview"></span><span class="dt-field-affix">#</span><input class="dt-field-input" …></div>…</div>\n</fieldset>`,
+    live: colorHTML('default'),
+    matrices: [{ title: '狀態（第二個色票）', ...grid(['未選', 'hover', 'focus-visible', '已選', 'disabled'], [{ label: 'swatches', cells: ['default', 'hover', 'focus', 'selected', 'disabled'].map(colorHTML) }]) }],
+    keys: [['Tab', '進入色票群組 → 自訂顏色 → 色碼'], ['← → ↑ ↓', '換色票'], ['Enter／Space（自訂）', '開啟系統色盤'], ['色碼欄位 Tab', '套用並驗證格式']],
+  },
+  {
+    id: 'upload', title: '檔案上傳', en: 'File upload', css: 'upload',
+    summary: '拖放區是隱藏檔案輸入的 <label>：點擊、Enter／Space、拖放、貼上都能加入檔案；類型、大小、數量即時檢查。上傳由主程式處理（dt-files），用 setProgress／done／fail 回報；失敗的檔案有重試鈕。依賴 icon-button、progress。',
+    example: `<div class="dt-upload" data-max-size="10" data-max-files="5">\n  <label class="dt-upload-zone">\n    <input class="dt-upload-input" type="file" multiple accept="image/*,.pdf">\n    <svg class="dt-upload-icon" …/>\n    <span class="dt-upload-title">拖曳檔案到這裡，或 <u>選擇檔案</u></span>\n    <span class="dt-upload-hint">JPG、PNG、PDF・單檔 10 MB 以內</span>\n  </label>\n  <ul class="dt-upload-list"></ul>\n</div>\n<!-- el.addEventListener('dt-files', e => e.detail.files.forEach(({ id, file }) => send(file, p => api.setProgress(id, p)))) -->`,
+    live: uploadHTML('files'),
+    matrices: [{ title: '拖放區狀態', ...grid(['default', 'hover', 'focus-visible', '拖曳中', 'disabled'], [{ label: 'zone', cells: ['default', 'hover', 'focus', 'drag', 'disabled'].map(uploadHTML) }]) }],
+    keys: [['Tab', '移到拖放區 → 每個檔案的重試／移除'], ['Enter／Space', '開啟檔案選擇'], ['Ctrl／⌘ + V（拖放區）', '貼上檔案'], ['Enter／Space（移除）', '移除檔案，焦點移到下一個']],
+  },
+  {
+    id: 'form', title: '表單欄位組', en: 'Form field group', css: 'form',
+    summary: 'fieldset＋說明、隨容器變兩欄的欄位格線、以文字標示「必填／選填」。送出時每個欄位顯示自己的錯誤，頂部摘要列出並連到每個欄位；修正時錯誤即時消失。有效時派發 dt-submit。依賴 text-field。',
+    example: `<form class="dt-form" data-mark-optional>\n  <div class="dt-form-summary" hidden></div>\n  <fieldset class="dt-form-group">\n    <legend class="dt-form-legend">收件資訊</legend>\n    <p class="dt-form-desc">只用來寄送這筆訂單。</p>\n    <div class="dt-form-grid">\n      <div class="dt-field">…<input class="dt-field-input" id="name" required>…</div>\n      <div class="dt-field" data-span="full">…<input class="dt-field-input" id="addr" required>…</div>\n    </div>\n  </fieldset>\n  <div class="dt-form-actions"><button class="dt-button" type="submit">確認收件資訊</button></div>\n</form>`,
+    live: formHTML('default'),
+    matrices: [{ title: '狀態', ...grid(['填寫中', '送出後有錯誤'], [{ label: 'form', cells: [formHTML('default'), formHTML('error')] }]) }],
+    keys: [['Tab', '依序經過欄位'], ['Enter（欄位內）／按鈕', '送出；有錯誤時焦點移到摘要'], ['摘要中的連結', '跳到該欄位']],
+  },
+];
+
+const DOCS_BATCH1 = [
+  {
+    id: 'icon-button', title: '圖示按鈕', en: 'Icon button', css: 'icon-button',
+    summary: '只有圖示的方形按鈕，一定要有 aria-label；圖示的意思不夠明確時，搭配工具提示。設 aria-busy="true" 時圖示旋轉表示處理中。',
+    example: `<button class="dt-icon-button" type="button" aria-label="編輯">\n  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>\n</button>\n<button class="dt-icon-button" data-variant="filled" type="button" aria-label="新增商品">…</button>\n<button class="dt-icon-button" data-variant="outline" type="button" aria-label="重新整理" aria-busy="true">…</button>`,
+    live: `${iconBtn('', 'default')}${iconBtn('tonal', 'default', 'md', IC.link, '分享')}${iconBtn('outline', 'default', 'md', IC.refresh, '重新整理')}${iconBtn('filled', 'default', 'md', I.plus, '新增商品')}`,
+    matrices: [
+      { title: '變體 × 狀態', ...grid([...ST_LABEL, 'loading'], ['', 'tonal', 'outline', 'filled'].map((v) => ({ label: v || 'ghost', cells: [...ST, 'loading'].map((s) => iconBtn(v, s)) }))) },
+      { title: '尺寸', ...grid(['ghost', 'outline', 'filled'], SIZES.map((z) => ({ label: z, cells: ['', 'outline', 'filled'].map((v) => iconBtn(v, 'default', z)) }))) },
+    ],
+    keys: [['Tab', '移到按鈕'], ['Enter／Space', '觸發']],
+  },
+  {
+    id: 'toggle-button', title: '切換按鈕', en: 'Toggle button', css: 'toggle-button',
+    summary: '按一下保持開啟（aria-pressed）。文字切換開啟時前方出現墨點；只有圖示的切換開啟時變成強調色實心。放進 role="radiogroup" 就成為互斥的一組。',
+    example: `<button class="dt-toggle-button" type="button" aria-pressed="false">\n  <svg viewBox="0 0 24 24" aria-hidden="true">…</svg>釘選\n</button>\n<button class="dt-toggle-button" data-icon-only type="button" aria-pressed="true" aria-label="收藏">…</button>\n<!-- 互斥：<div role="radiogroup" aria-label="對齊"> 內的 toggle 會改用 role="radio" + aria-checked -->`,
+    live: `${toggleBtn('on')}${toggleBtn('off')}${toggleBtn('off', 'md', true)}`,
+    matrices: [
+      { title: '文字 × 狀態', ...grid(['off', 'on', 'hover', 'focus-visible', 'pressed', 'disabled', 'on disabled'],
+        SIZES.map((z) => ({ label: z, cells: ['off', 'on', 'hover', 'focus', 'pressed', 'disabled', 'on-disabled'].map((s) => toggleBtn(s, z)) }))) },
+      { title: '圖示 × 狀態', ...grid(['off', 'on', 'hover', 'focus-visible', 'pressed', 'disabled', 'on disabled'],
+        SIZES.map((z) => ({ label: z, cells: ['off', 'on', 'hover', 'focus', 'pressed', 'disabled', 'on-disabled'].map((s) => toggleBtn(s, z, true)) }))) },
+    ],
+    keys: [['Tab', '移到按鈕'], ['Enter／Space', '切換開關'], ['在 radiogroup 中', '交由所在的工具列以方向鍵移動']],
+  },
+  {
+    id: 'button-group', title: '按鈕群組', en: 'Button group', css: 'button-group',
+    summary: '把相關按鈕放在一起（role="group" + aria-label）。data-attached 合併成一條葉形長條；容器太窄時間距群組會換行、合併群組在自身容器內橫向捲動。',
+    example: `<div class="dt-button-group" data-attached role="group" aria-label="切換訂單">\n  <button class="dt-button" data-variant="outline" data-size="sm" type="button">上一筆</button>\n  <button class="dt-button" data-variant="outline" data-size="sm" type="button">下一筆</button>\n</div>`,
+    matrices: [{ title: '形式 × 狀態（第一顆按鈕）', ...grid(ST_LABEL, [
+      { label: 'attached outline', cells: ST.map((s) => group(true, 'outline', s)) },
+      { label: 'attached tonal', cells: ST.map((s) => group(true, 'tonal', s)) },
+      { label: 'spaced outline', cells: ST.map((s) => group(false, 'outline', s)) },
+    ]) }],
+    keys: [['Tab', '依序移到群組內每顆按鈕'], ['Enter／Space', '觸發']],
+  },
+  {
+    id: 'split-button', title: '分割按鈕', en: 'Split button', css: 'split-button',
+    summary: '主要動作加上一組相關動作。兩半都是 .dt-button，變體、尺寸、載入→成功都適用；右半是 APG 選單按鈕。',
+    example: `<div class="dt-split-button">\n  <button class="dt-button dt-split-main" type="button">發佈</button>\n  <button class="dt-button dt-split-toggle" type="button" aria-label="更多發佈方式">…</button>\n  <div class="dt-split-menu" aria-label="發佈方式">\n    <button class="dt-split-item" type="button" data-value="schedule">排程發佈</button>\n    <button class="dt-split-item" type="button" data-value="draft">存成草稿</button>\n  </div>\n</div>\n<!-- 選擇項目時派發 dt-select { value, label } -->`,
+    live: split('', 'default'),
+    matrices: [{ title: '變體 × 主按鈕狀態', ...grid([...ST_LABEL, 'loading', 'success'], ['', 'tonal', 'outline'].map((v) => ({ label: v || 'filled', cells: [...ST, 'loading', 'success'].map((s) => split(v, s)) }))) },
+      { title: '尺寸', ...grid(['sm', 'md', 'lg'], [{ label: 'filled', cells: SIZES.map((z) => split('', 'default', z)) }]) }],
+    keys: [['Enter／Space／↓', '開啟選單並聚焦第一項'], ['↑', '開啟選單並聚焦最後一項'], ['↑ ↓', '在項目間移動（循環）'], ['Home／End', '第一項／最後一項'], ['字母鍵', '跳到開頭相符的項目'], ['Enter／Space', '執行並關閉'], ['Esc', '關閉並回到右半按鈕'], ['Tab', '關閉並移到下一個元素']],
+  },
+  {
+    id: 'segmented', title: '分段控制', en: 'Segmented control', css: 'segmented',
+    summary: '2–6 個等寬選項擇一，建立在原生 radio 上（不需 JS）。選取的底塊滑過去，墨點在文字前方 8px 處冒出。',
+    example: `<div class="dt-segmented" role="radiogroup" aria-label="營收期間">\n  <label class="dt-segment"><input class="dt-segment-input" type="radio" name="period" value="day"><span class="dt-segment-label">日</span></label>\n  <label class="dt-segment"><input class="dt-segment-input" type="radio" name="period" value="week" checked><span class="dt-segment-label">週</span></label>\n  <label class="dt-segment"><input class="dt-segment-input" type="radio" name="period" value="month"><span class="dt-segment-label">月</span></label>\n</div>`,
+    live: seg('md', 'default'),
+    matrices: [{ title: '尺寸 × 狀態（「日」那一格）', ...grid([...ST_LABEL.slice(0, 4), '含停用選項'], SIZES.map((z) => ({ label: z, cells: [...ST.slice(0, 4), 'disabled'].map((s) => seg(z, s)) }))) }],
+    keys: [['Tab', '進入群組（落在已選項）'], ['← → ↑ ↓', '移到並選取相鄰選項'], ['Space', '選取聚焦中的選項']],
+  },
+  {
+    id: 'fab', title: 'FAB', en: 'Floating action button', css: 'fab',
+    summary: '畫面上最主要的一個動作。data-position="end" 固定在右下角（加 data-contained 改為限制在容器內）；data-hide-on-scroll 往下捲時收起、往上捲時彈回。',
+    example: `<button class="dt-fab" type="button" data-position="end" aria-label="新增訂單">\n  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>\n</button>\n<!-- JS：get(el).hidden = true → 縮小淡出；false → 彈回 -->`,
+    live: fabHTML('default'),
+    matrices: [{ title: '尺寸 × 狀態', ...grid(ST_LABEL, SIZES.map((z) => ({ label: z, cells: ST.map((s) => fabHTML(s, z)) }))) }],
+    keys: [['Tab', '移到 FAB（收起時不在 Tab 順序中）'], ['Enter／Space', '觸發']],
+  },
+  {
+    id: 'fab-extended', title: '延伸 FAB', en: 'Extended FAB', css: 'fab',
+    summary: 'FAB 加上文字。data-collapse-on-scroll 往下捲時收成只有圖示、往上捲時展開；寬度變化以 transform 動畫（底色縮放、圖示滑動），不動 width。',
+    example: `<button class="dt-fab" data-extended data-collapse-on-scroll data-scroll-target="#orders" type="button" data-position="end">\n  <svg viewBox="0 0 24 24" aria-hidden="true">…</svg><span class="dt-fab-label">建立訂單</span>\n</button>`,
+    live: fabHTML('default', 'md', true),
+    matrices: [{ title: '尺寸 × 狀態', ...grid([...ST_LABEL, 'collapsed'], SIZES.map((z) => ({ label: z, cells: [...ST, 'collapsed'].map((s) => fabHTML(s, z, true)) }))) }],
+    keys: [['Tab', '移到按鈕'], ['Enter／Space', '觸發；收起時名稱仍由隱藏的文字提供']],
+  },
+  {
+    id: 'fab-menu', title: 'FAB 選單', en: 'FAB menu', css: 'fab-menu',
+    summary: '從 FAB 展開 2–5 個相關動作，項目由下往上依序升起，加號轉成 ×。項目是 menuitem，Esc 關閉並回到 FAB。',
+    example: `<div class="dt-fab-menu" data-position="end">\n  <div class="dt-fab-menu-list" aria-label="快速新增">\n    <button class="dt-fab-menu-item" type="button" data-value="order"><span class="dt-fab-menu-label">新增訂單</span><span class="dt-fab-menu-icon">…</span></button>\n    <button class="dt-fab-menu-item" type="button" data-value="product"><span class="dt-fab-menu-label">新增商品</span><span class="dt-fab-menu-icon">…</span></button>\n  </div>\n  <button class="dt-fab" type="button" aria-label="快速新增">…</button>\n</div>`,
+    live: fabMenuHTML(false),
+    matrices: [{ title: '狀態', ...grid(['關閉', '展開'], [{ label: 'md', cells: [fabMenuHTML(false), fabMenuHTML(true)] }]) }],
+    keys: [['Enter／Space／↑（FAB）', '展開並聚焦最靠近 FAB 的項目'], ['↑ ↓', '在項目間移動（循環）'], ['Home／End', '第一項／最後一項'], ['Enter／Space', '執行並關閉'], ['Esc', '關閉並回到 FAB'], ['Tab', '關閉並移到下一個元素']],
+  },
+  {
+    id: 'copy-button', title: '複製按鈕', en: 'Copy button', css: 'copy-button',
+    summary: '加在 .dt-button 或 .dt-icon-button 上。複製 data-copy-text 或 data-copy-target 指到的內容；圖示與文字疊在同一格交叉淡入，按鈕寬度不變。複製前派發可取消的 dt-copy。',
+    example: `<code id="share-url">https://dt.tw/s/9fK2x</code>\n<button class="dt-button dt-copy-button" data-variant="outline" data-size="sm" type="button" data-copy-target="#share-url">複製連結</button>\n<button class="dt-icon-button dt-copy-button" data-size="sm" type="button" aria-label="複製訂單編號" data-copy-text="A-20931"></button>`,
+    live: `${copyHTML(false, 'default')}${copyHTML(true, 'default')}`,
+    matrices: [{ title: '形式 × 狀態', ...grid([...ST_LABEL, '已複製', '無法複製'], [
+      { label: '文字', cells: [...ST, 'copied', 'error'].map((s) => copyHTML(false, s)) },
+      { label: '圖示', cells: [...ST, 'copied', 'error'].map((s) => copyHTML(true, s)) },
+    ]) }],
+    keys: [['Tab', '移到按鈕'], ['Enter／Space', '複製；結果由讀屏器朗讀（role="status"）']],
+  },
+  {
+    id: 'link', title: '連結', en: 'Link', css: 'link',
+    summary: '文字中的連結永遠有底線；data-variant="standalone" 用於獨立一行的導覽（44px 高、附箭頭）。target="_blank" 一定附上視覺隱藏的「（另開新視窗）」。',
+    example: `<p>出貨前可在<a class="dt-link" href="/rules">出貨規則</a>查看包裝方式。</p>\n<a class="dt-link" data-variant="standalone" href="/orders">查看全部訂單<svg viewBox="0 0 24 24" aria-hidden="true">…</svg></a>\n<a class="dt-link" data-variant="standalone" href="https://…" target="_blank" rel="noopener">物流追蹤<svg …/><span class="dt-link-sr">（另開新視窗）</span></a>`,
+    live: `${linkHTML('inline', 'default')}${linkHTML('standalone', 'default')}${linkHTML('external', 'default')}`,
+    matrices: [{ title: '形式 × 狀態', ...grid(ST_LABEL, ['inline', 'standalone', 'external'].map((v) => ({ label: v, cells: ST.map((s) => linkHTML(v, s)) }))) },
+      { title: '尺寸（standalone）', ...grid(['sm', 'md', 'lg'], [{ label: 'standalone', cells: SIZES.map((z) => linkHTML('standalone', 'default', z)) }]) }],
+    keys: [['Tab', '移到連結'], ['Enter', '前往']],
+  },
+  {
+    id: 'toolbar', title: '工具列', en: 'Toolbar', css: 'toolbar',
+    summary: '一組相關控制項只佔一個 Tab 停留點，方向鍵在其中移動。群組以分隔線隔開；容器太窄時在自身容器內橫向捲動，邊緣淡出提示還有內容。',
+    example: `<div class="dt-toolbar" aria-label="商品說明格式">\n  <div class="dt-toolbar-group" role="group" aria-label="文字樣式">\n    <button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="粗體">…</button>\n  </div>\n  <span class="dt-toolbar-divider"></span>\n  <div class="dt-toolbar-group" role="radiogroup" aria-label="對齊">\n    <button class="dt-toggle-button" data-icon-only type="button" aria-checked="true" aria-label="靠左">…</button>\n  </div>\n  <span class="dt-toolbar-divider"></span>\n  <button class="dt-icon-button" type="button" aria-label="插入連結">…</button>\n</div>`,
+    live: toolbarHTML(),
+    matrices: [{ title: '方向', ...grid(['水平', '垂直'], [{ label: 'toolbar', cells: [toolbarHTML(false), toolbarHTML(true)] }]) }],
+    keys: [['Tab', '進入工具列（回到上次聚焦的控制項）'], ['← →（垂直時 ↑ ↓）', '在控制項間移動（循環）'], ['Home／End', '第一個／最後一個控制項'], ['Enter／Space', '觸發或切換']],
+  },
+];
+
+/* ── component docs ── */
+const DOCS = [
+  {
+    id: 'button', title: '按鈕', en: 'Button', css: 'button',
+    summary: '觸發動作。filled 用於頁面主要動作，一個區塊最多一個；danger 一律搭配動詞與圖示。',
+    example: `<button class="dt-button" type="button">\n  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>建立專案\n</button>\n<button class="dt-button" data-variant="tonal" type="button">預覽</button>\n<button class="dt-button" data-variant="outline" type="button">匯出 CSV</button>\n<button class="dt-button" data-variant="ghost" type="button">取消</button>\n<button class="dt-button" data-variant="link" type="button">查看紀錄</button>\n<button class="dt-button" data-variant="danger" type="button">刪除</button>\n<!-- JS：get(el).load() → .succeed() → 自動回到 idle -->`,
+    matrices: [
+      { title: '變體 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed', 'disabled', 'loading', 'success'],
+        ['', 'tonal', 'outline', 'ghost', 'link', 'danger'].map((v) => ({ label: v || 'filled', cells: ['default', 'hover', 'focus', 'pressed', 'disabled', 'loading', 'success'].map((s) => btn(v, s)) }))) },
+      { title: '尺寸', ...grid(['filled', 'outline', 'ghost'], SIZES.map((z) => ({ label: z, cells: ['', 'outline', 'ghost'].map((v) => btn(v, 'default', z)) }))) },
+    ],
+    keys: [['Tab', '移到按鈕'], ['Enter／Space', '觸發；loading／success 期間忽略重複點擊']],
+  },
+  {
+    id: 'text-field', title: '文字欄位', en: 'Text field', css: 'text-field',
+    live: `<div class="dt-field"><label class="dt-field-label" for="doc-budget">每月預算</label><div class="dt-field-control"><span class="dt-field-affix">NT$</span><input class="dt-field-input" id="doc-budget" type="text" inputmode="numeric" maxlength="8" value="12000"><button class="dt-field-clear" type="button" aria-label="清除每月預算">${I.x}</button><span class="dt-field-affix">/ 月</span></div><div class="dt-field-foot"><span class="dt-field-help">超過時會寄信通知</span><span class="dt-field-count"></span></div></div>`,
+    summary: '單行輸入，支援前後綴、清除按鈕與字數。錯誤時底線變虛線、說明換成警示圖示與文字，並輕搖一次。',
+    example: `<div class="dt-field">\n  <label class="dt-field-label" for="budget">每月預算</label>\n  <div class="dt-field-control">\n    <span class="dt-field-affix">NT$</span>\n    <input class="dt-field-input" id="budget" type="text" inputmode="numeric" maxlength="8" value="12000">\n    <button class="dt-field-clear" type="button" aria-label="清除">…</button>\n    <span class="dt-field-affix">/ 月</span>\n  </div>\n  <div class="dt-field-foot">\n    <span class="dt-field-help">超過時會寄信通知</span>\n    <span class="dt-field-count"></span>\n  </div>\n</div>`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'filled', 'error', 'disabled', 'read-only'],
+      SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'filled', 'error', 'disabled', 'readonly'].map((s) => fieldHTML(z, s)) }))) }],
+    keys: [['Tab', '進入欄位；有值時下一個 Tab 到清除按鈕'], ['Enter／Space（清除按鈕）', '清空並把焦點移回欄位']],
+  },
+  {
+    id: 'checkbox', title: '核取方塊', en: 'Checkbox', css: 'checkbox',
+    live: `<fieldset class="dt-checkbox-group"><legend>匯出欄位</legend><label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" data-controls="doc-cols">${I.box}<span class="dt-checkbox-text">全部欄位</span></label><div class="dt-checkbox-group"><label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="doc-cols" checked>${I.box}<span class="dt-checkbox-text">訂單編號</span></label><label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="doc-cols">${I.box}<span class="dt-checkbox-text">收件人</span></label></div></fieldset>`,
+    summary: '多選。父項加 data-controls="子項 name" 即成為「全選」，子項部分勾選時自動顯示半選。',
+    example: `<fieldset class="dt-checkbox-group">\n  <legend>匯出欄位</legend>\n  <label class="dt-checkbox">\n    <input class="dt-checkbox-input" type="checkbox" data-controls="cols">\n    <span class="dt-checkbox-box" aria-hidden="true">…</span>\n    <span class="dt-checkbox-text">全部欄位</span>\n  </label>\n  <div class="dt-checkbox-group">\n    <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="cols" checked> … 訂單編號</label>\n    <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="cols"> … 收件人</label>\n  </div>\n</fieldset>`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['未勾選', 'hover', 'focus-visible', 'pressed', '勾選', '半選', 'error', 'disabled', 'disabled 勾選'],
+      SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'pressed', 'checked', 'indeterminate', 'error', 'disabled', 'disabled-checked'].map((s) => cbHTML(z, s)) }))) }],
+    keys: [['Tab', '移到核取方塊'], ['Space', '切換勾選']],
+  },
+  {
+    id: 'radio', title: '單選清單', en: 'Radio list', css: 'radio',
+    live: `<fieldset class="dt-radio-group" data-variant="list"><legend>配送方式</legend><label class="dt-radio"><input class="dt-radio-input" type="radio" name="doc-ship" checked><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text"><span>宅配到府</span><span class="dt-radio-desc">2–3 個工作天</span></span><span class="dt-radio-meta">NT$ 120</span></label><label class="dt-radio"><input class="dt-radio-input" type="radio" name="doc-ship"><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text"><span>超商取貨</span><span class="dt-radio-desc">7-ELEVEN・全家</span></span><span class="dt-radio-meta">NT$ 60</span></label></fieldset>`,
+    summary: '多選一。data-variant="list" 讓每個選項成為整列可點的列，適合附說明與價格。',
+    example: `<fieldset class="dt-radio-group" data-variant="list">\n  <legend>配送方式</legend>\n  <label class="dt-radio">\n    <input class="dt-radio-input" type="radio" name="ship" value="home" checked>\n    <span class="dt-radio-mark" aria-hidden="true"></span>\n    <span class="dt-radio-text"><span>宅配到府</span><span class="dt-radio-desc">2–3 個工作天</span></span>\n    <span class="dt-radio-meta">NT$ 120</span>\n  </label>\n  <label class="dt-radio">…超商取貨…</label>\n</fieldset>`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['未選', 'hover', 'focus-visible', 'pressed', '已選', 'error', 'disabled'],
+      SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'pressed', 'checked', 'error', 'disabled'].map((s) => radioHTML(z, s)) }))) }],
+    keys: [['Tab', '進入群組（落在已選項）'], ['↑ ↓ ← →', '移到上／下一個選項並選取'], ['Space', '選取聚焦中的選項']],
+  },
+  {
+    id: 'switch', title: '開關', en: 'Switch', css: 'switch',
+    summary: '立即生效的二元設定。data-label="start" 把文字放在前面、開關靠右。',
+    example: `<label class="dt-switch" data-label="start">\n  <input class="dt-switch-input" type="checkbox" role="switch" checked>\n  <span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span>\n  <span class="dt-switch-text"><span>自動同步</span><span class="dt-switch-desc">每 15 分鐘同步庫存</span></span>\n</label>`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['off', 'hover', 'focus-visible', 'pressed', 'on', 'disabled', 'disabled on'],
+      SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'pressed', 'on', 'disabled', 'disabled-on'].map((s) => switchHTML(z, s)) }))) }],
+    keys: [['Tab', '移到開關'], ['Space', '切換']],
+  },
+  {
+    id: 'select', title: '下拉選單', en: 'Select', css: 'select',
+    summary: '從原生 <select> 漸進增強：無 JS 時仍是原生選單；有 JS 時成為 select-only combobox，表單值仍由原生 select 提交。',
+    example: `<div class="dt-select">\n  <label class="dt-select-label" for="store">取貨門市</label>\n  <div class="dt-select-control">\n    <select class="dt-select-native" id="store">\n      <optgroup label="台北">\n        <option value="dihua" data-desc="至 21:00">迪化街</option>\n        <option value="chifeng" data-desc="至 22:00">赤峰街</option>\n      </optgroup>\n      <option value="kaohsiung" disabled>高雄・駁二</option>\n    </select>\n    <svg class="dt-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>\n  </div>\n  <p class="dt-select-help">取貨時請出示訂單 QR code</p>\n</div>`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed', 'placeholder', 'error', 'disabled'],
+      SIZES.map((z) => ({ label: z, cells: ['default', 'hover', 'focus', 'pressed', 'placeholder', 'error', 'disabled'].map((s) => selectHTML(z, s)) }))) }],
+    keys: [['Enter／Space／↓／↑', '開啟選單'], ['↑ ↓', '移動選項（略過停用項）'], ['Home／End', '第一個／最後一個選項'], ['PageUp／PageDown', '跳 10 項'], ['字母鍵', '跳到開頭相符的選項'], ['Enter／Space', '選取並關閉'], ['Alt + ↑', '選取並關閉'], ['Esc', '關閉，不變更'], ['Tab', '選取目前項目並移到下一個欄位']],
+  },
+  {
+    id: 'tabs', title: '分頁切換', en: 'Tabs', css: 'tabs',
+    summary: '切換同層內容。墨點會移到選中的分頁；面板從移動方向滑入。容器太窄時分頁列在自身容器內橫向捲動。',
+    example: `<div class="dt-tabs">\n  <div class="dt-tabs-list" role="tablist" aria-label="店舖資料">\n    <button class="dt-tab" role="tab" type="button" aria-selected="true" aria-controls="p1">總覽</button>\n    <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="p2">訂單 <span class="dt-tab-count">128</span></button>\n  </div>\n  <div class="dt-tabs-panel" role="tabpanel" id="p1" tabindex="0">…</div>\n  <div class="dt-tabs-panel" role="tabpanel" id="p2" tabindex="0" hidden>…</div>\n</div>`,
+    matrices: [{ title: '狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed', 'selected', 'disabled'],
+      [{ label: 'tab', cells: ['default', 'hover', 'focus', 'pressed', 'selected', 'disabled'].map(tabHTML) }]) },
+    { title: '尺寸', ...grid(['sm', 'md', 'lg'], [{ label: 'tablist', cells: SIZES.map((z) => `<div class="dt-tabs" data-size="${z}"><div class="dt-tabs-list" role="tablist" aria-label="尺寸 ${z}"><button class="dt-tab" role="tab" type="button" aria-selected="true">總覽</button><button class="dt-tab" role="tab" type="button" aria-selected="false">訂單</button></div></div>`) }]) }],
+    keys: [['Tab', '進入選中的分頁；再按 Tab 進入面板'], ['← →', '移到上／下一個分頁並切換（循環）'], ['Home／End', '第一個／最後一個分頁'], ['Enter／Space', 'data-activation="manual" 時才需要，用來切換']],
+  },
+  {
+    id: 'card', title: '卡片', en: 'Card', css: 'card',
+    summary: '把相關內容收成一塊。標題放 .dt-card-link 即整張可點；標題列放核取方塊即可選取。容器 ≥ 36rem 時媒體移到左側。',
+    example: `<article class="dt-card">\n  <div class="dt-card-head">\n    <div>\n      <p class="dt-card-eyebrow">週報・第 45 週</p>\n      <h3 class="dt-card-title"><a class="dt-card-link" href="/reports/45">迪化街選物店</a></h3>\n    </div>\n  </div>\n  <p class="dt-card-text">本週營收 NT$ 48,260，比上週多 37 筆訂單。</p>\n  <div class="dt-card-actions"><button class="dt-button" data-variant="outline" data-size="sm" type="button">下載報表</button></div>\n</article>`,
+    matrices: [{ title: '變體 × 狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed', 'selected', 'disabled'],
+      ['', 'outline'].map((v) => ({ label: v || 'surface', cells: ['default', 'hover', 'focus', 'pressed', 'selected', 'disabled'].map((s) => cardHTML(v, s)) }))) }],
+    keys: [['Tab', '聚焦卡片連結或勾選框；動作按鈕各自可聚焦'], ['Enter', '開啟卡片連結'], ['Space', '切換可選取卡片']],
+  },
+  {
+    id: 'dialog', title: '對話框', en: 'Dialog', css: 'dialog',
+    summary: '需要使用者回應才能繼續的決定。預設為 modal；data-contained 讓它只覆蓋所在容器。容器 < 30rem 時自動變成底部面板。',
+    example: `<button class="dt-button" data-variant="outline" type="button" data-dt-open="del">刪除目錄…</button>\n<dialog class="dt-dialog" id="del" aria-labelledby="del-title">\n  <div class="dt-dialog-panel">\n    <header class="dt-dialog-head">\n      <h2 class="dt-dialog-title" id="del-title">刪除「秋冬目錄 v3」？</h2>\n      <button class="dt-dialog-close" type="button" data-dt-close="cancel" aria-label="關閉">…</button>\n    </header>\n    <div class="dt-dialog-body"><p>42 個品項會一起移除，分享連結也會失效。</p></div>\n    <footer class="dt-dialog-actions">\n      <button class="dt-button" data-variant="ghost" type="button" data-dt-close="cancel">取消</button>\n      <button class="dt-button" data-variant="danger" type="button" data-dt-close="delete">刪除</button>\n    </footer>\n  </div>\n</dialog>`,
+    live: `<button class="dt-button" data-variant="outline" type="button" data-dt-open="doc-dialog-live">開啟對話框（modal）</button><dialog class="dt-dialog" id="doc-dialog-live" aria-labelledby="doc-dialog-live-t"><div class="dt-dialog-panel"><header class="dt-dialog-head"><h2 class="dt-dialog-title" id="doc-dialog-live-t">刪除「秋冬目錄 v3」？</h2><button class="dt-dialog-close" type="button" data-dt-close="cancel" aria-label="關閉">${I.close}</button></header><div class="dt-dialog-body"><p>42 個品項會一起移除，分享連結也會失效。</p></div><footer class="dt-dialog-actions"><button class="dt-button" data-variant="ghost" type="button" data-dt-close="cancel">取消</button><button class="dt-button" data-variant="danger" type="button" data-dt-close="delete">${I.trash}刪除</button></footer></div></dialog>`,
+    matrices: [{ title: '尺寸 × 容器', ...grid(['寬容器（置中）', '窄容器（底部面板）'], ['sm', 'md'].map((z) => ({ label: z, cells: [dialogHTML(z, 'wide'), dialogHTML(z, 'narrow')] }))) }],
+    keys: [['Tab／Shift + Tab', '在對話框內循環'], ['Esc', '關閉（returnValue = cancel）'], ['點擊遮罩', '關閉；data-dismiss="false" 可停用'], ['關閉後', '焦點回到開啟它的按鈕']],
+  },
+  {
+    id: 'tooltip', title: '工具提示', en: 'Tooltip', css: 'tooltip',
+    summary: '補充說明，不放必要資訊。滑鼠停留、鍵盤聚焦、觸控長按都會顯示；指標可移到提示上而不消失。',
+    example: `<button class="dt-button" data-variant="outline" type="button" aria-describedby="tip-share">分享</button>\n<div class="dt-tooltip" role="tooltip" id="tip-share" popover="manual">產生 7 天內有效的連結</div>`,
+    live: `<button class="dt-button" data-variant="outline" type="button" aria-describedby="doc-tip-1">分享</button><button class="dt-button" data-variant="outline" type="button" aria-describedby="doc-tip-2">下載</button><div class="dt-tooltip" role="tooltip" id="doc-tip-1" popover="manual">產生 7 天內有效的連結</div><div class="dt-tooltip" role="tooltip" id="doc-tip-2" popover="manual">下載 CSV <kbd>Ctrl E</kbd></div>`,
+    matrices: [{ title: '外觀', ...grid(['文字', '含快捷鍵'], [{ label: '靜態', cells: ['<div class="d-static-tip"><div class="dt-tooltip" role="tooltip">產生 7 天內有效的連結</div></div>', '<div class="d-static-tip"><div class="dt-tooltip" role="tooltip">下載 CSV <kbd>Ctrl E</kbd></div></div>'] }]) }],
+    keys: [['Tab', '聚焦觸發元素即顯示'], ['Esc', '隱藏'], ['觸控長按', '顯示；放開 1.5 秒後隱藏，長按不會觸發點擊']],
+  },
+  {
+    id: 'snackbar', title: 'Snackbar', en: 'Toast', css: 'snackbar',
+    summary: '操作後的簡短回報，可附一個動作。滑鼠移入或聚焦時倒數暫停；可左右滑動關閉。',
+    example: `<div class="dt-snackbar-region" aria-live="polite"></div>\n<script type="module">\n  import { show } from './components/snackbar/snackbar.js';\n  const region = document.querySelector('.dt-snackbar-region');\n  show(region, { message: '已封存 3 筆訂單', action: '復原' });\n  region.addEventListener('dt-action', () => show(region, { message: '已復原', tone: 'success' }));\n<\/script>`,
+    live: `<div class="d-host" style="block-size: 200px"><p><button class="dt-button" data-variant="outline" type="button" data-docs-snack>封存 3 筆訂單</button></p><div class="dt-snackbar-region" data-contained aria-live="polite"></div></div>`,
+    matrices: [{ title: '語氣 × 動作按鈕狀態', ...grid(['default', 'hover', 'focus-visible', 'pressed'],
+      ['default', 'success', 'danger'].map((t) => ({ label: t, cells: ['default', 'hover', 'focus', 'pressed'].map((s) => snackHTML(t, s)) }))) }],
+    keys: [['Tab', '移到動作／關閉按鈕（倒數暫停）'], ['Enter／Space', '執行動作或關閉'], ['觸控／滑鼠左右拖曳', '超過 30% 寬度即關閉']],
+  },
+  {
+    id: 'progress', title: '線性進度條', en: 'Linear progress', css: 'progress',
+    summary: '可預估的工作進度。省略 data-value 即為不確定狀態。完成、錯誤、暫停都附文字。',
+    example: `<div class="dt-progress" data-value="40">\n  <div class="dt-progress-head">\n    <span class="dt-progress-label">上傳商品照片</span>\n    <span class="dt-progress-value"></span>\n  </div>\n  <div class="dt-progress-track"></div>\n  <p class="dt-progress-help">IMG_2041.jpg 等 4 個檔案・8.4 MB</p>\n</div>\n<!-- JS：get(el).value = 75 · .error('網路中斷') · .pause() · .resume() -->`,
+    matrices: [{ title: '尺寸 × 狀態', ...grid(['0%', '40%', '完成', '錯誤', '暫停', '不確定'],
+      SIZES.map((z) => ({ label: z, cells: ['zero', 'mid', 'complete', 'error', 'paused', 'indeterminate'].map((s) => progressHTML(z, s)) }))) }],
+    keys: [['—', '不可聚焦；讀屏器朗讀標籤與 aria-valuenow']],
+  },
+];
+
+DOCS.splice(DOCS.findIndex((d) => d.id === 'button') + 1, 0, ...DOCS_BATCH1);
+DOCS.splice(DOCS.findIndex((d) => d.id === 'select') + 1, 0, ...DOCS_BATCH2);
+DOCS.splice(DOCS.findIndex((d) => d.id === 'rating') + 1, 0, ...DOCS_BATCH3);
+
+/* ── render ── */
+const main = document.getElementById('docs');
+const toc = document.getElementById('toc');
+
+for (const d of DOCS) {
+  toc.insertAdjacentHTML('beforeend', `<li><a href="#${d.id}">${d.title}</a></li>`);
+  const sec = document.createElement('section');
+  sec.className = 'd-section';
+  sec.id = d.id;
+  sec.setAttribute('aria-labelledby', `${d.id}-h`);
+  const live = d.live ?? d.example.replace(/<!--[\s\S]*?-->/g, '').replace(/…/g, '');
+  sec.innerHTML = `
+    <header><h2 id="${d.id}-h">${d.title}<small>${d.en}</small></h2><p>${esc(d.summary)}</p></header>
+    <div class="d-example">
+      <div class="d-example-live">${live}</div>
+      <div class="d-code"><div class="d-code-head"><span>HTML</span><button class="dt-button" data-variant="ghost" data-size="sm" type="button" data-copy data-success-label="已複製">複製</button></div><pre><code></code></pre></div>
+    </div>
+    ${d.matrices.map((m) => `
+      <h3>${m.title}</h3>
+      <div class="d-matrix-wrap" tabindex="0" role="region" aria-label="${d.title} ${m.title}">
+        <table class="d-matrix"><thead><tr><th scope="col"></th>${m.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+        <tbody>${m.rows.map((r) => `<tr><th scope="row">${r.label}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      </div>`).join('')}
+    <h3>鍵盤操作</h3>
+    <table class="d-table"><thead><tr><th scope="col">按鍵</th><th scope="col">動作</th></tr></thead>
+      <tbody>${d.keys.map(([k, a]) => `<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(a)}</td></tr>`).join('')}</tbody></table>
+    <h3>使用的 token</h3>
+    <ul class="d-tokens" data-tokens="${d.css}"><li>讀取中…</li></ul>`;
+  sec.querySelector('code').textContent = d.example;
+  main.append(sec);
+}
+
+for (const m of MODULES) m.upgrade(document);
+
+/* post-render states that need the public API */
+for (const el of document.querySelectorAll('[data-doc]')) {
+  const s = el.dataset.doc;
+  if (s === 'loading') button.get(el).load();
+  if (s === 'success') button.get(el).succeed({ hold: Infinity });
+  if (s === 'open') dialog.get(el).open({ focus: false });
+  if (s === 'error') progress.get(el).error('網路中斷，已上傳 62%');
+  if (s === 'paused') progress.get(el).pause();
+  if (s === 'copy-copied' || s === 'copy-error') { copyButton.get(el).show(s === 'copy-copied' ? 'copied' : 'error'); clearTimeout(copyButton.get(el).timer); }
+  if (s === 'fab-open') fabMenu.get(el).open();
+  if (s === 'otp-error') otp.get(el).error('驗證碼不正確，還可以再試 2 次');
+  if (s === 'otp-success') otp.get(el).success('驗證成功');
+  if (s === 'form-error') form.get(el).validate({ focus: false });
+  if (s === 'upload-files') {
+    const api = upload.get(el);
+    api.add([new File([new Uint8Array(2_400_000)], 'IMG_2041.jpg', { type: 'image/jpeg' }), new File([new Uint8Array(820_000)], '出貨單掃描.pdf', { type: 'application/pdf' }), new File([new Uint8Array(1000)], '包裝說明.zip', { type: 'application/zip' })]);
+    const [a, b] = api.files;
+    api.done(a.id);
+    api.setProgress(b.id, 45);
+  }
+}
+document.querySelectorAll('.d-main a.dt-card-link').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+/* copy buttons */
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const api = button.get(b);
+  api.load();
+  try {
+    await navigator.clipboard.writeText(b.closest('.d-code').querySelector('code').textContent);
+    api.succeed();
+  } catch {
+    api.reset();
+  }
+});
+
+/* snackbar live demo */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-docs-snack]');
+  if (!t) return;
+  const region = t.closest('.d-host').querySelector('.dt-snackbar-region');
+  snackbar.show(region, { message: '已封存 3 筆訂單', action: '復原' });
+});
+document.addEventListener('dt-action', (e) => {
+  if (e.target.matches?.('.d-host .dt-snackbar-region')) snackbar.show(e.target, { message: '已復原 3 筆訂單', tone: 'success' });
+});
+
+/* token lists, read from each component's CSS */
+for (const ul of document.querySelectorAll('[data-tokens]')) {
+  const name = ul.dataset.tokens;
+  fetch(`../components/${name}/${name}.css`).then((r) => r.text()).then((css) => {
+    const set = [...new Set(css.match(/var\((--(?:dt-[\w-]+|accent))/g)?.map((m) => m.slice(4)) ?? [])].sort();
+    ul.innerHTML = set.map((t) => `<li>${t}</li>`).join('');
+  });
+}
+
+/* toc highlight */
+const links = new Map([...toc.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+const tocIO = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    if (!en.isIntersecting) continue;
+    for (const a of links.values()) a.removeAttribute('aria-current');
+    links.get(en.target.id)?.setAttribute('aria-current', 'true');
+  }
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.d-section').forEach((s) => tocIO.observe(s));
+
+/* theme + accent (same controls as the showcase) */
+const root = document.documentElement;
+const bar = document.querySelector('.d-bar');
+new ResizeObserver(() => root.style.scrollPaddingBlockStart = `${bar.offsetHeight + 16}px`).observe(bar);   // WCAG 2.4.11
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const transition = (fn) => {
+  if (!document.startViewTransition || reduce.matches) return fn();
+  const vt = document.startViewTransition(fn);
+  for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p.catch(() => {});   // a newer transition may skip this one
+};
+const themeSwitch = document.getElementById('theme-switch');
+themeSwitch.checked = matchMedia('(prefers-color-scheme: dark)').matches;
+root.dataset.theme = themeSwitch.checked ? 'dark' : 'light';
+themeSwitch.addEventListener('change', () => transition(() => { root.dataset.theme = themeSwitch.checked ? 'dark' : 'light'; }));
+document.getElementById('accent-select').addEventListener('change', (e) => transition(() => root.style.setProperty('--accent', e.target.value)));
+</script>
+</body>
+</html>

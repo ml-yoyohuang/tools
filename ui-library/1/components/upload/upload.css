@@ -1,0 +1,108 @@
+/* dt-upload — drop zone (a <label> for a visually hidden file input: click, keyboard, drop and paste all work)
+   + a list of files, each with its own progress bar (dt-progress), status text and remove / retry button.
+   states: hover · focus-visible · drag-over · disabled · per file: uploading · done · error
+   Depends on: icon-button, progress. */
+
+@layer dt.components {
+  :where(.dt-upload, .dt-upload *, .dt-upload *::before) { box-sizing: border-box; }
+
+  .dt-upload { display: grid; gap: var(--dt-space-3); min-inline-size: 0; color: var(--dt-ink); font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans); }
+  .dt-upload-label { font-weight: var(--dt-weight-bold); }
+
+  .dt-upload-zone {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: var(--dt-space-2);
+    min-block-size: var(--dt-upload-min-h);
+    padding: var(--dt-space-5);
+    border: var(--dt-line-2) dashed var(--dt-line-strong);
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-leaf-lg);
+    background: var(--dt-field-bg);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-upload-input { position: absolute; inline-size: var(--dt-line-1); block-size: var(--dt-line-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; }
+  .dt-upload-zone::before {                         /* hover / drag layer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-accent-soft);
+    opacity: 0;
+    transition: opacity var(--dt-dur-base) var(--dt-ease-smooth);
+  }
+  .dt-upload-icon {
+    inline-size: var(--dt-upload-icon);
+    block-size: var(--dt-upload-icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-upload-title { font-weight: var(--dt-weight-bold); font-size: var(--dt-text-md); }
+  .dt-upload-title u { color: var(--dt-accent-ink); text-decoration-thickness: var(--dt-line-2); text-underline-offset: var(--dt-space-1); }
+  .dt-upload-hint { color: var(--dt-ink-2); font-size: var(--dt-text-xs); }
+
+  @media (hover: hover) { .dt-upload-zone:hover::before { opacity: 0.6; } }
+  .dt-upload-zone[data-force~="hover"]::before { opacity: 0.6; }
+  .dt-upload-zone:has(.dt-upload-input:focus-visible),
+  .dt-upload-zone[data-force~="focus"] { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-upload-zone:active .dt-upload-icon { transform: scale(var(--dt-press-scale)); }
+  .dt-upload-zone[data-drag] { border-color: var(--dt-accent-ui); border-style: solid; }
+  .dt-upload-zone[data-drag]::before { opacity: 1; }
+  .dt-upload-zone[data-drag] .dt-upload-icon { transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(1.15); }
+  .dt-upload-zone:has(.dt-upload-input:disabled) { border-color: var(--dt-line); color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-upload-zone:has(.dt-upload-input:disabled) .dt-upload-title u { color: var(--dt-ink-3); }
+  .dt-upload-zone:has(.dt-upload-input:disabled)::before { opacity: 0; }
+
+  /* file list */
+  .dt-upload-list { display: grid; gap: var(--dt-space-2); margin: 0; padding: 0; list-style: none; }
+  .dt-upload-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--dt-space-1) var(--dt-space-3);
+    padding: var(--dt-space-2) var(--dt-space-2) var(--dt-space-2) var(--dt-space-3);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-md);
+    border-end-end-radius: var(--dt-leaf-md);
+    background: var(--dt-surface);
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-upload-item[data-entering] { animation: dt-upload-in var(--dt-move-slow) var(--dt-ease-bouncy); }
+  @keyframes dt-upload-in { from { opacity: 0; transform: translateY(var(--dt-shift-sm)); } }
+  .dt-upload-item[data-leaving] { opacity: 0; transform: scale(var(--dt-enter-scale)); }
+  .dt-upload-file {
+    grid-row: span 2;
+    inline-size: var(--dt-icon-lg);
+    block-size: var(--dt-icon-lg);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--dt-ink-2);
+  }
+  .dt-upload-meta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--dt-space-2); min-inline-size: 0; }
+  .dt-upload-name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--dt-weight-bold); }
+  .dt-upload-status { display: inline-flex; align-items: center; gap: var(--dt-space-1); flex: none; color: var(--dt-ink-2); font-size: var(--dt-text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt-upload-status svg { inline-size: var(--dt-icon-sm); block-size: var(--dt-icon-sm); fill: none; stroke: currentColor; stroke-width: var(--dt-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+  .dt-upload-actions { grid-row: span 2; display: flex; gap: var(--dt-space-1); }
+  .dt-upload-item .dt-progress { grid-column: 2; }
+  .dt-upload-item[data-state="done"] .dt-upload-status { color: var(--dt-accent-ink); font-weight: var(--dt-weight-bold); }
+  .dt-upload-item[data-state="error"] .dt-upload-status { color: var(--dt-danger); font-weight: var(--dt-weight-bold); }
+}

@@ -1,0 +1,161 @@
+/* dt-radio — single-choice list built on native radios (arrow keys are native)
+   group variants: plain (default) | list     sizes: sm | md | lg
+   states: hover · focus-visible · pressed · selected · error · disabled */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-radio, .dt-radio::before, .dt-radio::after, .dt-radio *, .dt-radio *::before, .dt-radio *::after, .dt-radio-group, .dt-radio-group::before, .dt-radio-group::after, .dt-radio-group *, .dt-radio-group *::before, .dt-radio-group *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-radio-group {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dt-radio-group > legend {
+    margin-block-end: var(--dt-space-2);
+    padding: 0;
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .dt-radio {
+    --_mark: var(--dt-check-size-md);
+    --_dot-inset: var(--dt-radio-dot-inset-md);
+    --_font: var(--dt-text-md);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    min-block-size: var(--dt-target);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--_font) / var(--dt-leading-tight) var(--dt-font-sans);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-radio-group[data-size="sm"] .dt-radio, .dt-radio[data-size="sm"] { --_mark: var(--dt-check-size-sm); --_dot-inset: var(--dt-radio-dot-inset-sm); --_font: var(--dt-text-sm); }
+  .dt-radio-group[data-size="lg"] .dt-radio, .dt-radio[data-size="lg"] { --_mark: var(--dt-check-size-lg); --_dot-inset: var(--dt-radio-dot-inset-lg); --_font: var(--dt-text-lg); }
+
+  .dt-radio-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .dt-radio-mark {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    display: block;
+    inline-size: var(--_mark);
+    block-size: var(--_mark);
+    border: var(--dt-check-border) solid var(--dt-ink);
+    border-radius: var(--dt-round);
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  /* the ink dot */
+  /* integer inset on every size: (mark − 2·border − dot) / 2 is a whole pixel, so the dot can't land on a half pixel */
+  .dt-radio-mark::before {
+    content: "";
+    position: absolute;
+    inset: var(--_dot-inset);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  /* hover halo */
+  .dt-radio-mark::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--dt-check-halo) - var(--_mark)) / -2);
+    border-radius: var(--dt-round);
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-radio:hover .dt-radio-mark::after { opacity: var(--dt-state-hover); }
+  }
+  .dt-radio[data-force~="hover"] .dt-radio-mark::after { opacity: var(--dt-state-hover); }
+  .dt-radio:is(:active, [data-force~="pressed"]) .dt-radio-mark::after { opacity: var(--dt-state-press); }
+  .dt-radio:is(:active, [data-force~="pressed"]):not(:has(:disabled)) .dt-radio-mark {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-radio:has(.dt-radio-input:focus-visible) .dt-radio-mark,
+  .dt-radio[data-force~="focus"] .dt-radio-mark {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+  .dt-radio:has(.dt-radio-input:checked) .dt-radio-mark { border-color: var(--dt-accent-ui); }
+  .dt-radio:has(.dt-radio-input:checked) .dt-radio-mark::before { opacity: 1; transform: none; }
+
+  .dt-radio-text { flex: 1; display: grid; gap: var(--dt-space-1); min-inline-size: 0; padding-block: var(--dt-space-2); }
+  .dt-radio-desc { color: var(--dt-ink-2); font-size: var(--dt-text-sm); }
+  .dt-radio-meta {
+    flex: none;
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .dt-radio:has(.dt-radio-input:checked) .dt-radio-meta { color: var(--dt-ink); }
+
+  /* list variant: full-width rows on a baseline, selected row tinted */
+  .dt-radio-group[data-variant="list"] { gap: 0; }
+  .dt-radio-group[data-variant="list"] .dt-radio {
+    padding-inline: var(--dt-radio-row-pad);
+    padding-block: var(--dt-space-1);
+    border-block-end: var(--dt-line-1) solid var(--dt-line);
+  }
+  .dt-radio-group[data-variant="list"] .dt-radio:last-of-type { border-block-end: var(--dt-line-3) solid var(--dt-ink); }
+  .dt-radio-group[data-variant="list"] .dt-radio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-md);
+    background: var(--dt-accent-soft);
+    opacity: 0;
+    transform: scaleY(var(--dt-enter-scale));
+    transition:
+      opacity var(--dt-dur-base) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-radio-group[data-variant="list"] .dt-radio:has(.dt-radio-input:checked)::before { opacity: 1; transform: none; }
+
+  /* narrow containers: meta moves under the text */
+  @container (max-width: 20rem) {
+    .dt-radio-group[data-variant="list"] .dt-radio { flex-wrap: wrap; }
+    .dt-radio-group[data-variant="list"] .dt-radio-meta { flex-basis: 100%; padding-inline-start: calc(var(--_mark) + var(--dt-space-3)); padding-block-end: var(--dt-space-2); }
+  }
+
+  /* error */
+  .dt-radio-group[aria-invalid="true"] .dt-radio-mark,
+  .dt-radio:has(.dt-radio-input[aria-invalid="true"]) .dt-radio-mark { border-style: dashed; }
+
+  /* disabled */
+  .dt-radio:has(.dt-radio-input:disabled) { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-radio:has(.dt-radio-input:disabled) :is(.dt-radio-desc, .dt-radio-meta) { color: var(--dt-ink-3); }
+  .dt-radio:has(.dt-radio-input:disabled) .dt-radio-mark { border-color: var(--dt-ink-3); }
+  .dt-radio:has(.dt-radio-input:disabled) .dt-radio-mark::before { background: var(--dt-ink-3); }
+  .dt-radio:has(.dt-radio-input:disabled) .dt-radio-mark::after { opacity: 0; }
+}

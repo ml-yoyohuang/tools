@@ -1,0 +1,162 @@
+/* dt-snackbar — brief message with optional action; one at a time per region.
+   Region: <div class="dt-snackbar-region" aria-live="polite"> (fixed to the viewport, or data-contained in its parent).
+   tones: default | success | danger     states: entering · open · leaving · paused (hover / focus) · swiping */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-snackbar-region, .dt-snackbar-region::before, .dt-snackbar-region::after, .dt-snackbar-region *, .dt-snackbar-region *::before, .dt-snackbar-region *::after, .dt-snackbar, .dt-snackbar::before, .dt-snackbar::after, .dt-snackbar *, .dt-snackbar *::before, .dt-snackbar *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-snackbar-region {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    padding: var(--dt-space-4);
+    pointer-events: none;
+  }
+  .dt-snackbar-region[data-contained] { position: absolute; padding: var(--dt-space-3); }
+
+  .dt-snackbar {
+    position: relative;
+    isolation: isolate;
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    inline-size: 100%;
+    max-inline-size: var(--dt-snackbar-max-w);
+    min-block-size: var(--dt-snackbar-min-h);
+    padding-block: var(--dt-space-1);
+    padding-inline: var(--dt-space-4) var(--dt-space-1);
+    overflow: hidden;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-snackbar-leaf);
+    border-end-end-radius: var(--dt-snackbar-leaf);
+    background: var(--dt-inverse-bg);
+    color: var(--dt-inverse-ink);
+    font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    pointer-events: auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 0;
+    transform: translateY(var(--dt-shift-lg)) scale(var(--dt-enter-scale));
+    transition:
+      opacity var(--dt-dur-base) var(--dt-ease-smooth),
+      transform var(--dt-move-slower) var(--dt-ease-bouncy);
+  }
+  .dt-snackbar[data-state="open"] { opacity: 1; transform: translateX(var(--_dx, 0px)); }
+  .dt-snackbar[data-state="leaving"] {
+    opacity: 0;
+    transform: translate(var(--_dx, 0px), var(--dt-shift-md));
+    transition-duration: var(--dt-dur-fast), var(--dt-move-base);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-snappy);
+  }
+  .dt-snackbar[data-swiping] { transition: none; }
+  .dt-snackbar[data-state="leaving"][data-swiped] { transform: translateX(var(--_dx, 0px)); }
+
+  /* ink dot pops first, then the message */
+  .dt-snackbar-dot {
+    flex: none;
+    inline-size: var(--dt-dot-lg);
+    block-size: var(--dt-dot-lg);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-on-inverse);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slower) var(--dt-ease-bouncy);
+  }
+  .dt-snackbar[data-state="open"] .dt-snackbar-dot { opacity: 1; transform: none; transition-delay: var(--dt-delay-stagger); }
+  .dt-snackbar-icon {
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    margin-inline-start: calc(var(--dt-space-1) * -1);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dt-snackbar:has(.dt-snackbar-icon) .dt-snackbar-dot { display: none; }
+  .dt-snackbar[data-tone="success"] .dt-snackbar-icon { color: var(--dt-accent-on-inverse); }
+  .dt-snackbar-message { flex: 1; min-inline-size: 0; margin: 0; padding-block: var(--dt-space-2); }
+
+  .dt-snackbar-action,
+  .dt-snackbar-close {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--dt-target);
+    min-block-size: var(--dt-target);
+    margin: 0;
+    padding-inline: var(--dt-space-3);
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-sm);
+    border-end-end-radius: var(--dt-leaf-sm);
+    background: transparent;
+    color: var(--dt-accent-on-inverse);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / 1 var(--dt-font-sans);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-snackbar-close { padding: 0; color: var(--dt-inverse-ink-2); border-radius: var(--dt-round); }
+  .dt-snackbar-close svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+  }
+  .dt-snackbar-action::before,
+  .dt-snackbar-close::before {
+    content: "";
+    position: absolute;
+    inset: var(--dt-space-1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-inverse-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    :is(.dt-snackbar-action, .dt-snackbar-close):hover::before { opacity: var(--dt-state-hover); }
+    .dt-snackbar-close:hover { color: var(--dt-inverse-ink); }
+  }
+  :is(.dt-snackbar-action, .dt-snackbar-close)[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  :is(.dt-snackbar-action, .dt-snackbar-close):is(:active, [data-force~="pressed"])::before { opacity: var(--dt-state-press); }
+  :is(.dt-snackbar-action, .dt-snackbar-close):is(:active, [data-force~="pressed"]) {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-move-fast);
+  }
+  :is(.dt-snackbar-action, .dt-snackbar-close):is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-accent-on-inverse);
+    outline-offset: var(--dt-focus-inset);
+  }
+
+  /* remaining-time line along the baseline; pauses with the timer */
+  .dt-snackbar-timer {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--dt-snackbar-timer);
+    background: var(--dt-accent-on-inverse);
+    transform-origin: left;
+    opacity: 0.6;
+    animation: dt-snackbar-time var(--_dur, var(--dt-snackbar-duration)) linear forwards;
+  }
+  .dt-snackbar:dir(rtl) .dt-snackbar-timer { transform-origin: right; }
+  .dt-snackbar[data-paused] .dt-snackbar-timer { animation-play-state: paused; }
+  @keyframes dt-snackbar-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .dt-snackbar-timer { display: none; } }
+}

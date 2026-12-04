@@ -1,0 +1,117 @@
+/* dt-slider — native <input type="range"> (keyboard, form value, a11y are native) with a filled track,
+   a ring thumb (the ink dot), and a value bubble that rises while dragging or focused.
+   sizes: sm | md | lg (thumb) · states: hover · focus-visible · pressed (dragging) · disabled
+   The head / value / scale styles are shared by dt-range (range-slider.css). */
+
+@layer dt.components {
+  :where(.dt-slider, .dt-slider *, .dt-range, .dt-range *) { box-sizing: border-box; }
+
+  .dt-slider, .dt-range {
+    --_p: 50%;
+    --_track: var(--dt-slider-track);
+    --_thumb: var(--dt-slider-thumb);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dt-space-1);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--dt-space-3); }
+  .dt-slider-label { font-weight: var(--dt-weight-bold); }
+  .dt-slider-value { font-weight: var(--dt-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt-slider-scale { display: flex; justify-content: space-between; color: var(--dt-ink-2); font: var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans); font-variant-numeric: tabular-nums; }
+
+  .dt-slider-control { position: relative; }
+  .dt-slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--dt-target);
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .dt-slider-input:focus-visible { outline: 0; }
+  .dt-slider-input::-webkit-slider-runnable-track {
+    block-size: var(--_track);
+    border-radius: var(--dt-pill);
+    background: linear-gradient(to right, var(--dt-accent-ui) 0 var(--_p), var(--dt-surface-3) var(--_p) 100%);
+  }
+  .dt-slider-input::-moz-range-track { block-size: var(--_track); border-radius: var(--dt-pill); background: var(--dt-surface-3); }
+  .dt-slider-input::-moz-range-progress { block-size: var(--_track); border-radius: var(--dt-pill); background: var(--dt-accent-ui); }
+  .dt-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+    border: var(--dt-slider-thumb-ring) solid var(--dt-accent-ui);
+    border-radius: var(--dt-round);
+    background: var(--dt-bg);
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-slider-input::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border: var(--dt-slider-thumb-ring) solid var(--dt-accent-ui);
+    border-radius: var(--dt-round);
+    background: var(--dt-bg);
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  @media (hover: hover) {
+    .dt-slider-input:hover::-webkit-slider-thumb { transform: scale(1.1); }
+    .dt-slider-input:hover::-moz-range-thumb { transform: scale(1.1); }
+  }
+  .dt-slider-input:active::-webkit-slider-thumb { transform: scale(1.2); transition-timing-function: var(--dt-ease-snappy); }
+  .dt-slider-input:active::-moz-range-thumb { transform: scale(1.2); }
+  .dt-slider-input:focus-visible::-webkit-slider-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-slider-input:focus-visible::-moz-range-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-slider[data-force~="focus"] .dt-slider-input::-webkit-slider-thumb { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-slider[data-force~="hover"] .dt-slider-input::-webkit-slider-thumb { transform: scale(1.1); }
+  .dt-slider[data-force~="pressed"] .dt-slider-input::-webkit-slider-thumb { transform: scale(1.2); }
+
+  /* value bubble above the thumb */
+  .dt-slider-bubble {
+    position: absolute;
+    inset-block-end: calc(50% + var(--_thumb) / 2 + var(--dt-slider-bubble-offset));
+    inset-inline-start: calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_f, 0.5));
+    padding: var(--dt-space-1) var(--dt-space-2);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-sm);
+    border-end-end-radius: var(--dt-leaf-sm);
+    background: var(--dt-inverse-bg);
+    color: var(--dt-inverse-ink);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-50%) translateY(var(--dt-shift-sm)) scale(var(--dt-enter-scale));
+    transform-origin: bottom center;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-slider-control:has(.dt-slider-input:is(:active, :focus-visible)) .dt-slider-bubble,
+  .dt-slider[data-force~="pressed"] .dt-slider-bubble { opacity: 1; transform: translateX(-50%); }
+
+  .dt-slider[data-size="sm"], .dt-range[data-size="sm"] { --_thumb: calc(var(--dt-slider-thumb) - var(--dt-space-1) * 2); }
+  .dt-slider[data-size="lg"], .dt-range[data-size="lg"] { --_thumb: calc(var(--dt-slider-thumb) + var(--dt-space-1)); --_track: calc(var(--dt-slider-track) + var(--dt-line-2)); }
+
+  /* disabled */
+  .dt-slider:has(.dt-slider-input:disabled), .dt-range:has(.dt-range-input:disabled) { color: var(--dt-ink-3); }
+  .dt-slider-input:disabled { cursor: not-allowed; }
+  .dt-slider-input:disabled::-webkit-slider-runnable-track { background: var(--dt-surface-3); }
+  .dt-slider-input:disabled::-webkit-slider-thumb { border-color: var(--dt-ink-3); }
+  .dt-slider-input:disabled::-moz-range-thumb { border-color: var(--dt-ink-3); }
+  .dt-slider-input:disabled::-moz-range-progress { background: var(--dt-ink-3); }
+}

@@ -1,0 +1,336 @@
+/* 墨點 Inkdot — tokens
+   primitive → semantic → component.
+   Change `--accent` only; every accent-derived token re-computes. */
+
+@layer dt.tokens, dt.components;
+
+@layer dt.tokens {
+  /* ───────────────────────── primitive ───────────────────────── */
+  :root {
+    --dt-black: #000;
+    --dt-white: #fff;
+    --accent: #2B4BFF;
+
+    --dt-font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --dt-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
+    /* spacing — 4px base, fluid where it matters */
+    --dt-space-1: 4px;
+    --dt-space-2: 8px;
+    --dt-space-3: 12px;
+    --dt-space-4: clamp(12px, 0.6rem + 0.5vw, 16px);
+    --dt-space-5: clamp(16px, 0.8rem + 0.5vw, 20px);
+    --dt-space-6: clamp(20px, 1rem + 0.6vw, 24px);
+    --dt-space-8: clamp(24px, 1.2rem + 1vw, 32px);
+    --dt-space-10: clamp(32px, 1.6rem + 1.2vw, 40px);
+    --dt-space-12: clamp(40px, 2rem + 1.6vw, 48px);
+
+    /* type */
+    --dt-text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+    --dt-text-sm: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --dt-text-md: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+    --dt-text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    --dt-text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --dt-text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    --dt-input-text: max(16px, var(--dt-text-md));
+    --dt-leading-tight: 1.25;
+    --dt-leading-normal: 1.55;
+    --dt-weight-regular: 400;
+    --dt-weight-bold: 700;
+    --dt-weight-heavy: 800;
+    --dt-tracking-tight: -0.01em;
+
+    /* shape */
+    --dt-line-1: 1px;
+    --dt-line-2: 2px;
+    --dt-line-3: 3px;
+    --dt-line-4: 4px;
+    --dt-corner: 6px;
+    --dt-leaf-xs: 6px;
+    --dt-leaf-sm: 10px;
+    --dt-leaf-md: 18px;
+    --dt-leaf-lg: 28px;
+    --dt-round: 50%;
+    --dt-pill: 999px;
+
+    /* sizing */
+    --dt-control-xs: 32px;
+    --dt-control-sm: 36px;
+    --dt-control-md: 44px;
+    --dt-control-lg: 52px;
+    --dt-control-xl: 60px;
+    --dt-target: 44px;
+    --dt-dot-sm: 6px;
+    --dt-dot-md: 8px;
+    --dt-dot-lg: 10px;
+    --dt-icon-sm: 16px;
+    --dt-icon-md: 20px;
+    --dt-icon-lg: 24px;
+    --dt-icon-stroke: 2;
+    --dt-measure: 64ch;
+
+    /* state layers (opacity of the foreground colour laid over a control) */
+    --dt-state-hover: 0.08;
+    --dt-state-press: 0.16;
+    --dt-state-selected: 1;
+    --dt-opacity-disabled: 0.45;
+
+    /* focus */
+    --dt-focus-width: 3px;
+    --dt-focus-offset: 2px;
+    --dt-focus-inset: -3px;
+
+    --dt-offset-popover: 8px;
+    --dt-viewport-gap: 8px;
+  }
+
+  /* ───────────────────────── semantic ───────────────────────── */
+  :root { color-scheme: light dark; }
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+
+  :root {
+    --dt-bg: light-dark(var(--dt-white), var(--dt-black));
+    --dt-surface: light-dark(color-mix(in oklab, var(--dt-black) 4%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 8%, var(--dt-black)));
+    --dt-surface-2: light-dark(color-mix(in oklab, var(--dt-black) 8%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 13%, var(--dt-black)));
+    --dt-surface-3: light-dark(color-mix(in oklab, var(--dt-black) 12%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 18%, var(--dt-black)));
+    --dt-ink: light-dark(var(--dt-black), var(--dt-white));
+    --dt-ink-2: light-dark(color-mix(in oklab, var(--dt-black) 64%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 68%, var(--dt-black)));
+    --dt-ink-3: light-dark(color-mix(in oklab, var(--dt-black) 40%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 40%, var(--dt-black)));
+    --dt-line: light-dark(color-mix(in oklab, var(--dt-black) 14%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 18%, var(--dt-black)));
+    --dt-line-strong: light-dark(color-mix(in oklab, var(--dt-black) 52%, var(--dt-white)), color-mix(in oklab, var(--dt-white) 52%, var(--dt-black)));
+    --dt-scrim: light-dark(color-mix(in oklab, var(--dt-black) 40%, transparent), color-mix(in oklab, var(--dt-black) 64%, transparent));
+
+    /* ── accent: every derived colour is computed from the accent's displayed sRGB value ──
+       Relative luminance Y is taken from the sRGB channels, then the colour is scaled in linear light
+       (hue kept) until it meets a luminance target. Targets guarantee WCAG AA for ANY --accent:
+         accent-ui   (fills, indicators, focus)  light Y ≤ 0.18 → ≥ 3:1 on bg … surface-3   dark Y ≥ 0.20
+         accent-ink  (text)                      light Y ≤ 0.10 → ≥ 4.5:1 incl. pressed link  dark Y ≥ 0.30
+         on-accent   white when Y(accent-ui) < 0.179, else black → ≥ 4.5:1 either way */
+    --dt-accent-srgb: rgb(from var(--accent) clamp(0, r, 255) clamp(0, g, 255) clamp(0, b, 255));
+    --dt-accent-ui-light: rgb(from var(--dt-accent-srgb) calc(255 * (1.055 * pow(pow((r / 255 + 0.055) / 1.055, 2.4) * min(1, 0.18 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((g / 255 + 0.055) / 1.055, 2.4) * min(1, 0.18 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((b / 255 + 0.055) / 1.055, 2.4) * min(1, 0.18 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)));
+    --dt-accent-ui-dark: rgb(from var(--dt-accent-srgb) calc(255 * (1.055 * pow(pow((r / 255 + 0.055) / 1.055, 2.4) + max(0, (0.2 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((r / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((g / 255 + 0.055) / 1.055, 2.4) + max(0, (0.2 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((g / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((b / 255 + 0.055) / 1.055, 2.4) + max(0, (0.2 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((b / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)));
+    --dt-accent-ink-light: rgb(from var(--dt-accent-srgb) calc(255 * (1.055 * pow(pow((r / 255 + 0.055) / 1.055, 2.4) * min(1, 0.1 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((g / 255 + 0.055) / 1.055, 2.4) * min(1, 0.1 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((b / 255 + 0.055) / 1.055, 2.4) * min(1, 0.1 / (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))), 1 / 2.4) - 0.055)));
+    --dt-accent-ink-dark: rgb(from var(--dt-accent-srgb) calc(255 * (1.055 * pow(pow((r / 255 + 0.055) / 1.055, 2.4) + max(0, (0.3 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((r / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((g / 255 + 0.055) / 1.055, 2.4) + max(0, (0.3 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((g / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)) calc(255 * (1.055 * pow(pow((b / 255 + 0.055) / 1.055, 2.4) + max(0, (0.3 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) / (1 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4)))) * (1 - pow((b / 255 + 0.055) / 1.055, 2.4)), 1 / 2.4) - 0.055)));
+    --dt-accent-ui: light-dark(var(--dt-accent-ui-light), var(--dt-accent-ui-dark));
+    --dt-accent-ink: light-dark(var(--dt-accent-ink-light), var(--dt-accent-ink-dark));
+    --dt-accent-soft: light-dark(color-mix(in oklab, var(--accent) 12%, var(--dt-white)), color-mix(in oklab, var(--accent) 24%, var(--dt-black)));
+    --dt-on-accent: light-dark(
+      rgb(from var(--dt-accent-ui-light) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1)) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1)) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1))),
+      rgb(from var(--dt-accent-ui-dark) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1)) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1)) calc(255 * clamp(0, (0.179 - (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4))) * 9999, 1))));
+    /* the opposite of --dt-on-accent: state layers on accent fills move away from the text colour, so contrast only grows */
+    --dt-accent-layer: oklch(from var(--dt-on-accent) calc(1 - l) 0 0);
+
+    /* inverse surfaces (snackbar, tooltip) */
+    --dt-inverse-bg: var(--dt-ink);
+    --dt-inverse-ink: var(--dt-bg);
+    --dt-inverse-ink-2: light-dark(color-mix(in oklab, var(--dt-white) 72%, var(--dt-black)), color-mix(in oklab, var(--dt-black) 68%, var(--dt-white)));
+    --dt-accent-on-inverse: light-dark(var(--dt-accent-ink-dark), var(--dt-accent-ink-light));   /* inverse surface = the other theme's bg */
+
+    /* status — derived from the three colours; always paired with icon + text */
+    --dt-danger: var(--dt-ink);
+    --dt-on-danger: var(--dt-bg);
+    --dt-success: var(--dt-accent-ui);
+    --dt-on-success: var(--dt-on-accent);
+    --dt-warning: var(--dt-ink);
+    --dt-info: var(--dt-ink-2);
+
+    --dt-focus: var(--dt-accent-ui);
+  }
+
+  /* ───────────────────────── component ───────────────────────── */
+  :root {
+    /* button */
+    --dt-button-height-sm: var(--dt-control-sm);
+    --dt-button-height-md: var(--dt-control-md);
+    --dt-button-height-lg: var(--dt-control-lg);
+    --dt-button-pad-sm: var(--dt-space-3);
+    --dt-button-pad-md: var(--dt-space-5);
+    --dt-button-pad-lg: var(--dt-space-6);
+    --dt-button-leaf: var(--dt-leaf-md);
+    --dt-button-border: var(--dt-line-2);
+
+    /* icon button — icon centring: (size − 2·border − icon) / 2 is a whole pixel at every size */
+    --dt-icon-button-sm: var(--dt-control-sm);   /* 36 − 4 − 16 = 16 → 8px */
+    --dt-icon-button-md: var(--dt-control-md);   /* 44 − 4 − 20 = 20 → 10px */
+    --dt-icon-button-lg: var(--dt-control-lg);   /* 52 − 4 − 24 = 24 → 12px */
+    --dt-icon-button-leaf: var(--dt-leaf-sm);
+
+    /* toggle button */
+    --dt-toggle-dot: var(--dt-dot-sm);
+
+    /* segmented control */
+    --dt-segmented-h-sm: var(--dt-control-md);
+    --dt-segmented-h-md: var(--dt-control-lg);
+    --dt-segmented-h-lg: var(--dt-control-xl);
+    --dt-segmented-pad: var(--dt-space-1);
+    --dt-segmented-leaf: var(--dt-leaf-md);
+
+    /* split button / action menus */
+    --dt-menu-min-w: 200px;
+    --dt-menu-item-h: var(--dt-control-md);
+    --dt-split-toggle-pad: var(--dt-space-2);
+
+    /* FAB */
+    --dt-fab-sm: 44px;
+    --dt-fab-md: 56px;    /* 56 − 24 = 32 → 16px */
+    --dt-fab-lg: 72px;    /* 72 − 32 = 40 → 20px */
+    --dt-fab-icon-lg: 32px;
+    --dt-fab-leaf: var(--dt-leaf-lg);
+    --dt-fab-offset: var(--dt-space-5);
+    --dt-fab-menu-gap: var(--dt-space-3);
+    --dt-fab-menu-rotate: 45deg;
+
+    /* toolbar */
+    --dt-toolbar-pad: var(--dt-space-1);
+    --dt-toolbar-gap: var(--dt-space-1);
+    --dt-toolbar-divider-h: var(--dt-icon-lg);
+    --dt-toolbar-fade: var(--dt-space-6);
+
+    /* link */
+    --dt-link-underline: var(--dt-line-1);
+    --dt-link-underline-hover: var(--dt-line-2);
+    --dt-link-offset: 0.2em;
+    --dt-link-icon: 1em;
+    --dt-link-icon-gap: 0.2em;
+    --dt-link-icon-drop: -0.125em;
+
+    /* text field */
+    --dt-field-height-sm: var(--dt-control-md);
+    --dt-field-height-md: var(--dt-control-lg);
+    --dt-field-height-lg: var(--dt-control-xl);
+    --dt-field-pad: var(--dt-space-3);
+    --dt-field-leaf: var(--dt-leaf-md);
+    --dt-field-bg: var(--dt-surface-2);
+    --dt-field-baseline: var(--dt-line-3);
+
+    /* checkbox & radio */
+    --dt-check-size-sm: 18px;
+    --dt-check-size-md: 22px;
+    --dt-check-size-lg: 26px;
+    --dt-check-leaf: var(--dt-leaf-xs);
+    --dt-check-corner: 3px;
+    --dt-check-border: var(--dt-line-2);
+    --dt-check-halo: 40px;
+    --dt-radio-row-pad: var(--dt-space-3);
+    --dt-radio-dot-inset-sm: 3px;   /* 18 − 2·2 − 2·3 = 8px dot  */
+    --dt-radio-dot-inset-md: 4px;   /* 22 − 2·2 − 2·4 = 10px dot */
+    --dt-radio-dot-inset-lg: 5px;   /* 26 − 2·2 − 2·5 = 12px dot */
+
+    /* switch */
+    --dt-switch-w-sm: 44px;  --dt-switch-h-sm: 26px;  --dt-switch-thumb-sm: 18px;
+    --dt-switch-w-md: 52px;  --dt-switch-h-md: 30px;  --dt-switch-thumb-md: 22px;
+    --dt-switch-w-lg: 60px;  --dt-switch-h-lg: 34px;  --dt-switch-thumb-lg: 26px;
+    --dt-switch-pad: 4px;
+    --dt-switch-thumb-off: 0.55;
+    --dt-switch-thumb-stretch: 1.25;
+
+    /* textarea */
+    --dt-textarea-pad-block: var(--dt-space-3);
+    --dt-textarea-max-h: 240px;
+
+    /* password strength meter */
+    --dt-meter-h: var(--dt-line-4);
+    --dt-meter-gap: var(--dt-space-1);
+
+    /* number stepper */
+    --dt-stepper-nudge: var(--dt-shift-sm);
+
+    /* listbox popup (search suggestions, combobox, tag input) */
+    --dt-listbox-max-h: 320px;
+    --dt-listbox-option-h: var(--dt-control-md);
+
+    /* chip — visual height below 44 gets an invisible hit area */
+    --dt-chip-h-sm: 28px;
+    --dt-chip-h-md: 32px;
+    --dt-chip-h-lg: 40px;
+    --dt-chip-pad: var(--dt-space-3);
+    --dt-chip-leaf: var(--dt-leaf-sm);
+    --dt-chip-icon: var(--dt-icon-sm);
+
+    /* slider (track 6, thumb 26 → (6 − 26) / 2 = −10, whole pixels) */
+    --dt-slider-track: 6px;
+    --dt-slider-thumb: 26px;
+    --dt-slider-thumb-ring: 7px;
+    --dt-slider-bubble-offset: var(--dt-space-2);
+
+    /* rating */
+    --dt-rating-star-sm: 24px;
+    --dt-rating-star-md: 32px;
+    --dt-rating-star-lg: 40px;
+
+    /* verification code: 6 cells */
+    --dt-otp-cell-w: 44px;
+    --dt-otp-cell-h: 52px;
+    --dt-otp-gap: var(--dt-space-2);
+    --dt-otp-caret-h: 24px;
+
+    /* calendar: day cells shrink with the container, never past 44px */
+    --dt-calendar-cell: 44px;
+    --dt-calendar-gap: var(--dt-space-1);
+    --dt-calendar-ring: var(--dt-line-2);
+
+    /* date / time picker popover */
+    --dt-picker-w: 352px;
+    --dt-picker-pad: var(--dt-space-3);
+
+    /* colour picker */
+    --dt-swatch: 32px;
+    --dt-swatch-ring: var(--dt-line-2);
+
+    /* file upload */
+    --dt-upload-min-h: 144px;
+    --dt-upload-icon: 32px;
+
+    /* form */
+    --dt-form-gap: var(--dt-space-5);
+
+    /* select */
+    --dt-select-max-h: 320px;
+    --dt-select-option-h: var(--dt-control-md);
+    --dt-select-chevron: var(--dt-icon-md);
+
+    /* tabs */
+    --dt-tabs-height-sm: var(--dt-control-md);
+    --dt-tabs-height-md: var(--dt-control-lg);
+    --dt-tabs-height-lg: var(--dt-control-xl);
+    --dt-tabs-dot: var(--dt-dot-md);
+    --dt-tabs-dot-gap: 8px;
+
+    /* card */
+    --dt-card-pad: var(--dt-space-5);
+    --dt-card-bg: var(--dt-surface-2);
+    --dt-card-leaf: var(--dt-leaf-lg);
+    --dt-card-media-ratio: 16 / 9;
+    --dt-card-media-w: 40%;
+
+    /* dialog */
+    --dt-dialog-w-sm: 360px;
+    --dt-dialog-w-md: 480px;
+    --dt-dialog-w-lg: 640px;
+    --dt-dialog-pad: var(--dt-space-6);
+    --dt-dialog-leaf: var(--dt-leaf-lg);
+    --dt-dialog-edge: var(--dt-line-4);
+
+    /* tooltip */
+    --dt-tooltip-max-w: 240px;
+    --dt-tooltip-pad-block: 6px;
+    --dt-tooltip-pad-inline: var(--dt-space-3);
+    --dt-tooltip-leaf: var(--dt-leaf-sm);
+
+    /* snackbar */
+    --dt-snackbar-max-w: 480px;
+    --dt-snackbar-min-h: var(--dt-control-lg);
+    --dt-snackbar-leaf: var(--dt-leaf-lg);
+    --dt-snackbar-timer: var(--dt-line-2);
+
+    /* progress */
+    --dt-progress-h-sm: 4px;
+    --dt-progress-h-md: 6px;
+    --dt-progress-h-lg: 10px;
+    --dt-progress-dot-sm: 8px;
+    --dt-progress-dot-md: 12px;
+    --dt-progress-dot-lg: 16px;
+    --dt-progress-indeterminate-w: 40%;
+  }
+}

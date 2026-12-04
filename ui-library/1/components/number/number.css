@@ -1,0 +1,68 @@
+/* dt-number — number stepper: native <input type="number"> (↑ ↓ PageUp PageDown are native) with − / + buttons.
+   Built on .dt-field (text-field.css). Buttons are out of the Tab order (APG spinbutton) and repeat while held.
+   states: hover · focus-visible · pressed · at min / max (button disabled) · error · disabled */
+
+@layer dt.components {
+  :where(.dt-number *) { box-sizing: border-box; }
+
+  .dt-number .dt-field-control { padding-inline: var(--dt-space-1); }
+  .dt-number .dt-field-input {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .dt-number .dt-field-input::-webkit-inner-spin-button,
+  .dt-number .dt-field-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .dt-number .dt-field-input[data-nudge="up"] { animation: dt-number-up var(--dt-move-base) var(--dt-ease-bouncy); }
+  .dt-number .dt-field-input[data-nudge="down"] { animation: dt-number-down var(--dt-move-base) var(--dt-ease-bouncy); }
+  @keyframes dt-number-up { from { transform: translateY(var(--dt-stepper-nudge)); opacity: 0.4; } }
+  @keyframes dt-number-down { from { transform: translateY(calc(var(--dt-stepper-nudge) * -1)); opacity: 0.4; } }
+
+  .dt-number-step {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-icon-button-leaf);
+    border-end-end-radius: var(--dt-icon-button-leaf);
+    background: transparent;
+    color: var(--dt-ink);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-number-step svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+  }
+  .dt-number-step::before {
+    content: "";
+    position: absolute;
+    inset: var(--dt-space-1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) { .dt-number-step:hover::before { opacity: var(--dt-state-hover); } }
+  .dt-number-step:is(:active, [data-held]):not([aria-disabled="true"])::before { opacity: var(--dt-state-press); }
+  .dt-number-step:is(:active, [data-held]):not([aria-disabled="true"]) { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-number-step[aria-disabled="true"] { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-number-step[aria-disabled="true"]::before { opacity: 0; }
+  .dt-field:has(.dt-field-input:disabled) .dt-number-step { color: var(--dt-ink-3); cursor: not-allowed; pointer-events: none; }
+}

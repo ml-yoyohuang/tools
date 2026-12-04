@@ -1,0 +1,106 @@
+/* dt-color — preset swatches (native radios) + a custom colour (native colour input) + a hex field.
+   Each swatch's colour is data in the markup (style="--_swatch: …"), never in this file.
+   The check mark picks black or white from the swatch's own luminance, like --dt-on-accent.
+   states: hover · focus-visible · pressed · selected · disabled · invalid hex */
+
+@layer dt.components {
+  :where(.dt-color, .dt-color *, .dt-color *::before, .dt-color *::after) { box-sizing: border-box; }
+
+  .dt-color { display: grid; gap: var(--dt-space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; color: var(--dt-ink); font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans); }
+  .dt-color-legend { padding: 0; margin-block-end: var(--dt-space-1); font-weight: var(--dt-weight-bold); user-select: none; -webkit-user-select: none; }
+  .dt-color-swatches { display: flex; flex-wrap: wrap; gap: 0; margin-inline: calc((var(--dt-target) - var(--dt-swatch)) / -2); }
+
+  .dt-color-swatch {
+    --_y: (0.2126 * pow((r / 255 + 0.055) / 1.055, 2.4) + 0.7152 * pow((g / 255 + 0.055) / 1.055, 2.4) + 0.0722 * pow((b / 255 + 0.055) / 1.055, 2.4));
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-color-input, .dt-color-native {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .dt-color-chip {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-swatch);
+    block-size: var(--dt-swatch);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-sm);
+    border-end-end-radius: var(--dt-leaf-sm);
+    background: var(--_swatch, var(--dt-surface-2));
+    box-shadow: inset 0 0 0 var(--dt-line-1) color-mix(in oklab, var(--dt-ink) 20%, transparent);
+    color: rgb(from var(--_swatch, var(--dt-white)) calc(255 * clamp(0, (0.179 - var(--_y)) * 9999, 1)) calc(255 * clamp(0, (0.179 - var(--_y)) * 9999, 1)) calc(255 * clamp(0, (0.179 - var(--_y)) * 9999, 1)));
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-color-chip::after {                            /* selected ring, outside the chip */
+    content: "";
+    position: absolute;
+    inset: calc((var(--dt-swatch-ring) + var(--dt-line-2)) * -1);
+    border: var(--dt-swatch-ring) solid var(--dt-ink);
+    border-radius: inherit;
+    opacity: 0;
+    transform: scale(var(--dt-enter-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-color-chip svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: calc(var(--dt-icon-stroke) * 1.25);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  @media (hover: hover) { .dt-color-swatch:hover .dt-color-chip { transform: scale(1.1); } }
+  .dt-color-swatch[data-force~="hover"] .dt-color-chip { transform: scale(1.1); }
+  .dt-color-swatch:active .dt-color-chip { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-color-swatch:has(:focus-visible) .dt-color-chip,
+  .dt-color-swatch[data-force~="focus"] .dt-color-chip { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: calc(var(--dt-swatch-ring) + var(--dt-line-2) + var(--dt-line-1)); }
+  .dt-color-swatch:has(.dt-color-input:checked) .dt-color-chip::after { opacity: 1; transform: none; }
+  .dt-color-swatch:has(.dt-color-input:checked) .dt-color-chip svg { opacity: 1; transform: none; }
+
+  /* custom colour: a dashed chip with a plus until a colour is chosen */
+  .dt-color-swatch[data-custom] .dt-color-chip { box-shadow: none; border: var(--dt-line-2) dashed var(--dt-line-strong); background: var(--_swatch, transparent); color: var(--dt-ink); }
+  .dt-color-swatch[data-custom][data-set] .dt-color-chip { border-style: solid; border-color: color-mix(in oklab, var(--dt-ink) 20%, transparent); }
+  .dt-color-swatch[data-custom] .dt-color-plus { opacity: 1; transform: none; }
+  .dt-color-swatch[data-custom][data-set] .dt-color-plus { opacity: 0; transform: scale(var(--dt-pop-scale)); }
+  .dt-color-swatch[data-custom][data-set][data-selected] .dt-color-chip::after { opacity: 1; transform: none; }
+
+  .dt-color-hex { max-inline-size: 16em; }
+  .dt-color-preview {                              /* small chip inside the hex field */
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-xs);
+    border-end-end-radius: var(--dt-leaf-xs);
+    background: var(--_swatch, var(--dt-surface-2));
+    box-shadow: inset 0 0 0 var(--dt-line-1) color-mix(in oklab, var(--dt-ink) 20%, transparent);
+  }
+
+  .dt-color:has(.dt-color-input:disabled) .dt-color-swatch { cursor: not-allowed; opacity: var(--dt-opacity-disabled); }
+}

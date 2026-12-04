@@ -1,0 +1,43 @@
+/* dt-button-group — related buttons kept together (role="group" + aria-label)
+   spaced (default) | data-attached: joined into one leaf-shaped bar
+   Narrow containers: spaced groups wrap; attached groups scroll inside themselves. */
+
+@layer dt.components {
+  :where(.dt-button-group, .dt-button-group > *) { box-sizing: border-box; }
+
+  .dt-button-group {
+    --_ring: calc(var(--dt-focus-width) + var(--dt-focus-offset));
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dt-space-2);
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .dt-button-group[data-attached] {
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* room so focus rings are not clipped by the scroll box */
+    padding: var(--_ring);
+    margin: calc(var(--_ring) * -1);
+  }
+  .dt-button-group[data-attached]::-webkit-scrollbar { display: none; }
+  .dt-button-group[data-attached] > * { flex: none; border-radius: 0; }
+  .dt-button-group[data-attached] > * + * { margin-inline-start: calc(var(--dt-button-border) * -1); }
+  .dt-button-group[data-attached] > :first-child {
+    border-start-start-radius: var(--dt-button-leaf);
+    border-end-start-radius: var(--dt-corner);
+  }
+  .dt-button-group[data-attached] > :last-child {
+    border-start-end-radius: var(--dt-corner);
+    border-end-end-radius: var(--dt-button-leaf);
+  }
+  .dt-button-group[data-attached] > :is(:hover, :focus-visible, [data-force]) { z-index: 1; }
+
+  .dt-button-group[data-block] { display: flex; inline-size: 100%; }
+  .dt-button-group[data-block] > * { flex: 1; }
+}

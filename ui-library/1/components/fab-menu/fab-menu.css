@@ -1,0 +1,121 @@
+/* dt-fab-menu — a FAB that opens a short list of related actions (speed dial).
+   Items rise from the FAB one after another; the FAB's plus turns into ×.
+   Placement uses the same data-position / data-contained rules as dt-fab. */
+
+@layer dt.components {
+  :where(.dt-fab-menu, .dt-fab-menu *, .dt-fab-menu *::before) { box-sizing: border-box; }
+
+  .dt-fab-menu {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--dt-fab-menu-gap);
+  }
+  .dt-fab-menu > .dt-fab svg { transition: transform var(--dt-move-slow) var(--dt-ease-bouncy); }
+  .dt-fab-menu[data-open] > .dt-fab svg { transform: rotate(var(--dt-fab-menu-rotate)); }
+
+  .dt-fab-menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--dt-space-2);
+    margin: 0;
+    padding: 0;
+    visibility: hidden;
+    transition: visibility 0s linear var(--dt-move-base);
+  }
+  .dt-fab-menu[data-open] .dt-fab-menu-list { visibility: visible; transition-delay: 0s; }
+
+  .dt-fab-menu-item {
+    --_i: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    min-block-size: var(--dt-target);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    opacity: 0;
+    transform: translateY(var(--dt-shift-md)) scale(var(--dt-enter-scale));
+    transform-origin: right center;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy);
+  }
+  .dt-fab-menu[data-open] .dt-fab-menu-item {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-base), var(--dt-move-slower);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+    transition-delay: calc(var(--_i) * var(--dt-delay-stagger));
+  }
+
+  .dt-fab-menu-label,
+  .dt-fab-menu-icon {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    place-items: center;
+    background: var(--dt-bg);
+    border: var(--dt-line-2) solid var(--dt-ink);
+  }
+  .dt-fab-menu-label {
+    min-block-size: var(--dt-control-sm);
+    padding-inline: var(--dt-space-3);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-sm);
+    border-end-end-radius: var(--dt-leaf-sm);
+  }
+  .dt-fab-menu-icon {
+    inline-size: var(--dt-icon-button-md);
+    block-size: var(--dt-icon-button-md);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-icon-button-leaf);
+    border-end-end-radius: var(--dt-icon-button-leaf);
+  }
+  .dt-fab-menu-icon svg {
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* align the icon column with the FAB's centre */
+  .dt-fab-menu-item { margin-inline-end: calc((var(--dt-fab-md) - var(--dt-icon-button-md)) / 2); }
+  .dt-fab-menu:has(> .dt-fab[data-size="lg"]) .dt-fab-menu-item { margin-inline-end: calc((var(--dt-fab-lg) - var(--dt-icon-button-md)) / 2); }
+  .dt-fab-menu:has(> .dt-fab[data-size="sm"]) .dt-fab-menu-item { margin-inline-end: 0; }
+
+  .dt-fab-menu-label::before,
+  .dt-fab-menu-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-fab-menu-item:hover :is(.dt-fab-menu-label, .dt-fab-menu-icon)::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-fab-menu-item:active :is(.dt-fab-menu-label, .dt-fab-menu-icon)::before { opacity: var(--dt-state-press); }
+  .dt-fab-menu-item:active .dt-fab-menu-icon { transform: scale(var(--dt-press-scale)); }
+  .dt-fab-menu-icon { transition: transform var(--dt-move-base) var(--dt-ease-bouncy); }
+  .dt-fab-menu-item:focus-visible { outline: 0; }
+  .dt-fab-menu-item:focus-visible .dt-fab-menu-icon { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  .dt-fab-menu-item:is(:disabled, [aria-disabled="true"]) { color: var(--dt-ink-3); cursor: not-allowed; }
+}
