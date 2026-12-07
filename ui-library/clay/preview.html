@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f1ed">
+  <meta name="description" content="柔土 Clay Design：以壓縮、凹陷與回彈構成的互動設計標本。">
+  <title>柔土 — Clay Design Specimen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23705bc1' d='M6 12Q10 1 24 5T36 24Q33 39 17 35T6 12'/%3E%3C/svg%3E">
+  <style>
+/* Independent namespace. The material is shared; component silhouettes are not. */
+.cl-root {
+  color-scheme: light;
+  --cl-bg: #f3f1ed;
+  --cl-paper: #fcfbf8;
+  --cl-ink: #34332f;
+  --cl-muted: #68655f;
+  --cl-line: #d9d5cf;
+  --cl-purple: #7056ac;
+  --cl-lilac: #c4b1e4;
+  --cl-lilac-light: #ded2f1;
+  --cl-orange: #e6a37c;
+  --cl-green: #a8bba0;
+  --cl-surface: #e9e5df;
+  --cl-error: #9a3b34;
+  --cl-success: #3c6446;
+  --cl-focus: #51418d;
+  --cl-font: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --cl-radius-tray: 18px;
+  --cl-radius-pad: 18px 21px 17px 20px / 20px 18px 21px 17px;
+  --cl-radius-pebble: 46% 54% 55% 45% / 53% 44% 56% 47%;
+  /* New semantic material definitions. Scale and shade follow the part. */
+  --cl-action-fill: var(--cl-purple);
+  --cl-action-ink: #ffffff;
+  --cl-shade-purple: #493361;
+  --cl-shade-orange: #98592f;
+  --cl-shade-green: #4e6545;
+  --cl-shade-neutral: #796952;
+  --cl-seat-small-edge: #817363;
+  --cl-seat-small-shadow: inset 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 25%, transparent), inset 0 -1px 1px #fffaf2b3;
+  --cl-seat-input-edge: #857562;
+  --cl-seat-input-shadow: inset 1px 2px 4px color-mix(in srgb, var(--cl-shade-neutral) 14%, transparent), inset 0 -1px 2px #fffaf2a6;
+  --cl-core-light: inset 1px 2px 3px #ffffff80, inset -1px -2px 3px var(--cl-core-shade, color-mix(in srgb, var(--cl-shade-purple) 19%, transparent));
+  --cl-core-small-light: inset 1px 1px 2px #ffffff7a, inset 0 -1px 2px var(--cl-core-shade, color-mix(in srgb, var(--cl-shade-purple) 22%, transparent));
+  --cl-contact-small: 0 1px 2px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-neutral) 31%, transparent));
+  --cl-contact-button: 0 2px 2px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-purple) 25%, transparent)), 0 5px 7px -5px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-purple) 25%, transparent));
+  --cl-contact-secondary: 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 14%, transparent);
+  --cl-contact-tab: 0 2px 3px color-mix(in srgb, var(--cl-shade-purple) 19%, transparent);
+  --cl-tray-edge: #c4b8a7;
+  --cl-tray-shadow: inset 0 1px 1px #fffdf9, 0 2px 3px color-mix(in srgb, var(--cl-shade-neutral) 9%, transparent), 0 10px 16px -14px color-mix(in srgb, var(--cl-shade-neutral) 50%, transparent);
+  --cl-radio-core: #ac6034;
+  --cl-progress-core: #637e50;
+  --cl-control-height: 50px;
+  --cl-press-x: 1.055;
+  --cl-press-y: .9;
+  --cl-press-drop: 3px;
+  --cl-icon-press-x: 1.12;
+  --cl-icon-press-y: .86;
+  --cl-thumb-press-x: 1.22;
+  --cl-thumb-press-y: .8;
+  --cl-thumb-tilt: 8deg;
+  --cl-puck-size: 27px;
+  --cl-puck-travel: 29px;
+  --cl-puck-spread: 6px;
+  /* Kept only for non-control illustrations/toast; controls use semantic parts. */
+  --cl-light: var(--cl-core-light);
+  --cl-raised: var(--cl-contact-button);
+  --cl-well: var(--cl-seat-input-shadow);
+  --cl-fast: 120ms;
+  --cl-settle: 380ms;
+  --cl-panel: 240ms;
+  --cl-ease: cubic-bezier(.2,.75,.25,1);
+  --cl-recover: cubic-bezier(.22,1.4,.4,1);
+  --cl-space: 8px;
+  font-family: var(--cl-font);
+  font-size: 16px;
+  color: var(--cl-ink);
+  background: var(--cl-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-root { --cl-fast: 1ms; --cl-settle: 1ms; --cl-panel: 1ms; }
+}
+
+</style>
+  <style>
+/* All styles stay inside the cl- namespace; no reference-system CSS is loaded. */
+.cl-root *, .cl-root *::before, .cl-root *::after { box-sizing: border-box; }
+.cl-root :where(button,input,select) { font: inherit; color: inherit; }
+.cl-root button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cl-root button:disabled { cursor: not-allowed; }
+.cl-root :where(button,a,input,select,[tabindex]):focus-visible { outline: 3px solid var(--cl-focus); outline-offset: 5px; }
+.cl-root svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cl-root [hidden] { display:none !important; }
+.cl-button { --cl-fill: var(--cl-action-fill); --cl-core-shade: color-mix(in srgb, var(--cl-shade-purple) 25%, transparent); --cl-contact-shade: color-mix(in srgb, var(--cl-shade-purple) 33%, transparent); color: var(--cl-action-ink); display: inline-flex; gap: 9px; align-items: center; justify-content: center; position: relative; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: var(--cl-radius-pad); background: var(--cl-fill); box-shadow: var(--cl-core-light),var(--cl-contact-button); font-weight: 650; font-size: .9375rem; white-space: nowrap; transform-origin: center 85%; transition: transform var(--cl-settle) var(--cl-recover), box-shadow var(--cl-fast), border-radius var(--cl-settle); }
+.cl-button[data-variant="secondary"] { --cl-fill: #f0ece4; --cl-core-shade: color-mix(in srgb, var(--cl-shade-neutral) 12%, transparent); color:var(--cl-ink); box-shadow:var(--cl-core-small-light),var(--cl-contact-secondary); border-color:#afa18e; }
+.cl-button[data-variant="warm"] { --cl-fill: var(--cl-orange); --cl-core-shade:color-mix(in srgb, var(--cl-shade-orange) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-orange) 25%, transparent); color:var(--cl-ink); }
+.cl-button[data-variant="quiet"] { background: transparent; color:var(--cl-ink); box-shadow: none; border: 1px solid #918473; border-radius: 14px; }
+.cl-button:disabled { --cl-fill: #e5e1dc; color:#78736d; box-shadow: inset 1px 2px 3px #ffffff80; border-color:#d0cbc4; }
+.cl-button:active:not(:disabled),.cl-button[data-force="pressed"] { transform: translateY(var(--cl-press-drop)) scale(var(--cl-press-x),var(--cl-press-y)); border-radius: 23px 25px 16px 18px / 12px 14px 20px 19px; box-shadow: inset 0 2px 4px var(--cl-core-shade), 0 1px 1px var(--cl-contact-shade); transition-duration: var(--cl-fast); }
+.cl-button[data-state="success"] { --cl-fill: var(--cl-green); --cl-core-shade:color-mix(in srgb, var(--cl-shade-green) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-green) 25%, transparent); color:var(--cl-ink); }
+.cl-button svg { width:20px; height:20px; }
+.cl-icon { display:inline-grid; place-items:center; width:48px; height:48px; border:1px solid transparent; --cl-core-shade:color-mix(in srgb, var(--cl-shade-neutral) 16%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-neutral) 25%, transparent); border-radius:var(--cl-radius-pebble); background:#f8f5ed; box-shadow:var(--cl-core-light),var(--cl-contact-small); transition:transform var(--cl-settle) var(--cl-recover),border-radius var(--cl-settle),background var(--cl-panel); }
+.cl-icon[data-tone="lilac"] { background:var(--cl-lilac-light); --cl-core-shade:color-mix(in srgb, var(--cl-shade-purple) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-purple) 25%, transparent); }
+.cl-icon[data-tone="green"] { background:var(--cl-green); --cl-core-shade:color-mix(in srgb, var(--cl-shade-green) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-green) 25%, transparent); }
+.cl-icon[aria-pressed="true"] { background:var(--cl-orange); --cl-core-shade:color-mix(in srgb, var(--cl-shade-orange) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-orange) 25%, transparent); border-radius:42% 58% 42% 58%; }
+.cl-icon[aria-pressed="true"] svg { fill: #744b33; stroke:#744b33; }
+.cl-icon:active,.cl-icon[data-force="pressed"] { transform:translateY(2px) scale(var(--cl-icon-press-x),var(--cl-icon-press-y)); box-shadow:var(--cl-seat-small-shadow); }
+.cl-icon:disabled { opacity:.45; box-shadow:none; }
+@media (hover:hover) {
+  .cl-button:hover:not(:disabled),.cl-button[data-force="hover"] { transform:translateY(-2px) rotate(-.6deg); }
+  .cl-button:active:not(:disabled) { transform:translateY(var(--cl-press-drop)) scale(var(--cl-press-x),var(--cl-press-y)); }
+  .cl-icon:hover:not(:disabled) { transform:translateY(-3px) rotate(5deg); }
+  .cl-icon:active { transform:translateY(2px) scale(var(--cl-icon-press-x),var(--cl-icon-press-y)); }
+}
+.cl-choice { position:relative; display:inline-flex; gap:13px; align-items:center; min-height:46px; cursor:pointer; font-size:.9375rem; }
+.cl-choice input { position:absolute; width:100%; height:100%; inset:0; opacity:0; margin:0; cursor:inherit; z-index:1; }
+.cl-choice-mark { position:relative; display:grid; place-items:center; width:29px; height:29px; border-radius:9px 11px 9px 10px; border:1px solid var(--cl-seat-small-edge); background:#e2dbd1; box-shadow:var(--cl-seat-small-shadow); transition:border-radius var(--cl-settle), background var(--cl-panel),transform var(--cl-settle) var(--cl-recover); }
+.cl-choice-mark::before { content:""; position:absolute; inset:2px; border-radius:6px 8px 7px 6px; background:var(--cl-lilac); box-shadow:var(--cl-core-small-light),0 1px 1px color-mix(in srgb, var(--cl-shade-purple) 19%, transparent); transform:scale(.1); opacity:0; transition:transform var(--cl-settle) var(--cl-recover),opacity var(--cl-fast); }
+.cl-choice-mark svg { position:relative; width:20px; height:20px; stroke:#46305f; stroke-width:2.4; opacity:0; transform:scale(.5); transition:transform var(--cl-settle) var(--cl-recover),opacity var(--cl-fast); }
+.cl-choice input:checked + .cl-choice-mark::before,.cl-choice input:indeterminate + .cl-choice-mark::before { opacity:1; transform:scale(1); }
+.cl-choice:not(.cl-radio) input:is(:checked,:indeterminate) + .cl-choice-mark { background:var(--cl-lilac); border-color:#705583; box-shadow:inset 0 1px 2px color-mix(in srgb,var(--cl-shade-purple) 22%,transparent); }
+.cl-choice:not(.cl-radio) input:is(:checked,:indeterminate) + .cl-choice-mark::before { inset:1px; border-radius:inherit; box-shadow:inset 0 1px 2px #ffffff5c,inset 0 -1px 2px color-mix(in srgb,var(--cl-shade-purple) 18%,transparent); }
+.cl-choice input:checked + .cl-choice-mark svg,.cl-choice input:indeterminate + .cl-choice-mark .cl-minus { opacity:1; transform:scale(1); }
+.cl-choice input:indeterminate + .cl-choice-mark .cl-check { opacity:0; }
+.cl-minus { position:absolute !important; }
+.cl-choice input:focus-visible + .cl-choice-mark { outline:3px solid var(--cl-focus); outline-offset:5px; }
+.cl-choice input:active + .cl-choice-mark { transform:scale(1.08,.86); }
+.cl-choice:has(input:disabled) { color:#7a746b; cursor:not-allowed; }
+.cl-choice:has(input:disabled) .cl-choice-mark { opacity:.5; }
+.cl-radio .cl-choice-mark { width:30px; height:30px; border-radius:50%; }
+.cl-radio .cl-choice-mark::before { inset:5px; border-radius:var(--cl-radius-pebble); background:var(--cl-radio-core); --cl-core-shade:#6b391d45; box-shadow:inset 1px 1px 2px #ffffff5c,0 1px 1px #6b391d38; }
+.cl-radio input:checked + .cl-choice-mark { box-shadow:var(--cl-seat-small-shadow); }
+.cl-switch { position:relative; display:inline-flex; gap:14px; align-items:center; min-height:46px; cursor:pointer; font-size:.9375rem; }
+.cl-switch input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:inherit; z-index:1; }
+.cl-switch-track { position:relative; width:66px; height:35px; flex-shrink:0; background:#d8d2ca; box-shadow:var(--cl-seat-small-shadow); border:1px solid var(--cl-seat-small-edge); border-radius:20px; transition:background var(--cl-panel); }
+.cl-switch-puck { position:absolute; top:3px; left:4px; width:var(--cl-puck-size); height:var(--cl-puck-size); display:grid; place-items:center; background:#faf6ee; --cl-core-shade:color-mix(in srgb, var(--cl-shade-neutral) 16%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-neutral) 33%, transparent); border:0; border-radius:var(--cl-radius-pebble); box-shadow:var(--cl-core-small-light),var(--cl-contact-small); transition:width var(--cl-fast) var(--cl-ease), transform var(--cl-settle) var(--cl-recover),border-radius var(--cl-settle),background var(--cl-panel); }
+.cl-switch-puck::after { content:""; width:7px; height:7px; border-radius:50%; border:1.5px solid #766d62; }
+.cl-switch input:checked + .cl-switch-track { background:#b8c6ae; }
+.cl-switch input:checked + .cl-switch-track .cl-switch-puck { transform:translateX(var(--cl-puck-travel)) rotate(12deg); background:#e1ead5; --cl-core-shade:color-mix(in srgb, var(--cl-shade-green) 19%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-green) 35%, transparent); }
+.cl-switch input:checked + .cl-switch-track .cl-switch-puck::after { width:5px; height:10px; border-radius:0; border:0; border-right:2px solid #3d603e; border-bottom:2px solid #3d603e; transform:rotate(35deg) translateY(-1px); }
+.cl-switch input:active + .cl-switch-track .cl-switch-puck,.cl-switch[data-force="contact"] .cl-switch-puck { width:calc(var(--cl-puck-size) + var(--cl-puck-spread)); border-radius:45%; }
+.cl-switch input:checked:active + .cl-switch-track .cl-switch-puck,.cl-switch[data-force="contact"] input:checked + .cl-switch-track .cl-switch-puck { transform:translateX(calc(var(--cl-puck-travel) - var(--cl-puck-spread))); }
+.cl-switch input:focus-visible + .cl-switch-track { outline:3px solid var(--cl-focus); outline-offset:5px; }
+.cl-switch:has(input:disabled) { cursor:not-allowed; opacity:.55; }
+.cl-range { position:relative; width:100%; padding:0 3px; }
+.cl-range-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; font-size:.9375rem; }
+.cl-range output { display:grid; place-items:center; min-width:53px; height:36px; border-radius:12px 15px 11px 14px; background:var(--cl-lilac-light); box-shadow:var(--cl-core-small-light); font-weight:700; font-variant-numeric:tabular-nums; }
+.cl-range-bed { position:relative; height:40px; display:flex; align-items:center; }
+.cl-range-track { position:absolute; left:0; right:0; height:10px; border-radius:9px; background:#ddd5c9; box-shadow:inset 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 27%, transparent),inset 0 -1px 1px #fffaf2a6; border:1px solid var(--cl-seat-input-edge); overflow:hidden; }
+.cl-range-fill { height:100%; width:var(--cl-position,50%); background:#8263a6; border-radius:inherit; box-shadow:inset 0 1px 2px #ffffff55; }
+.cl-range input { position:relative; width:100%; height:40px; margin:0; appearance:none; -webkit-appearance:none; background:transparent; cursor:ew-resize; }
+.cl-range input::-webkit-slider-thumb { appearance:none; width:30px; height:35px; border:1px solid #7d6398; border-radius:45% 55% 44% 56% / 50% 43% 57% 50%; background:#c5afe6; --cl-core-shade:color-mix(in srgb, var(--cl-shade-purple) 22%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-purple) 40%, transparent); box-shadow:var(--cl-core-light),var(--cl-contact-small); transition:transform var(--cl-fast) var(--cl-ease); }
+.cl-range input::-moz-range-thumb { width:29px; height:34px; border:1px solid #7d6398; border-radius:var(--cl-radius-pebble); background:#c5afe6; --cl-core-shade:color-mix(in srgb, var(--cl-shade-purple) 22%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-purple) 40%, transparent); box-shadow:var(--cl-core-light),var(--cl-contact-small); }
+.cl-range input:active::-webkit-slider-thumb,.cl-range[data-force="drag"] input::-webkit-slider-thumb { transform:scale(var(--cl-thumb-press-x),var(--cl-thumb-press-y)) rotate(calc(-1 * var(--cl-thumb-tilt))); }
+.cl-range input[data-direction="right"]:active::-webkit-slider-thumb,.cl-range[data-force="drag"] input[data-direction="right"]::-webkit-slider-thumb { transform:scale(var(--cl-thumb-press-x),var(--cl-thumb-press-y)) rotate(var(--cl-thumb-tilt)); }
+.cl-range-ticks { display:flex; justify-content:space-between; color:var(--cl-muted); font-size:.8125rem; margin-top:2px; }
+.cl-field { display:grid; gap:9px; align-content:start; font-size:.875rem; }
+.cl-field > label { font-weight:600; }
+.cl-field-well { position:relative; border-radius:12px 16px 14px 11px; height:var(--cl-control-height); background:#ebe6df; border:1px solid var(--cl-seat-input-edge); box-shadow:var(--cl-seat-input-shadow); transition:box-shadow var(--cl-panel),border-color var(--cl-panel); }
+.cl-field input { height:100%; min-height:0; width:100%; border:0; background:transparent; padding:12px 15px; border-radius:inherit; font-size:1rem; outline:none !important; }
+.cl-field input::placeholder { color:#7c746b; opacity:1; }
+.cl-field-well:focus-within,.cl-field[data-force="focus"] .cl-field-well { outline:2px solid var(--cl-focus); outline-offset:3px; }
+/* One focus outline, independent from the error edge. No duplicated halo. */
+.cl-field[data-invalid] .cl-field-well { border-color:var(--cl-error); box-shadow:var(--cl-seat-input-shadow),inset 0 0 0 1px var(--cl-error); }
+.cl-field-hint { min-height:18px; margin:0; color:var(--cl-muted); font-size:.8125rem; line-height:1.5; }
+.cl-field[data-invalid] .cl-field-hint { color:var(--cl-error); font-weight:600; }
+.cl-select { position:relative; display:grid; gap:9px; align-content:start; font-size:.875rem; }
+.cl-select > label { font-weight:600; }
+.cl-select-trigger { position:relative; display:flex; justify-content:space-between; align-items:center; height:var(--cl-control-height); min-height:0; width:100%; text-align:left; background:#efebe4; border:1px solid var(--cl-seat-input-edge); padding:10px 14px; border-radius:12px 16px 14px 11px; box-shadow:var(--cl-seat-input-shadow); font-size:1rem; }
+.cl-select-trigger svg { width:20px; height:20px; transition:transform var(--cl-panel); }
+.cl-select-trigger[aria-expanded="true"] svg { transform:rotate(180deg); }
+.cl-select-trigger[aria-expanded="true"] { border-color:var(--cl-focus); }
+.cl-select-trigger:focus-visible,.cl-select[data-force="focus"] .cl-select-trigger { outline:2px solid var(--cl-focus); outline-offset:3px; }
+.cl-select-menu { position:fixed; inset:auto; margin:0; padding:7px; background:#f8f4ec; border:1px solid #bcb0a2; border-radius:15px 18px 16px 13px; box-shadow:inset 0 1px 1px white,0 3px 5px color-mix(in srgb, var(--cl-shade-neutral) 13%, transparent),0 12px 24px -10px color-mix(in srgb, var(--cl-shade-neutral) 31%, transparent); max-height:min(260px,var(--cl-available,260px)); overflow:auto; z-index:30; }
+.cl-select-menu:popover-open { animation:cl-unfold var(--cl-panel) var(--cl-ease); transform-origin:top center; }
+.cl-option { position:relative; display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:10px 12px; border-radius:9px 12px 10px 11px; cursor:pointer; font-size:.9375rem; }
+.cl-option[aria-selected="true"] { background:var(--cl-lilac-light); box-shadow:var(--cl-core-small-light); }
+.cl-option[aria-selected="true"]::after { content:"✓"; font-weight:700; padding-left:10px; }
+.cl-option[data-active] { outline:2px solid var(--cl-focus); outline-offset:-2px; }
+.cl-tabs { width:100%; }
+.cl-tablist { position:relative; display:flex; border-radius:17px; background:#e0d9ce; box-shadow:inset 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 19%, transparent),inset 0 -1px 1px #ffffffb3; border:1px solid #b5a997; padding:5px; isolation:isolate; }
+.cl-tab-indicator { position:absolute; top:5px; bottom:5px; left:5px; width:calc((100% - 10px) / var(--cl-count,3)); background:#ddd0f1; border:1px solid transparent; border-bottom-color:#7c6293; border-radius:12px 15px 13px 11px; box-shadow:var(--cl-core-light),var(--cl-contact-tab); transform:translateX(calc(var(--cl-index,0) * 100%)); transition:transform var(--cl-settle) var(--cl-recover); z-index:-1; }
+.cl-tab { min-height:42px; flex:1; border:0; background:transparent; font-size:.875rem; padding:8px 6px; border-radius:12px; white-space:nowrap; }
+.cl-tab[aria-selected="true"] { font-weight:700; }
+.cl-tabpanel { padding:20px 5px 0; font-size:.9375rem; line-height:1.8; }
+.cl-tabpanel p { margin:0; }
+.cl-progress { width:100%; }
+.cl-progress-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:17px; font-size:.875rem; }
+.cl-progress-head output { font-weight:700; font-variant-numeric:tabular-nums; }
+.cl-progress-bed { height:16px; border:1px solid #918473; border-radius:10px; background:#ddd6cb; box-shadow:inset 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 19%, transparent); padding:2px; }
+.cl-progress-fill { width:var(--cl-progress,42%); height:100%; border-radius:7px 9px 8px 6px; background:var(--cl-progress-core); box-shadow:inset 0 1px 1px #ffffff80; transition:width var(--cl-settle) var(--cl-ease); }
+.cl-loading { display:inline-flex; align-items:center; gap:5px; padding:5px; }
+.cl-loading i { display:block; width:9px; height:12px; border-radius:var(--cl-radius-pebble); background:var(--cl-purple); animation:cl-knead 1.6s ease-in-out infinite; }
+.cl-loading i:nth-child(2) { animation-delay:.16s; }.cl-loading i:nth-child(3) { animation-delay:.32s; }
+.cl-product-card { position:relative; width:100%; border:1px solid var(--cl-tray-edge); border-radius:14px 27px 17px 15px; background:#f4ece0; padding:18px; box-shadow:var(--cl-tray-shadow); }
+.cl-product-card h3 { font-size:1rem; margin:10px 0 6px; }.cl-product-card p { margin:0; font-size:.8125rem; color:var(--cl-muted); }
+.cl-card-art { height:76px; display:flex; justify-content:center; align-items:center; gap:7px; }
+.cl-card-art span { display:block; width:59px; height:53px; background:var(--cl-orange); border-radius:50% 50% 42% 45% / 24% 30% 70% 70%; --cl-core-shade:color-mix(in srgb,var(--cl-shade-orange) 20%,transparent); box-shadow:var(--cl-core-light),0 6px 7px -3px #6a4b3859; transform:rotate(-9deg); }
+.cl-card-art span:nth-child(2) { width:43px; height:69px; background:var(--cl-lilac); --cl-core-shade:color-mix(in srgb,var(--cl-shade-purple) 20%,transparent); border-radius:34% 38% 45% 44% / 20% 20% 68% 66%; transform:rotate(9deg) translateY(-4px); }
+.cl-card-art span::before { content:""; display:block; width:73%; height:9px; border-radius:50%; background:#6e493535; box-shadow:inset 0 2px 3px #4e3c4c66; margin:5px auto 0; }
+.cl-product-card .cl-icon { position:absolute; top:12px; right:12px; width:48px; height:48px; }
+.cl-card-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:15px; gap:12px; }.cl-card-bottom strong { font-size:.9375rem; }
+.cl-card-bottom .cl-button { min-height:44px; padding:8px 14px; font-size:.875rem; }
+.cl-dialog { position:fixed; border:1px solid var(--cl-tray-edge); background:#f8f3eb; border-radius:24px 32px 23px 22px; padding:30px; width:min(440px,calc(100vw - 32px)); color:var(--cl-ink); box-shadow:inset 0 1px 2px #fffdf9,0 12px 24px -14px color-mix(in srgb, var(--cl-shade-neutral) 50%, transparent),0 26px 60px #51412e30; max-height:calc(100dvh - 32px); overflow:auto; }
+.cl-dialog[open] { animation:cl-unfold var(--cl-settle) var(--cl-recover); }
+.cl-dialog::backdrop { background:#3b343b50; backdrop-filter:blur(4px); }
+.cl-dialog h2 { font-size:1.35rem; margin:18px 0 12px; }.cl-dialog p { font-size:.9375rem; line-height:1.8; color:var(--cl-muted); }
+.cl-dialog-seal { --cl-core-shade:color-mix(in srgb,var(--cl-shade-green) 20%,transparent); width:52px; height:48px; display:grid; place-items:center; background:var(--cl-green); border-radius:var(--cl-radius-pebble); --cl-core-shade:color-mix(in srgb, var(--cl-shade-purple) 22%, transparent); --cl-contact-shade:color-mix(in srgb, var(--cl-shade-purple) 40%, transparent); box-shadow:var(--cl-core-light),var(--cl-contact-small); }
+.cl-dialog-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:25px; }
+.cl-dialog[data-contained] { position:absolute; inset:10px 12px auto; margin:0 auto; width:calc(100% - 24px); padding:16px; z-index:2; max-height:calc(100% - 20px); }
+.cl-dialog[data-contained] h2 { font-size:1rem; margin:0 0 7px; }.cl-dialog[data-contained] p { font-size:.8125rem; margin:0; }.cl-dialog[data-contained] .cl-dialog-actions { margin-top:12px; }.cl-dialog[data-contained] .cl-button { min-height:40px; padding:8px 13px; font-size:.8125rem; }
+.cl-root[data-paused] .cl-loading i { animation-play-state:paused; }
+.cl-cell[data-held] .cl-loading i,.cl-cell:not([data-visible]) .cl-loading i { animation-play-state:paused; }
+.cl-root[data-reduced] { --cl-fast:1ms; --cl-settle:1ms; --cl-panel:1ms; }
+.cl-root[data-reduced] *,.cl-root[data-reduced] *::before,.cl-root[data-reduced] *::after { animation:none !important; transition-duration:1ms !important; scroll-behavior:auto !important; }
+.cl-root[data-reduced] :is(.cl-button,.cl-icon):active { transform:none !important; }
+.cl-root[data-reduced] .cl-switch input:active + .cl-switch-track .cl-switch-puck { width:var(--cl-puck-size); }
+.cl-root[data-reduced] .cl-switch input:checked:active + .cl-switch-track .cl-switch-puck { transform:translateX(var(--cl-puck-travel)); }
+.cl-root[data-reduced] .cl-range input:active::-webkit-slider-thumb { transform:none !important; }
+.cl-root[data-reduced] .cl-range input:active::-moz-range-thumb { transform:none !important; }
+.cl-root[data-reduced] .cl-choice input:active + .cl-choice-mark { transform:none !important; }
+.cl-range input:active::-moz-range-thumb,.cl-range[data-force="drag"] input::-moz-range-thumb { transform:scale(var(--cl-thumb-press-x),var(--cl-thumb-press-y)) rotate(calc(-1 * var(--cl-thumb-tilt))); }
+@keyframes cl-knead { 0%,45%,100% { transform:translateY(0) scale(1); } 16% { transform:translateY(2px) scale(1.22,.75); } 28% { transform:translateY(-3px) scale(.9,1.15); } }
+@keyframes cl-unfold { from { opacity:0; transform:translateY(7px) scale(.97,.92); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .cl-root *, .cl-root *::before,.cl-root *::after { animation:none !important; transition-duration:1ms !important; scroll-behavior:auto !important; }.cl-button:active,.cl-icon:active { transform:none !important; } }
+
+</style>
+  <style>
+/* Layout follows 1/showcase: compact bar, category sections, dense auto-fill wall.
+   Layout principles only; no dt- CSS or token imports. */
+html { scroll-padding-top:76px; }
+body { margin:0; min-height:100dvh; }
+.cl-root a { color:inherit; text-underline-offset:4px; }
+.cl-sr-only,.cl-cell-note { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.cl-skip { position:fixed; top:-80px; left:20px; z-index:100; background:white; padding:15px; }.cl-skip:focus { top:12px; }
+.cl-header { position:sticky; top:0; z-index:10; background:var(--cl-bg); border-bottom:1px solid var(--cl-line); }
+.cl-bar-inner { max-width:1680px; margin:auto; padding:0 20px; display:flex; align-items:center; flex-wrap:wrap; gap:0 24px; }
+.cl-brand { font-size:1rem; margin:0; font-weight:750; white-space:nowrap; }.cl-brand a { min-height:56px; display:flex; align-items:center; gap:9px; text-decoration:none; }
+.cl-brand-mark { width:10px; height:10px; background:var(--cl-purple); border-radius:50%; }
+.cl-filter { flex:1; display:flex; align-items:stretch; gap:5px; min-width:0; }
+.cl-filter button { position:relative; min-height:56px; padding:12px 9px; background:transparent; border:0; font-size:.875rem; font-weight:600; white-space:nowrap; }
+.cl-filter button[aria-pressed="true"] { color:var(--cl-purple); }
+.cl-filter button[aria-pressed="true"]::after { content:""; position:absolute; bottom:5px; left:calc(50% - 3px); width:6px; height:6px; border-radius:50%; background:var(--cl-purple); }
+.cl-filter button span { display:inline-grid; place-items:center; border-radius:20px; margin-left:4px; min-width:22px; min-height:22px; background:var(--cl-surface); font-size:.75rem; color:var(--cl-ink); }
+.cl-bar-controls { display:flex; align-items:center; gap:18px; margin-left:auto; }
+.cl-playback { display:flex; align-items:center; gap:7px; padding:8px 0; min-height:44px; border:0; background:transparent; font-size:.875rem !important; white-space:nowrap; }.cl-playback svg { width:17px; height:17px; display:block; }
+.cl-monochrome { display:flex; gap:7px; align-items:center; min-height:44px; font-size:.8125rem; white-space:nowrap; cursor:pointer; }.cl-monochrome input { width:17px; height:17px; accent-color:var(--cl-purple); }
+.cl-root main { max-width:1680px; margin:auto; padding:24px 20px 40px; }
+.cl-wall { display:block; }
+.cl-category + .cl-category { margin-top:32px; }.cl-category > h2,.cl-application > h2 { font-size:.875rem; font-weight:650; color:var(--cl-muted); margin:0 0 12px; }
+.cl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); grid-auto-flow:dense; gap:16px; }
+.cl-cell { position:relative; display:grid; grid-template-rows:auto 1fr; gap:16px; min-width:0; padding:20px; border-radius:28px 6px 28px 6px; background:#eae6df; }
+.cl-cell-header { display:flex; align-items:baseline; gap:8px; min-width:0; }.cl-cell-header h3 { font-size:.875rem; font-weight:650; margin:0; }.cl-cell-header > span { font-size:.75rem; color:var(--cl-muted); }
+.cl-stage { position:relative; min-width:0; min-height:148px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+.cl-stage[data-kind="field"] { min-height:235px; gap:14px; }.cl-stage[data-kind="card"] { min-height:248px; }.cl-stage[data-kind="dialog"] { min-height:248px; align-items:flex-start; }
+.cl-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }.cl-stack { display:flex; flex-direction:column; gap:0; }.cl-demo-label { font-size:.8125rem; color:var(--cl-muted); margin:0; line-height:1.65; }
+.cl-separated { display:flex; justify-content:space-between; gap:12px; align-items:center; }.cl-icon-row { gap:18px; }.cl-static-status { display:flex; align-items:center; gap:7px; color:var(--cl-success); font-size:.8125rem; }
+.cl-parent-group { display:flex; gap:16px; padding-left:10px; margin-left:14px; border-left:1px solid #c4b8a7; }
+.cl-field-compact .cl-field-well { height:var(--cl-control-height); }.cl-field-compact { gap:6px; }
+.cl-dialog-preview-caption { color:var(--cl-muted); font-size:.875rem; line-height:1.7; margin:0; }
+.cl-application { margin-top:32px; }.cl-booking { width:min(100%,760px); padding:24px; background:var(--cl-paper); border:1px solid var(--cl-tray-edge); border-radius:18px 25px 17px 18px; box-shadow:var(--cl-tray-shadow); }
+.cl-booking h3 { font-size:1.125rem; margin:0 0 7px; }.cl-booking > p { font-size:.875rem; line-height:1.6; color:var(--cl-muted); margin:0 0 23px; }
+.cl-booking-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }.cl-booking-grid > :is(.cl-field,.cl-select) { min-width:0; }
+.cl-booking .cl-tabs { margin:22px 0; }.cl-booking .cl-tabpanel { padding:12px 0 0; min-height:42px; }.cl-booking-options { border:0; padding:0; margin:20px 0 12px; }.cl-booking-options legend { margin-bottom:8px; font-size:.875rem; font-weight:600; }.cl-booking .cl-range { margin:18px 0 12px; }.cl-booking .cl-range-head { margin-bottom:7px; }
+.cl-booking-bottom { display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid var(--cl-line); margin-top:20px; padding-top:20px; }.cl-booking-price strong { font-size:1.3rem; font-weight:650; }.cl-booking-price span { display:block; font-size:.8125rem; color:var(--cl-muted); margin-bottom:5px; }
+.cl-footer { max-width:1680px; margin:auto; padding:0 20px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; font-size:.8125rem; color:var(--cl-muted); }
+.cl-toast { position:fixed; bottom:25px; left:50%; transform:translate(-50%,15px); padding:14px 22px; border:1px solid #8b9c80; background:#e0e9d8; box-shadow:var(--cl-core-light),0 4px 12px color-mix(in srgb, var(--cl-shade-green) 19%, transparent); border-radius:15px 19px 14px 17px; opacity:0; pointer-events:none; z-index:60; max-width:calc(100vw - 32px); font-size:.875rem; transition:opacity var(--cl-panel),transform var(--cl-panel); }.cl-toast[data-visible] { opacity:1; transform:translate(-50%,0); }
+.cl-root[data-monochrome] :is(.cl-wall,.cl-application) { filter:grayscale(1); }
+.cl-clear-booking { display:block; min-height:44px; padding:8px 0; border:0; background:transparent; color:var(--cl-muted) !important; text-decoration:underline; text-underline-offset:4px; font-size:.8125rem !important; }
+@media(max-width:1150px) { .cl-filter { order:3; flex:1 1 100%; overflow:auto; }.cl-filter button { min-height:46px; }.cl-brand a { min-height:52px; }html { scroll-padding-top:116px; } }
+@media(max-width:680px) { .cl-bar-inner { padding:0 14px; gap:0 15px; }.cl-bar-controls { gap:12px; }.cl-playback { font-size:.8125rem !important; }.cl-filter { gap:0; }.cl-filter button { padding:10px 9px; font-size:.8125rem; }.cl-root main { padding:18px 14px 30px; }.cl-grid { gap:14px; }.cl-cell { padding:18px; }.cl-category + .cl-category { margin-top:26px; }.cl-booking { padding:20px 18px; }.cl-booking-grid { grid-template-columns:minmax(0,1fr); gap:17px; }.cl-booking-bottom { gap:10px; }.cl-footer { padding:0 14px 20px; }.cl-tab { font-size:.8125rem; } }
+
+</style>
+  <script type="module">
+// Native controls own their state. Controllers add material feedback and ARIA.
+const paths = {
+  check: '<path d="m5 12 4 4 10-10"/>', minus:'<path d="M5 12h14"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', heart:'<path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-9.3a5.5 5.5 0 0 0 0-7.8Z" transform="translate(1 0) scale(.9)"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
+  bell:'<path d="M5 16h14l-2-3V9a5 5 0 0 0-10 0v4Zm5 4h4"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>', pause:'<path d="M9 5v14M15 5v14" stroke-width="3"/>', play:'<path d="m8 5 10 7-10 7Z"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>', bookmark:'<path d="M6 4h12v17l-6-4-6 4Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', save:'<path d="M5 3h12l4 4v14H3V3Zm2 0v7h10V3M7 21v-7h10v7"/>',
+};
+function icon(name, cls = '') { return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.check}</svg>`; }
+function button(text, {variant='', icon:ico='', type='button', attrs=''}={}) { return `<button type="${type}" class="cl-button" ${variant ? `data-variant="${variant}"` : ''} ${attrs}>${ico ? icon(ico) : ''}<span>${text}</span></button>`; }
+function iconButton(name, label, {tone='', pressed, disabled=false, attrs=''}={}) { return `<button type="button" class="cl-icon" aria-label="${label}" ${tone ? `data-tone="${tone}"` : ''} ${pressed !== undefined ? `aria-pressed="${pressed}"` : ''} ${disabled ? 'disabled' : ''} ${attrs}>${icon(name)}</button>`; }
+function checkbox(id, text, {checked=false, disabled=false, mixed=false, name='', value='on', attrs=''}={}) { return `<label class="cl-choice" for="${id}"><input type="checkbox" id="${id}" name="${name || id}" value="${value}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} ${mixed ? 'data-indeterminate' : ''} ${attrs}><span class="cl-choice-mark" aria-hidden="true">${icon('check','cl-check')}${icon('minus','cl-minus')}</span><span>${text}</span></label>`; }
+function radio(id,text,name,{checked=false,value=id}={}) { return `<label class="cl-choice cl-radio" for="${id}"><input type="radio" name="${name}" id="${id}" value="${value}" ${checked ? 'checked' : ''}><span class="cl-choice-mark" aria-hidden="true"></span><span>${text}</span></label>`; }
+function toggle(id,text,{checked=false,disabled=false}={}) { return `<label class="cl-switch" for="${id}"><input type="checkbox" role="switch" id="${id}" name="${id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span class="cl-switch-track" aria-hidden="true"><span class="cl-switch-puck"></span></span><span>${text}</span></label>`; }
+function range(id,text,{value=50,min=0,max=100,unit='%',step=1}={}) { return `<div class="cl-range" data-unit="${unit}"><div class="cl-range-head"><label for="${id}">${text}</label><output for="${id}">${value}${unit}</output></div><div class="cl-range-bed"><div class="cl-range-track" aria-hidden="true"><div class="cl-range-fill"></div></div><input id="${id}" name="${id}" type="range" min="${min}" max="${max}" value="${value}" step="${step}"></div><div class="cl-range-ticks" aria-hidden="true"><span>${min}${unit}</span><span>${max}${unit}</span></div></div>`; }
+function field(id,text,{value='',placeholder='',type='text',hint='',required=false,compact=false,invalid=false}={}) { return `<div class="cl-field ${compact ? 'cl-field-compact' : ''}" ${invalid ? 'data-invalid' : ''}><label for="${id}">${text}${required ? '（必填）' : ''}</label><div class="cl-field-well"><input id="${id}" name="${id}" type="${type}" value="${value}" placeholder="${placeholder}" ${required ? 'required' : ''} ${type==='email' ? 'autocomplete="email"' : 'autocomplete="off"'} aria-describedby="${id}-hint" ${invalid ? 'aria-invalid="true"' : ''}></div><p class="cl-field-hint" id="${id}-hint">${hint}</p></div>`; }
+function select(id,text,options,{selected=0}={}) { return `<div class="cl-select"><label id="${id}-label" for="${id}-trigger">${text}</label><select name="${id}" id="${id}" aria-labelledby="${id}-label">${options.map((o,i)=>`<option value="${o.value}" ${i===selected ? 'selected' : ''}>${o.label}</option>`).join('')}</select></div>`; }
+function tabs(id,labels,panels) { return `<div class="cl-tabs" id="${id}"><div class="cl-tablist" role="tablist" aria-label="${id==='booking-tabs' ? '陶藝課程' : '材料類型'}" style="--cl-count:${labels.length}"><span class="cl-tab-indicator" aria-hidden="true"></span>${labels.map((l,i)=>`<button class="cl-tab" type="button" role="tab" id="${id}-tab-${i}" aria-selected="${i===0}" aria-controls="${id}-panel-${i}" tabindex="${i===0 ? 0 : -1}">${l}</button>`).join('')}</div>${panels.map((p,i)=>`<div class="cl-tabpanel" id="${id}-panel-${i}" role="tabpanel" aria-labelledby="${id}-tab-${i}" tabindex="0" ${i ? 'hidden' : ''}><p>${p}</p></div>`).join('')}</div>`; }
+
+const instances = new WeakMap();
+function emit(el,detail) { el.dispatchEvent(new CustomEvent('cl-change',{bubbles:true,detail})); }
+
+class ClayRange {
+  constructor(el) { this.el=el; this.input=el.querySelector('input'); this.output=el.querySelector('output'); this.previous=this.value; this.input.addEventListener('input',()=>{ this.input.dataset.direction=this.value>=this.previous ? 'right' : 'left'; this.previous=this.value; this.sync(); emit(el,{value:this.value}); }); this.sync(); }
+  get value() { return Number(this.input.value); }
+  set value(v) { this.input.value=String(v); this.input.dataset.direction=this.value>=this.previous?'right':'left'; this.previous=this.value; this.sync(); }
+  sync() { const {min,max}=this.input; const f=(this.value-Number(min))/(Number(max)-Number(min)||1); this.el.style.setProperty('--cl-position',`${f*100}%`); const text=`${this.value}${this.el.dataset.unit || ''}`; this.output.textContent=text; this.input.setAttribute('aria-valuetext',text); }
+}
+
+class ClaySelect {
+  constructor(el) {
+    this.el=el; this.native=el.querySelector('select'); this.active=this.native.selectedIndex;
+    const id=this.native.id;
+    this.trigger=document.createElement('button'); this.trigger.type='button'; this.trigger.id=`${id}-trigger`; this.trigger.className='cl-select-trigger'; this.trigger.setAttribute('role','combobox'); this.trigger.setAttribute('aria-expanded','false'); this.trigger.setAttribute('aria-haspopup','listbox'); this.trigger.setAttribute('aria-controls',`${id}-menu`); this.trigger.setAttribute('aria-labelledby',`${id}-label ${id}-value`); this.trigger.innerHTML=`<span id="${id}-value"></span>${icon('chevron')}`;
+    this.menu=document.createElement('div'); this.menu.id=`${id}-menu`; this.menu.className='cl-select-menu'; this.menu.setAttribute('role','listbox'); this.menu.setAttribute('aria-labelledby',`${id}-label`); this.menu.setAttribute('popover','manual'); this.menu.tabIndex=-1;
+    this.options=[...this.native.options].map((o,i)=>{ const opt=document.createElement('div'); opt.className='cl-option'; opt.id=`${id}-option-${i}`; opt.setAttribute('role','option'); opt.textContent=o.label; opt.dataset.index=i; this.menu.append(opt); return opt; });
+    this.native.hidden=true; el.append(this.trigger,this.menu); this.sync();
+    this.trigger.addEventListener('click',()=>this.isOpen ? this.close() : this.open());
+    this.trigger.addEventListener('keydown',e=>this.key(e));
+    this.trigger.addEventListener('blur',()=>this.close());
+    this.menu.addEventListener('pointerdown',e=>e.preventDefault());
+    this.menu.addEventListener('pointermove',e=>{ const o=e.target.closest('.cl-option'); if(o) this.highlight(Number(o.dataset.index)); });
+    this.menu.addEventListener('click',e=>{ const o=e.target.closest('.cl-option'); if(o) { this.choose(Number(o.dataset.index)); this.close(); this.trigger.focus({preventScroll:true}); } });
+    this.native.addEventListener('change',()=>this.sync());
+    this.outside=e=>{ if(!el.contains(e.target)) this.close(); };
+    this.reflow=()=>this.place();
+    this.native.form?.addEventListener('reset',()=>setTimeout(()=>this.sync()));
+  }
+  get isOpen() { return this.trigger.getAttribute('aria-expanded')==='true'; }
+  get value() { return this.native.value; }
+  set value(v) { this.native.value=v; this.sync(); }
+  sync() { this.trigger.querySelector('span').textContent=this.native.selectedOptions[0]?.label || ''; this.options.forEach((o,i)=>o.setAttribute('aria-selected',String(i===this.native.selectedIndex))); }
+  highlight(i) { this.active=Math.max(0,Math.min(this.options.length-1,i)); this.options.forEach((o,k)=>o.toggleAttribute('data-active',k===this.active)); this.trigger.setAttribute('aria-activedescendant',this.options[this.active].id); this.options[this.active].scrollIntoView({block:'nearest'}); }
+  choose(i) { this.native.selectedIndex=i; this.sync(); this.native.dispatchEvent(new Event('input',{bubbles:true})); this.native.dispatchEvent(new Event('change',{bubbles:true})); emit(this.el,{value:this.value}); }
+  place() { if(!this.isOpen) return; const r=this.trigger.getBoundingClientRect(); const below=innerHeight-r.bottom-14; const above=r.top-14; const top=below<180&&above>below; this.menu.style.setProperty('--cl-available',`${Math.max(44,top?above:below)}px`); this.menu.style.width=`${Math.min(r.width,innerWidth-24)}px`; this.menu.style.left=`${Math.max(12,Math.min(r.left,innerWidth-this.menu.offsetWidth-12))}px`; this.menu.style.top=`${top ? Math.max(12,r.top-this.menu.offsetHeight-7) : r.bottom+7}px`; }
+  open() { if(this.isOpen) return; this.menu.showPopover(); this.trigger.setAttribute('aria-expanded','true'); this.place(); this.highlight(this.native.selectedIndex); document.addEventListener('pointerdown',this.outside,true); addEventListener('resize',this.reflow); addEventListener('scroll',this.reflow,true); }
+  close() { if(!this.isOpen) return; this.menu.hidePopover(); this.trigger.setAttribute('aria-expanded','false'); this.trigger.removeAttribute('aria-activedescendant'); document.removeEventListener('pointerdown',this.outside,true); removeEventListener('resize',this.reflow); removeEventListener('scroll',this.reflow,true); }
+  key(e) {
+    const k=e.key;
+    if(['ArrowDown','ArrowUp','Home','End','Enter',' ','Escape','Tab'].includes(k)) {
+      if(k==='Tab') { this.close(); return; }
+      e.preventDefault();
+      if(k==='Escape') { this.close(); return; }
+      if(!this.isOpen) { this.open(); if(k==='Home') this.highlight(0); if(k==='End') this.highlight(this.options.length-1); return; }
+      if(k==='ArrowDown') this.highlight(this.active+1);
+      if(k==='ArrowUp') this.highlight(this.active-1);
+      if(k==='Home') this.highlight(0);
+      if(k==='End') this.highlight(this.options.length-1);
+      if(k==='Enter'||k===' ') { this.choose(this.active); this.close(); }
+    } else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey) {
+      e.preventDefault(); clearTimeout(this.typeTimer); this.typed=(this.typed||'')+k.toLowerCase(); this.typeTimer=setTimeout(()=>this.typed='',600); if(!this.isOpen) this.open(); const i=this.options.findIndex(o=>o.textContent.toLowerCase().startsWith(this.typed)); if(i>=0) this.highlight(i);
+    }
+  }
+}
+
+class ClayTabs {
+  constructor(el) { this.el=el; this.list=el.querySelector('.cl-tablist'); this.tabs=[...el.querySelectorAll('[role="tab"]')]; this.tabs.forEach((t,i)=>{ t.addEventListener('click',()=>this.select(i)); t.addEventListener('keydown',e=>{ let next=i; if(e.key==='ArrowRight') next=(i+1)%this.tabs.length; else if(e.key==='ArrowLeft') next=(i-1+this.tabs.length)%this.tabs.length; else if(e.key==='Home') next=0; else if(e.key==='End') next=this.tabs.length-1; else return; e.preventDefault(); this.select(next); this.tabs[next].focus(); }); }); }
+  get value() { return this.tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'); }
+  select(i) { this.list.style.setProperty('--cl-index',i); this.tabs.forEach((t,k)=>{ t.setAttribute('aria-selected',String(i===k)); t.tabIndex=i===k?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=i!==k; }); emit(this.el,{value:i}); }
+}
+
+class ClayProgress {
+  constructor(el) { this.el=el; this.bar=el.querySelector('[role="progressbar"]'); this.output=el.querySelector('output'); this.value=Number(this.bar.getAttribute('aria-valuenow')); }
+  get value() { return this._value; }
+  set value(v) { this._value=Math.max(0,Math.min(100,Number(v))); this.bar.style.setProperty('--cl-progress',`${this._value}%`); this.bar.setAttribute('aria-valuenow',this._value); this.output.textContent=`${this._value}%`; }
+}
+
+class ClayDialog {
+  constructor(el) {
+    this.el=el;
+    el.addEventListener('click',e=>{ const close=e.target.closest('[data-close]'); if(close) this.close(close.dataset.close); else if(e.target===el) { const r=el.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) this.close('dismiss'); } });
+    el.addEventListener('cancel',e=>{ e.preventDefault(); this.close('cancel'); });
+    el.addEventListener('keydown',e=>{
+      if(e.key!=='Tab'||!el.matches(':modal')) return;
+      const controls=[...el.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]')].filter(n=>n.getClientRects().length);
+      const first=controls[0],last=controls.at(-1);
+      if(e.shiftKey&&document.activeElement===first) { e.preventDefault(); last?.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last) { e.preventDefault(); first?.focus(); }
+    });
+  }
+  open({preview=false,opener=document.activeElement}={}) { this.el.removeAttribute('data-contained'); if(this.el.open) this.el.close(); this.opener=opener; if(preview) { this.el.dataset.contained=''; this.el.setAttribute('open',''); } else { this.el.showModal(); } }
+  close(value='cancel') { const preview=this.el.hasAttribute('data-contained'); if(this.el.open) this.el.close(value); this.el.removeAttribute('data-contained'); if(!preview) this.opener?.focus({preventScroll:true}); this.el.dispatchEvent(new CustomEvent('cl-close',{bubbles:true,detail:{value,preview}})); }
+}
+
+function setError(el,message) { const input=el.querySelector('input'); el.toggleAttribute('data-invalid',!!message); input.setAttribute('aria-invalid',String(!!message)); el.querySelector('.cl-field-hint').textContent=message||el.dataset.defaultHint||''; }
+function upgrade(root=document) {
+  for(const [selector,Type] of [['.cl-range',ClayRange],['.cl-select',ClaySelect],['.cl-tabs',ClayTabs],['.cl-progress',ClayProgress],['dialog.cl-dialog',ClayDialog]]) for(const el of root.querySelectorAll(selector)) if(!instances.has(el)) instances.set(el,new Type(el));
+  root.querySelectorAll('[data-indeterminate]').forEach(el=>{ el.indeterminate=true; el.removeAttribute('data-indeterminate'); });
+  root.querySelectorAll('.cl-field').forEach(el=>{ el.dataset.defaultHint=el.querySelector('.cl-field-hint').textContent; });
+}
+const get=el=>instances.get(el);
+
+
+const clays=[{value:'white',label:'白陶土'},{value:'red',label:'赤陶土'},{value:'black',label:'黑陶土'}];
+const tile=(kind,title,english,body,note)=>`<article class="cl-cell" data-scene="${kind}" aria-labelledby="title-${kind}"><header class="cl-cell-header"><h3 id="title-${kind}">${title}</h3><span lang="en">${english}</span></header><div class="cl-stage" data-kind="${kind}">${body}</div><p class="cl-cell-note"><span>${note}</span><span class="cl-cell-state" aria-hidden="true"></span></p></article>`;
+const confirmContent=(id,{preview=false}={})=>`<dialog class="cl-dialog" id="${id}" aria-labelledby="${id}-title" aria-describedby="${id}-description">${!preview?`<div class="cl-dialog-seal" aria-hidden="true">${icon('check')}</div>`:''}<h2 id="${id}-title">${preview?'把這個時段留給自己？':'預約資訊已備妥'}</h2><p id="${id}-description">${preview?'確認後將保留週六午後的手捏體驗時段。':'請確認體驗內容，按下確認後即可儲存至此瀏覽器。'}</p><div class="cl-dialog-actions">${button('再想一下',{variant:'quiet',attrs:'data-close="cancel"'})}${button(preview?'確認保留':'確認預約',{attrs:'data-close="confirm"'})}</div></dialog>`;
+
+document.getElementById('wall').innerHTML=[
+  tile('button','按鈕','Button',`<div class="cl-row">${button('保存變更',{icon:'save',attrs:'id="save-demo"'})}${button('次要操作',{variant:'secondary',attrs:'id="secondary-demo"'})}</div><div class="cl-row">${button('已完成',{icon:'check',attrs:'data-state="success" id="success-demo"'})}${button('暫不可用',{attrs:'disabled'})}</div><p class="cl-demo-label" id="button-feedback" aria-live="polite">試著按下，感受體積向兩側讓位。</p>`,'壓縮短軸，向兩側延展，再回復'),
+  tile('icon','圖示按鈕','Icon button',`<div class="cl-row cl-icon-row">${iconButton('heart','收藏標本',{pressed:false,attrs:'id="heart-demo"'})}${iconButton('sun','切換柔光',{tone:'lilac',pressed:false,attrs:'id="sun-demo"'})}${iconButton('bell','通知不可用',{disabled:true})}</div><div class="cl-separated"><span class="cl-demo-label">收藏 / 光線 / 停用</span><span id="icon-feedback" class="cl-demo-label">小尺寸，也有手感。</span></div>`,'偏心陶粒，保留清楚的操作中心'),
+  tile('checkbox','核取方塊','Checkbox',`<div class="cl-stack" role="group" aria-label="燒製項目">${checkbox('check-all','全部燒製',{mixed:true})}<div class="cl-parent-group">${checkbox('check-cup','杯子',{checked:true,name:'pieces'})}${checkbox('check-plate','盤子',{name:'pieces'})}</div></div><span class="cl-demo-label">未選取 / 部分選取 / 已選取</span>`,'凹槽逐步填滿；部分選取保留橫印'),
+  tile('radio','單選按鈕','Radio button',`<div class="cl-stack" role="radiogroup" aria-label="表面處理">${radio('radio-matte','霧面釉','glaze',{checked:true})}${radio('radio-satin','緞面釉','glaze')}${radio('radio-raw','保留素坯','glaze')}</div>`,'一顆陶芯落進圓形凹座'),
+  tile('switch','開關','Switch',`<div class="cl-stack">${toggle('switch-demo','窯燒完成通知',{checked:true})}${toggle('switch-second','每週靈感筆記')}${toggle('switch-disabled','系統通知',{checked:true,disabled:true})}</div>`,'滑動、接觸、伸展，最後安穩落座'),
+  tile('slider','滑桿','Slider',range('range-demo','柔軟程度',{value:62}),'拖曳時局部形變，數值即時回應'),
+  tile('field','文字欄位','Text field',`${field('field-demo','作品名稱',{value:'日常的一只小杯',compact:true,hint:'替這件作品留下一個名字。'})}${field('email-demo','電子郵件',{value:'hello@',type:'email',compact:true,invalid:true,hint:'請填寫完整信箱，例如 hello@clay.tw'})}`,'內凹承接輸入，錯誤以收緊邊界標記'),
+  tile('select','下拉選單','Select',`${select('select-demo','挑選一塊泥土',clays)}<p class="cl-demo-label">選單像一片薄泥板，從凹座中展開。</p><span id="select-feedback" class="cl-static-status">${icon('check')}目前選用白陶土</span>`,'薄片浮層、內嵌選取，支援鍵盤搜尋'),
+  tile('tabs','分段頁籤','Tabs',tabs('material-tabs',['白陶','赤陶','黑陶'],['溫潤細緻，適合盛裝日常的小器皿。','帶著土地的暖紅，保留手捏的自然痕跡。','深色的沉靜質地，襯托簡單俐落的輪廓。']),'選中薄墊沿凹槽連續滑移'),
+  tile('progress','進度與載入','Progress',`<div class="cl-progress" id="progress-demo"><div class="cl-progress-head"><span>正在整理作品</span><output>42%</output></div><div class="cl-progress-bed" role="progressbar" aria-label="作品整理進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><div class="cl-progress-fill"></div></div></div><div class="cl-separated"><span class="cl-loading" role="img" aria-label="載入中"><i></i><i></i><i></i></span>${button('重新整理',{variant:'quiet',attrs:'id="progress-start"'})}</div>`,'材料沿槽填入，陶粒依序壓縮'),
+  tile('card','卡片','Card',`<div class="cl-product-card">${iconButton('bookmark','收藏手捏日常課程',{pressed:false,attrs:'id="card-save"'})}<div class="cl-card-art" aria-hidden="true"><span></span><span></span></div><h3>手捏日常</h3><p>從一塊土，開始一個安靜的下午。</p><div class="cl-card-bottom"><strong>NT$ 1,280</strong>${button('選擇課程',{variant:'secondary',attrs:'id="card-choose"'})}</div></div>`,'薄壁容器承接物件，層次保持克制'),
+  tile('dialog','對話框','Dialog',`<p class="cl-dialog-preview-caption">重要的決定，值得一個<br>安靜、明確的停頓。</p>${button('開啟對話框',{attrs:'id="dialog-open"'})}${confirmContent('specimen-dialog',{preview:true})}`,'小幅展開；手動操作使用真正的模態視窗'),
+].join('');
+
+const groups=[['action','動作',['button','icon']],['form','表單與選取',['checkbox','radio','switch','slider','field','select']],['nav','導覽',['tabs']],['container','容器與浮層',['card','dialog']],['feedback','回饋與狀態',['progress']]];
+const wall=$=>document.getElementById($);
+for(const [category,title,scenes] of groups) {
+  const section=document.createElement('section'); section.className='cl-category'; section.dataset.category=category;
+  section.setAttribute('aria-labelledby',`category-${category}`);
+  section.innerHTML=`<h2 id="category-${category}">${title}</h2><div class="cl-grid"></div>`;
+  for(const scene of scenes) section.querySelector('.cl-grid').append(document.querySelector(`[data-scene="${scene}"]`));
+  wall('wall').append(section);
+}
+for(const b of document.querySelectorAll('[data-filter]')) b.addEventListener('click',()=>{
+  for(const other of document.querySelectorAll('[data-filter]')) other.setAttribute('aria-pressed',String(other===b));
+  for(const section of document.querySelectorAll('[data-category]')) section.hidden=b.dataset.filter!=='all'&&b.dataset.filter!==section.dataset.category;
+  document.getElementById('application').hidden=b.dataset.filter!=='all';
+});
+
+const slots=[{value:'sat-am',label:'週六 10:00'},{value:'sat-pm',label:'週六 14:00'},{value:'sun-pm',label:'週日 14:00'}];
+document.getElementById('booking').innerHTML=`<h3>預約一堂手捏課</h3><p>小班體驗，包含材料、工具與一次窯燒。</p><div class="cl-booking-grid">${field('booking-name','你的名字',{placeholder:'怎麼稱呼你？',required:true,hint:'用你喜歡的名字就好。'})}${select('booking-time','體驗時段',slots,{selected:1})}</div>${tabs('booking-tabs',['日常杯器','小巧花器','自由創作'],['從掌心的大小開始，捏一只每天都想用的杯子。','從簡單的曲線出發，給花留一個小小的位置。','不急著決定形狀，讓雙手替你找到答案。'])}<fieldset class="cl-booking-options"><legend>選擇土色</legend><div class="cl-row">${radio('booking-white','白陶','booking-clay',{checked:true,value:'白陶'})}${radio('booking-red','赤陶','booking-clay',{value:'赤陶'})}${radio('booking-black','黑陶','booking-clay',{value:'黑陶'})}</div></fieldset>${range('booking-people','一起來的人',{value:2,min:1,max:4,step:1,unit:' 人'})}${toggle('booking-notice','寄給我課前提醒',{checked:true})}<div class="cl-booking-bottom"><div class="cl-booking-price"><span id="booking-price-label">2 人 · 含材料與窯燒</span><strong id="booking-price">NT$ 2,560</strong></div>${button('確認預約',{variant:'warm',type:'submit',attrs:'id="booking-submit"'})}</div><p class="cl-field-hint" id="booking-status" role="status" style="margin:12px 0 0">體驗示範：確認後儲存於此瀏覽器。</p>`;
+document.getElementById('dialog-mount').innerHTML=confirmContent('booking-dialog');
+upgrade();
+
+const $=id=>document.getElementById(id);
+$('email-demo').closest('.cl-field').dataset.defaultHint='將用於接收作品通知。';
+const clearBooking=document.createElement('button');
+clearBooking.type='button'; clearBooking.id='booking-clear'; clearBooking.className='cl-clear-booking'; clearBooking.textContent='清除已存預約'; clearBooking.hidden=true; $('booking-status').after(clearBooking);
+clearBooking.addEventListener('click',()=>{ try { localStorage.removeItem('clay-booking'); $('booking-status').textContent='體驗示範：確認後儲存於此瀏覽器。'; clearBooking.hidden=true; } catch { $('booking-status').textContent='瀏覽器不允許修改儲存資料。'; } });
+const toast=message=>{ $('toast').textContent=message; $('toast').dataset.visible=''; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('toast').removeAttribute('data-visible'),3500); };
+const syncChecks=()=>{ const kids=[$('check-cup'),$('check-plate')]; const count=kids.filter(i=>i.checked).length; $('check-all').checked=count===kids.length; $('check-all').indeterminate=count>0&&count<kids.length; };
+$('check-all').addEventListener('change',()=>{ for(const id of ['check-cup','check-plate']) $(id).checked=$('check-all').checked; syncChecks(); });
+for(const id of ['check-cup','check-plate']) $(id).addEventListener('change',syncChecks);
+
+for(const id of ['heart-demo','sun-demo','card-save']) $(id).addEventListener('click',()=>{ const el=$(id),pressed=el.getAttribute('aria-pressed')!=='true'; el.setAttribute('aria-pressed',String(pressed)); if(id==='heart-demo') $('icon-feedback').textContent=pressed?'已收藏這份標本。':'已取消收藏。'; if(id==='sun-demo') { el.dataset.tone=pressed?'green':'lilac'; $('icon-feedback').textContent=pressed?'已切換為暖柔光。':'已回到自然光。'; } });
+const saves=new WeakMap();
+function saveButton(b,notify=false) { clearTimeout(saves.get(b)); b.dataset.state='success'; b.innerHTML=`${icon('check')}<span>已保存</span>`; if(notify) $('button-feedback').textContent='變更已保存。'; saves.set(b,setTimeout(()=>{ delete b.dataset.state; b.innerHTML=`${icon('save')}<span>保存變更</span>`; if(notify) $('button-feedback').textContent='試著按下，感受體積向兩側讓位。'; },2000)); }
+$('save-demo').addEventListener('click',e=>saveButton(e.currentTarget,e.isTrusted));
+$('secondary-demo').addEventListener('click',()=>toast('次要操作已觸發。'));
+$('success-demo').addEventListener('click',()=>toast('這個步驟已完成。'));
+$('email-demo').addEventListener('input',()=>{ const input=$('email-demo'); setError(input.closest('.cl-field'),input.validity.valid?'':'請填寫完整信箱，例如 hello@clay.tw'); });
+$('select-demo').addEventListener('change',()=>{ $('select-feedback').innerHTML=`${icon('check')}目前選用${$('select-demo').selectedOptions[0].label}`; });
+$('card-choose').addEventListener('click',()=>{ $('application').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); $('booking-name').focus({preventScroll:true}); });
+$('dialog-open').addEventListener('click',e=>get($('specimen-dialog')).open({opener:e.currentTarget}));
+$('specimen-dialog').addEventListener('cl-close',e=>{ if(!e.detail.preview&&e.detail.value==='confirm') toast('已保留示範時段，可在下方填寫預約。'); });
+
+let progressTimer;
+function startProgress() { clearInterval(progressTimer); const api=get($('progress-demo')); api.value=0; $('progress-start').textContent='停止整理'; progressTimer=setInterval(()=>{ api.value+=8; if(api.value>=100) { clearInterval(progressTimer); progressTimer=null; $('progress-start').textContent='重新整理'; toast('作品整理完成。'); } },180); }
+$('progress-start').addEventListener('click',()=>{ if(progressTimer) { clearInterval(progressTimer); progressTimer=null; $('progress-start').textContent='重新整理'; } else startProgress(); });
+
+const people=get($('booking-people').closest('.cl-range'));
+const updatePrice=()=>{ $('booking-price').textContent=`NT$ ${(people.value*1280).toLocaleString('en-US')}`; $('booking-price-label').textContent=`${people.value} 人 · 含材料與窯燒`; };
+$('booking-people').addEventListener('input',updatePrice);
+let pendingBooking;
+$('booking').addEventListener('submit',e=>{
+  e.preventDefault(); const input=$('booking-name'); const name=input.value.trim();
+  if(!name) { setError(input.closest('.cl-field'),'請留下名字，讓我們知道怎麼稱呼你。'); input.focus(); return; }
+  setError(input.closest('.cl-field'),'');
+  pendingBooking={name,slot:$('booking-time').selectedOptions[0].label,course:['日常杯器','小巧花器','自由創作'][get($('booking-tabs')).value],clay:document.querySelector('input[name="booking-clay"]:checked').value,people:people.value,reminder:$('booking-notice').checked};
+  $('booking-dialog-description').textContent=`${name}，${pendingBooking.slot}・${pendingBooking.course}・${pendingBooking.clay}・${people.value} 人，合計 NT$ ${(people.value*1280).toLocaleString('en-US')}。確認後儲存於此瀏覽器。`;
+  get($('booking-dialog')).open({opener:$('booking-submit')});
+});
+$('booking-name').addEventListener('input',()=>{ if($('booking-name').value.trim()) setError($('booking-name').closest('.cl-field'),''); });
+$('booking-dialog').addEventListener('cl-close',e=>{ if(e.detail.value!=='confirm') return; try { localStorage.setItem('clay-booking',JSON.stringify(pendingBooking)); $('booking-status').textContent=`已儲存：${pendingBooking.name}・${pendingBooking.slot}・${pendingBooking.people} 人。重新預約可覆寫。`; clearBooking.hidden=false; toast('預約已儲存於此瀏覽器。'); } catch { $('booking-status').textContent='瀏覽器不允許儲存，請保持頁面開啟以保留本次資訊。'; } });
+try { const saved=JSON.parse(localStorage.getItem('clay-booking')); if(saved?.name) { $('booking-status').textContent=`上次預約：${saved.name}・${saved.slot}・${saved.people} 人。`; clearBooking.hidden=false; } } catch { /* Storage may be unavailable in private contexts. */ }
+$('monochrome').addEventListener('change',e=>document.body.toggleAttribute('data-monochrome',e.target.checked));
+
+// Each scene owns reversible demo state. User takeover aborts synchronously,
+// restores its starting state, then the real input event takes over.
+const sleep=(ms,signal)=>new Promise((resolve,reject)=>{ if(signal.aborted) return reject(signal.reason); const abort=()=>{ clearTimeout(timer); reject(signal.reason); }; const timer=setTimeout(()=>{ signal.removeEventListener('abort',abort); resolve(); },ms); signal.addEventListener('abort',abort,{once:true}); });
+const sceneDefs={
+  button: async (cell,s)=>{ const b=$('save-demo'); try { b.dataset.force='hover'; await sleep(550,s); b.dataset.force='pressed'; await sleep(180,s); delete b.dataset.force; b.click(); await sleep(2000,s); } finally { delete b.dataset.force; clearTimeout(saves.get(b)); delete b.dataset.state; b.innerHTML=`${icon('save')}<span>保存變更</span>`; } },
+  icon: async (cell,s)=>{ const b=$('heart-demo'),initial=b.getAttribute('aria-pressed'); try { b.dataset.force='pressed'; await sleep(160,s); delete b.dataset.force; b.click(); await sleep(1200,s); } finally { delete b.dataset.force; b.setAttribute('aria-pressed',initial); $('icon-feedback').textContent='小尺寸，也有手感。'; } },
+  checkbox: async (cell,s)=>{ const initial=[$('check-cup').checked,$('check-plate').checked]; try { $('check-plate').click(); await sleep(1000,s); $('check-all').click(); await sleep(1000,s); } finally { [$('check-cup').checked,$('check-plate').checked]=initial; syncChecks(); } },
+  radio: async (cell,s)=>{ const initial=cell.querySelector('input:checked'); try { $('radio-satin').click(); await sleep(1100,s); $('radio-raw').click(); await sleep(1000,s); } finally { initial.checked=true; } },
+  // NEW demo-only force states. Same material variables as :active; no new input API.
+  switch: async (cell,s)=>{ const b=$('switch-demo'),el=b.closest('.cl-switch'),v=b.checked; try { for(const rest of [900,500]) { el.dataset.force='contact'; await sleep(180,s); b.click(); await sleep(120,s); delete el.dataset.force; await sleep(rest,s); } } finally { delete el.dataset.force; b.checked=v; } },
+  slider: async (cell,s)=>{ const el=cell.querySelector('.cl-range'),api=get(el),v=api.value; try { el.dataset.force='drag'; for(const n of [45,30,46,75,62]) { const from=api.value,start=performance.now(); while(performance.now()-start<360) { if(s.aborted) throw s.reason; api.value=Math.round(from+(n-from)*Math.min(1,(performance.now()-start)/360)); await sleep(16,s); } api.value=n; } delete el.dataset.force; await sleep(700,s); } finally { delete el.dataset.force; api.value=v; delete api.input.dataset.direction; } },
+  field: async (cell,s)=>{ const el=$('field-demo').closest('.cl-field'); try { el.dataset.force='focus'; await sleep(1500,s); } finally { delete el.dataset.force; } },
+  select: async (cell,s)=>{ const api=get(cell.querySelector('.cl-select')),v=api.value; try { api.open(); await sleep(700,s); api.highlight(1); await sleep(700,s); api.choose(1); api.close(); await sleep(900,s); } finally { api.close(); api.value=v; $('select-demo').dispatchEvent(new Event('change')); } },
+  tabs: async (cell,s)=>{ const api=get(cell.querySelector('.cl-tabs')),v=api.value; try { api.select(1); await sleep(1000,s); api.select(2); await sleep(1000,s); } finally { api.select(v); } },
+  progress: async (cell,s)=>{ const api=get($('progress-demo')),v=api.value; try { for(const n of [20,38,61,82,100]) { api.value=n; await sleep(380,s); } await sleep(600,s); } finally { api.value=v; } },
+  card: async (cell,s)=>{ const b=$('card-save'),v=b.getAttribute('aria-pressed'); try { b.click(); await sleep(1300,s); } finally { b.setAttribute('aria-pressed',v); } },
+  dialog: async (cell,s)=>{ const api=get($('specimen-dialog')); try { api.open({preview:true}); await sleep(2100,s); } finally { if(api.el.hasAttribute('data-contained')) api.close(); } },
+};
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const reduced={get matches(){return systemMotion.matches||$('reduced-motion').checked;}};
+let playing=!reduced.matches;
+const players=[...document.querySelectorAll('[data-scene]')].map((cell,i)=>({cell,visible:false,held:false,ready:performance.now()+i*650,run:null,releaseTimer:null,touch:false}));
+let lastStart=-Infinity;
+const stop=p=>{ p.run?.abort(new DOMException('Paused','AbortError')); };
+const canPlay=()=>playing&&!reduced.matches&&!document.hidden;
+function updatePlayback() { $('playback').setAttribute('aria-pressed',String(playing)); $('playback-icon').innerHTML=icon(playing?'pause':'play'); $('playback-label').textContent=playing?'暫停展示':'播放展示'; $('playback').setAttribute('aria-label',playing?'暫停所有自動展示':'恢復自動展示'); $('playback-status').textContent=reduced.matches?'已減少動態 · 可手動操作':playing?'錯落播放中 · 接觸元件即可接管':'展示已暫停 · 所有元件仍可操作'; document.body.toggleAttribute('data-paused',!canPlay()); document.body.toggleAttribute('data-reduced',reduced.matches); }
+function hold(p) { clearTimeout(p.releaseTimer); p.held=true; p.cell.dataset.held=''; stop(p); }
+function release(p) { clearTimeout(p.releaseTimer); p.releaseTimer=setTimeout(()=>{ if(p.cell.contains(document.activeElement)||p.touch||(matchMedia('(hover:hover)').matches&&p.cell.matches(':hover'))) return; p.held=false; delete p.cell.dataset.held; p.ready=performance.now()+300; },3000); }
+const io=new IntersectionObserver(entries=>{ for(const entry of entries) { const p=players.find(p=>p.cell===entry.target); p.visible=entry.isIntersecting; p.cell.toggleAttribute('data-visible',p.visible); if(!p.visible) stop(p); } },{threshold:.3});
+for(const p of players) {
+  io.observe(p.cell);
+  p.cell.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hold(p); });
+  p.cell.addEventListener('pointerdown',e=>{ p.touch=e.pointerType!=='mouse'; hold(p); });
+  p.cell.addEventListener('pointerup',()=>{ p.touch=false; release(p); });
+  p.cell.addEventListener('pointercancel',()=>{ p.touch=false; release(p); });
+  p.cell.addEventListener('pointerleave',()=>release(p));
+  p.cell.addEventListener('focusin',()=>hold(p));
+  p.cell.addEventListener('focusout',e=>{ if(!p.cell.contains(e.relatedTarget)) release(p); });
+}
+function tick() {
+  if(!canPlay()) { players.forEach(stop); return; }
+  const now=performance.now(); if(now-lastStart<700) return;
+  const visible=players.filter(p=>p.visible&&!p.cell.closest('[hidden]')); const limit=Math.max(1,Math.floor(visible.length/3)); if(players.filter(p=>p.run).length>=limit) return;
+  const p=visible.filter(p=>!p.run&&!p.held&&now>=p.ready&&!(p.cell.dataset.scene==='progress'&&progressTimer)).sort((a,b)=>a.ready-b.ready)[0]; if(!p) return;
+  const ctrl=new AbortController(); p.run=ctrl; lastStart=now; p.cell.dataset.playing='';
+  sceneDefs[p.cell.dataset.scene](p.cell,ctrl.signal).catch(e=>{ if(e?.name!=='AbortError') console.error(e); }).finally(()=>{ if(p.run===ctrl) p.run=null; delete p.cell.dataset.playing; p.ready=performance.now()+3500+Math.random()*1800; });
+}
+$('playback').addEventListener('click',()=>{ if(reduced.matches) { playing=false; toast('系統已啟用減少動態，標本保留手動操作。'); } else playing=!playing; if(!playing) players.forEach(stop); updatePlayback(); });
+function motionChanged() { if(reduced.matches) { playing=false; players.forEach(stop); } updatePlayback(); }
+systemMotion.addEventListener('change',motionChanged);
+$('reduced-motion').addEventListener('change',motionChanged);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) players.forEach(stop); updatePlayback(); });
+updatePlayback();
+setInterval(tick,150);
+
+</script>
+</head>
+<body class="cl-root">
+  <a class="cl-skip" href="#specimens">跳至元件標本</a>
+  <header class="cl-header"><div class="cl-bar-inner">
+    <h1 class="cl-brand"><a href="#" aria-label="柔土首頁"><span class="cl-brand-mark" aria-hidden="true"></span>柔土 Clay</a></h1>
+    <nav class="cl-filter" aria-label="篩選元件類別">
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="wall">全部 <span>12</span></button>
+      <button type="button" data-filter="action" aria-pressed="false" aria-controls="wall">動作</button>
+      <button type="button" data-filter="form" aria-pressed="false" aria-controls="wall">表單與選取</button>
+      <button type="button" data-filter="nav" aria-pressed="false" aria-controls="wall">導覽</button>
+      <button type="button" data-filter="container" aria-pressed="false" aria-controls="wall">容器與浮層</button>
+      <button type="button" data-filter="feedback" aria-pressed="false" aria-controls="wall">回饋與狀態</button>
+    </nav>
+    <div class="cl-bar-controls"><button class="cl-playback" id="playback" type="button" aria-pressed="true"><span id="playback-icon" aria-hidden="true"></span><span id="playback-label">暫停展示</span></button><label class="cl-monochrome"><input id="monochrome" type="checkbox">灰階</label></div>
+  </div></header>
+  <main>
+    <section id="specimens" aria-labelledby="specimen-heading">
+      <div class="cl-sr-only"><h2 id="specimen-heading">元件標本</h2><p id="playback-status">錯落播放中 · 接觸元件即可接管</p></div>
+      <div class="cl-wall" id="wall"></div>
+    </section>
+    <section id="application" class="cl-application" aria-labelledby="application-heading">
+      <h2 id="application-heading">產品情境</h2>
+      <form id="booking" class="cl-booking" novalidate></form>
+    </section>
+  </main>
+  <footer class="cl-footer"><label class="cl-monochrome"><input id="reduced-motion" type="checkbox">減少動態（系統設定優先）</label><a href="./review/index.html">前後比較</a><a href="./DESIGN.md">設計法則</a><a href="../1/showcase/index.html">參考基底</a></footer>
+  <div id="dialog-mount"></div>
+  <div class="cl-toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>請啟用 JavaScript 以載入互動標本。設計規範可由上方「設計法則」閱讀。</p></noscript>
+</body>
+</html>

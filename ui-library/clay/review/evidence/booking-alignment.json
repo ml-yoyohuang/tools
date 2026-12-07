@@ -1,0 +1,24 @@
+{
+  "before": {
+    "field": {
+      "height": 51,
+      "top": 144
+    },
+    "select": {
+      "height": 64.25,
+      "top": 159.25
+    },
+    "topDifference": 15.25
+  },
+  "after": {
+    "field": {
+      "height": 50,
+      "top": 149.390625
+    },
+    "select": {
+      "height": 50,
+      "top": 149.390625
+    },
+    "topDifference": 0
+  }
+}

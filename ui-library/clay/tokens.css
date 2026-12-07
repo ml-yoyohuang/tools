@@ -1,0 +1,72 @@
+/* Independent namespace. The material is shared; component silhouettes are not. */
+.cl-root {
+  color-scheme: light;
+  --cl-bg: #f3f1ed;
+  --cl-paper: #fcfbf8;
+  --cl-ink: #34332f;
+  --cl-muted: #68655f;
+  --cl-line: #d9d5cf;
+  --cl-purple: #7056ac;
+  --cl-lilac: #c4b1e4;
+  --cl-lilac-light: #ded2f1;
+  --cl-orange: #e6a37c;
+  --cl-green: #a8bba0;
+  --cl-surface: #e9e5df;
+  --cl-error: #9a3b34;
+  --cl-success: #3c6446;
+  --cl-focus: #51418d;
+  --cl-font: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --cl-radius-tray: 18px;
+  --cl-radius-pad: 18px 21px 17px 20px / 20px 18px 21px 17px;
+  --cl-radius-pebble: 46% 54% 55% 45% / 53% 44% 56% 47%;
+  /* New semantic material definitions. Scale and shade follow the part. */
+  --cl-action-fill: var(--cl-purple);
+  --cl-action-ink: #ffffff;
+  --cl-shade-purple: #493361;
+  --cl-shade-orange: #98592f;
+  --cl-shade-green: #4e6545;
+  --cl-shade-neutral: #796952;
+  --cl-seat-small-edge: #817363;
+  --cl-seat-small-shadow: inset 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 25%, transparent), inset 0 -1px 1px #fffaf2b3;
+  --cl-seat-input-edge: #857562;
+  --cl-seat-input-shadow: inset 1px 2px 4px color-mix(in srgb, var(--cl-shade-neutral) 14%, transparent), inset 0 -1px 2px #fffaf2a6;
+  --cl-core-light: inset 1px 2px 3px #ffffff80, inset -1px -2px 3px var(--cl-core-shade, color-mix(in srgb, var(--cl-shade-purple) 19%, transparent));
+  --cl-core-small-light: inset 1px 1px 2px #ffffff7a, inset 0 -1px 2px var(--cl-core-shade, color-mix(in srgb, var(--cl-shade-purple) 22%, transparent));
+  --cl-contact-small: 0 1px 2px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-neutral) 31%, transparent));
+  --cl-contact-button: 0 2px 2px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-purple) 25%, transparent)), 0 5px 7px -5px var(--cl-contact-shade, color-mix(in srgb, var(--cl-shade-purple) 25%, transparent));
+  --cl-contact-secondary: 0 1px 2px color-mix(in srgb, var(--cl-shade-neutral) 14%, transparent);
+  --cl-contact-tab: 0 2px 3px color-mix(in srgb, var(--cl-shade-purple) 19%, transparent);
+  --cl-tray-edge: #c4b8a7;
+  --cl-tray-shadow: inset 0 1px 1px #fffdf9, 0 2px 3px color-mix(in srgb, var(--cl-shade-neutral) 9%, transparent), 0 10px 16px -14px color-mix(in srgb, var(--cl-shade-neutral) 50%, transparent);
+  --cl-radio-core: #ac6034;
+  --cl-progress-core: #637e50;
+  --cl-control-height: 50px;
+  --cl-press-x: 1.055;
+  --cl-press-y: .9;
+  --cl-press-drop: 3px;
+  --cl-icon-press-x: 1.12;
+  --cl-icon-press-y: .86;
+  --cl-thumb-press-x: 1.22;
+  --cl-thumb-press-y: .8;
+  --cl-thumb-tilt: 8deg;
+  --cl-puck-size: 27px;
+  --cl-puck-travel: 29px;
+  --cl-puck-spread: 6px;
+  /* Kept only for non-control illustrations/toast; controls use semantic parts. */
+  --cl-light: var(--cl-core-light);
+  --cl-raised: var(--cl-contact-button);
+  --cl-well: var(--cl-seat-input-shadow);
+  --cl-fast: 120ms;
+  --cl-settle: 380ms;
+  --cl-panel: 240ms;
+  --cl-ease: cubic-bezier(.2,.75,.25,1);
+  --cl-recover: cubic-bezier(.22,1.4,.4,1);
+  --cl-space: 8px;
+  font-family: var(--cl-font);
+  font-size: 16px;
+  color: var(--cl-ink);
+  background: var(--cl-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-root { --cl-fast: 1ms; --cl-settle: 1ms; --cl-panel: 1ms; }
+}

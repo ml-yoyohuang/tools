@@ -1,0 +1,83 @@
+{
+  "protectedFiles": 85,
+  "protectedChanged": 0,
+  "standaloneSyntax": "pass",
+  "contrast": [
+    {
+      "role": "主要行動文字",
+      "ratio": 5.81,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "小凹座邊界",
+      "ratio": 3.35,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "輸入凹座邊界",
+      "ratio": 3.59,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Radio 陶芯",
+      "ratio": 3.41,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Slider 填充",
+      "ratio": 3.37,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Slider Thumb 邊界",
+      "ratio": 4.11,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Tabs 接觸邊",
+      "ratio": 3.72,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Progress 填充",
+      "ratio": 3.14,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "Focus",
+      "ratio": 7.47,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "role": "錯誤文字",
+      "ratio": 6.66,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "role": "次要文字",
+      "ratio": 4.67,
+      "minimum": 4.5,
+      "pass": true
+    }
+  ],
+  "motion": {
+    "maxWidth": 33,
+    "final": {
+      "t": 2901,
+      "released": true,
+      "button": "none",
+      "puckWidth": 27,
+      "remainingForce": 0
+    }
+  }
+}

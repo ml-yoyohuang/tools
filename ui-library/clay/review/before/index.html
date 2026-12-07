@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f1ed">
+  <meta name="description" content="柔土 Clay Design：以壓縮、凹陷與回彈構成的互動設計標本。">
+  <title>柔土 — Clay Design Specimen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23705bc1' d='M6 12Q10 1 24 5T36 24Q33 39 17 35T6 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./specimen.css">
+  <script type="module" src="./specimen.js"></script>
+</head>
+<body class="cl-root">
+  <a class="cl-skip" href="#specimens">跳至元件標本</a>
+  <header class="cl-header">
+    <a href="#" class="cl-brand" aria-label="柔土首頁"><span class="cl-brand-mark" aria-hidden="true"></span><span>柔土 <small>Clay Design</small></span></a>
+    <nav aria-label="頁面導覽"><a href="#specimens">元件標本</a><a href="#application">產品情境</a><a href="./DESIGN.md">設計法則</a></nav>
+    <button class="cl-playback" id="playback" type="button" aria-pressed="true"><span id="playback-icon" aria-hidden="true"></span><span id="playback-label">暫停展示</span></button>
+  </header>
+  <main>
+    <section class="cl-intro" aria-labelledby="page-title">
+      <div><p class="cl-eyebrow">可觸摸的介面，剛剛好的柔軟。</p><h1 id="page-title">把手感，放進日常操作。</h1><p>按下會讓位，移動會拉伸，放開便慢慢回到自己。<br>十二組可操作標本，探索柔軟材料的介面語言。</p></div>
+      <div class="cl-materials" aria-label="材料色盤"><div class="cl-swatch cl-swatch-lilac" title="鳶尾紫"></div><div class="cl-swatch cl-swatch-orange" title="燒陶橘"></div><div class="cl-swatch cl-swatch-green" title="鼠尾草綠"></div><span>霧面 · 柔韌 · 有分量</span></div>
+    </section>
+    <section id="specimens" aria-labelledby="specimen-heading">
+      <div class="cl-section-head"><h2 id="specimen-heading">元件標本</h2><p id="playback-status">錯落播放中 · 接觸元件即可接管</p><label class="cl-monochrome"><input id="monochrome" type="checkbox">單色檢視</label></div>
+      <div class="cl-wall" id="wall"></div>
+    </section>
+    <section id="application" class="cl-application" aria-labelledby="application-heading">
+      <div class="cl-application-copy"><p class="cl-eyebrow">放進真實日常</p><h2 id="application-heading">留一點時間，<br>給手裡的泥土。</h2><p>一個小型陶藝預約介面。<br>使用與標本牆相同的元件，<br>讓體積、密度與資訊一起生活。</p><div class="cl-workshop-art" aria-hidden="true"><div class="cl-art-plate"></div><div class="cl-art-vase"></div><div class="cl-art-pebble"></div></div><span class="cl-caption">手捏體驗 / 90 分鐘 / 台北工作室</span></div>
+      <form id="booking" class="cl-booking" novalidate></form>
+    </section>
+  </main>
+  <footer class="cl-footer"><span>柔土 · Clay Design Specimen</span><span>原生元件 / 獨立樣式 / 材料驅動互動</span><a href="../1/showcase/index.html">查看參考基底</a></footer>
+  <div id="dialog-mount"></div>
+  <div class="cl-toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>請啟用 JavaScript 以載入互動標本。設計規範可由上方「設計法則」閱讀。</p></noscript>
+</body>
+</html>

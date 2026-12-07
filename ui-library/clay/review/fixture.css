@@ -1,0 +1,24 @@
+body[data-qa-mode] { box-sizing:border-box !important; min-height:0 !important; margin:0 !important; padding:20px !important; background:#f3f1ed !important; }
+body[data-qa-mode] > :not(#qa-area):not(.cl-select-menu) { display:none !important; }
+#qa-area { font-family:var(--cl-font); }
+#qa-area > .cl-wall { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:12px !important; }
+#qa-area .cl-cell { display:grid !important; grid-template-rows:auto 1fr !important; height:300px !important; min-height:0 !important; padding:16px !important; background:#f3f1ed !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; gap:16px !important; }
+#qa-area .cl-cell-header { display:flex !important; align-items:baseline !important; justify-content:flex-start !important; gap:8px !important; padding:0 !important; }
+#qa-area .cl-cell-header h3 { margin:0; font-size:14px; }
+#qa-area .cl-cell-header > span { font-size:12px; color:#6b6863; }
+#qa-area .cl-stage { padding:12px 0 !important; min-height:0 !important; display:flex !important; flex-direction:column !important; gap:14px !important; justify-content:center !important; }
+#qa-area .cl-cell-note { display:none !important; }
+#qa-area .cl-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+#qa-area .cl-demo-label { font-size:12px !important; margin:0; line-height:1.6; color:#6b6863; }
+#qa-area .cl-booking { width:100% !important; margin:0 !important; padding:24px !important; }
+.qa-state-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; padding:10px; }
+.qa-state h3,.qa-detail h3 { font:600 14px var(--cl-font); margin:0 0 20px; }
+.qa-detail-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; padding:10px; }
+.qa-detail { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.qa-magnified { margin-top:45px; min-height:170px; }
+.qa-magnified .cl-choice,.qa-magnified .cl-switch { transform:scale(3); transform-origin:0 0; min-height:35px; }
+.qa-magnified :is(.cl-choice,.cl-switch) > span:last-child { display:none; }
+.qa-size-caption { font:400 13px var(--cl-font); margin:18px 10px; color:#6b6863; }
+body[data-qa-gray] #qa-area { filter:grayscale(1); }
+body[data-qa-mode="select"] #qa-area { width:calc(100% - 40px); padding:20px; }
+body[data-qa-mode="motion"] #qa-area .cl-cell { height:280px !important; }

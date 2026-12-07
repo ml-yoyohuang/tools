@@ -1,0 +1,38 @@
+/* Independent namespace. The material is shared; component silhouettes are not. */
+.cl-root {
+  color-scheme: light;
+  --cl-bg: #f3f1ed;
+  --cl-paper: #fcfbf8;
+  --cl-ink: #34332f;
+  --cl-muted: #6b6863;
+  --cl-line: #d9d5cf;
+  --cl-purple: #7056ac;
+  --cl-lilac: #c4b1e4;
+  --cl-lilac-light: #ded2f1;
+  --cl-orange: #e6a37c;
+  --cl-green: #a8bba0;
+  --cl-surface: #e9e5df;
+  --cl-error: #9a3b34;
+  --cl-success: #3c6446;
+  --cl-focus: #51418d;
+  --cl-font: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --cl-radius-tray: 18px;
+  --cl-radius-pad: 18px 21px 17px 20px / 20px 18px 21px 17px;
+  --cl-radius-pebble: 46% 54% 55% 45% / 53% 44% 56% 47%;
+  --cl-light: inset 2px 3px 5px #ffffff9c, inset -2px -4px 6px #352c4426;
+  --cl-raised: 0 3px 3px #463b4824, 0 8px 13px -7px #463b485c;
+  --cl-well: inset 2px 3px 5px #51465629, inset -2px -2px 4px #ffffffc4;
+  --cl-fast: 120ms;
+  --cl-settle: 380ms;
+  --cl-panel: 240ms;
+  --cl-ease: cubic-bezier(.2,.75,.25,1);
+  --cl-recover: cubic-bezier(.22,1.4,.4,1);
+  --cl-space: 8px;
+  font-family: var(--cl-font);
+  font-size: 16px;
+  color: var(--cl-ink);
+  background: var(--cl-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-root { --cl-fast: 1ms; --cl-settle: 1ms; --cl-panel: 1ms; }
+}
