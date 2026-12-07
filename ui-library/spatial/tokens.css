@@ -1,0 +1,24 @@
+/* Independent namespace. Elevation names describe relationships, not shadow strength. */
+.sp-system {
+  --sp-environment:#e7ebe7; --sp-base:#fafbf8; --sp-recess:#d7ddd8;
+  --sp-face:#ffffff; --sp-ink:#273832; --sp-muted:#526159;
+  --sp-line:#b8c1b9; --sp-boundary:#68796d; --sp-edge:#a8b4aa;
+  --sp-accent:#914632; --sp-accent-edge:#623224; --sp-accent-soft:#f1e5dd;
+  --sp-success:#315c47; --sp-danger:#a33332; --sp-signal:#d7ef9e;
+  /* Structural roles: controls stay outlined; shared planes use seams, not shells. */
+  --sp-control-line:var(--sp-boundary); --sp-seam:var(--sp-line);
+  --sp-dock:var(--sp-ink); --sp-dock-face:var(--sp-recess);
+  --sp-socket:24px; --sp-joint:12px; --sp-success-edge:#234433;
+  --sp-focus:var(--sp-accent); --sp-surface-edge:var(--sp-edge);
+  --sp-radius:4px; --sp-part-radius:2px; --sp-thickness:3px;
+  --sp-space-1:4px; --sp-space-2:8px; --sp-space-3:12px; --sp-space-4:16px;
+  --sp-space-5:20px; --sp-space-6:24px; --sp-space-8:32px; --sp-space-10:40px;
+  --sp-font:Inter,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --sp-mono:"SFMono-Regular",Consolas,monospace;
+  --sp-ease:cubic-bezier(.2,.75,.25,1); --sp-press:120ms; --sp-slide:240ms; --sp-unfold:340ms;
+  --sp-z-base:0; --sp-z-joined:1; --sp-z-detached:20; --sp-z-focus:50;
+  --sp-contact:0 1px 2px #27383218; --sp-detached:0 10px 16px -8px #27383240;
+  color:var(--sp-ink); font-family:var(--sp-font); font-size:16px; line-height:1.55;
+  color-scheme:light; background:var(--sp-environment);
+}
+@media(prefers-reduced-motion:reduce){.sp-system{--sp-press:0ms;--sp-slide:0ms;--sp-unfold:0ms}}
