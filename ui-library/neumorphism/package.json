@@ -1,0 +1,12 @@
+{
+  "name": "milled-design-specimen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "check": "node --check components.js && node --check autoplay.js && node --check specimen.js && node --check dev-server.mjs && node --check export-preview.mjs",
+    "test": "node tests/contracts.test.mjs",
+    "export": "node export-preview.mjs"
+  }
+}

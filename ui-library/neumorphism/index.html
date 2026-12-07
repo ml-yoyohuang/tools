@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f3f6">
+  <meta name="description" content="銑面 Milled：由同一塊冷白材料，雕塑出的可操作新擬物設計標本。">
+  <title>銑面 Milled｜Neumorphism 設計標本</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="specimen.css">
+  <script type="module" src="specimen.js"></script>
+</head>
+<body class="ml-system">
+  <a class="sp-skip" href="#specimens">跳至元件標本</a>
+  <header class="sp-topbar">
+    <div class="sp-topbar-inner">
+      <a class="sp-brand" href="#top" aria-label="銑面 Milled 首頁"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 23V9l11 7L27 9v14M5 9l11 7 11-7M16 16v10"/></svg><span>銑面 <b>Milled</b></span></a>
+      <nav class="sp-nav" aria-label="頁面導覽"><a href="#specimens">元件標本</a><a href="#product">產品情境</a></nav>
+      <button class="ml-button sp-play-toggle" id="autoplay" type="button" aria-pressed="true"><svg class="ml-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>暫停播放</span></button>
+    </div>
+  </header>
+  <main id="top" class="sp-main">
+    <div class="sp-intro">
+      <div><p class="sp-kicker">NEUMORPHISM · 設計標本</p><h1>同一塊材料，十二種操作。</h1><p class="sp-intro-copy">浮起、凹刻、嵌入。讓深度成為操作的直覺。</p></div>
+      <div class="sp-review-tools"><button type="button" class="sp-text-button" id="grayscale" aria-pressed="false"><span class="sp-gray-symbol" aria-hidden="true"></span>灰階檢視</button><span class="sp-play-status" id="play-status" role="status">微互動自動播放中</span></div>
+    </div>
+    <section aria-label="元件設計標本" id="specimens" class="sp-wall"></section>
+    <section id="product" class="sp-product-section" aria-labelledby="product-title">
+      <header class="sp-section-heading"><div><p class="sp-kicker">產品情境</p><h2 id="product-title">你的聆聽工作台</h2></div><p>把獨立元件，放進日常使用的密度。</p></header>
+      <div id="product-content"></div>
+    </section>
+    <footer class="sp-footer"><p>銑面 Milled <span>·</span> 原生 HTML / CSS / JavaScript</p><div><a href="DESIGN.md" target="_blank" rel="noopener">設計法則</a><a href="../1/showcase/" target="_blank" rel="noopener">對照 Inkdot 基底</a></div></footer>
+  </main>
+  <div id="dialog-host"></div>
+  <div id="announcement" class="sp-announcement" role="status" aria-live="polite"></div>
+  <noscript><p class="sp-noscript">這份可操作設計標本需要 JavaScript。請啟用 JavaScript 後重新載入。</p></noscript>
+</body>
+</html>
