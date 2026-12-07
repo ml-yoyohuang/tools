@@ -1,0 +1,42 @@
+/* dt-search — search box with suggestions. A <form role="search"> that is also a .dt-field (text-field.css);
+   suggestions use the shared .dt-listbox popup (combobox.css). Recent searches show while the box is empty.
+   states: hover · focus-visible · typing · suggestions open · no result */
+
+@layer dt.components {
+  :where(.dt-search *) { box-sizing: border-box; }
+
+  .dt-search { margin: 0; }
+  .dt-search-icon {
+    flex: none;
+    inline-size: var(--dt-icon-md);
+    block-size: var(--dt-icon-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--dt-ink-2);
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-search:focus-within .dt-search-icon { transform: scale(1.1); color: var(--dt-ink); }
+
+  /* keyboard shortcut hint: only while the box is idle */
+  .dt-search-kbd {
+    flex: none;
+    min-inline-size: var(--dt-icon-md);
+    padding: 0 var(--dt-space-1);
+    border: var(--dt-line-1) solid var(--dt-line-strong);
+    border-radius: var(--dt-corner);
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-normal) var(--dt-font-mono);
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  .dt-search:is(:focus-within, [data-filled]) .dt-search-kbd { opacity: 0; }
+  .dt-search[data-filled] .dt-search-kbd { display: none; }
+
+  .dt-search .dt-field-input::-webkit-search-decoration,
+  .dt-search .dt-field-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+}

@@ -1,0 +1,54 @@
+/* Milled: one material, a top-left light, six physically distinct surfaces. */
+.ml-system {
+  color-scheme: light;
+  --ml-material: #f1f3f6;
+  --ml-material-light: #f7f9fc;
+  --ml-material-dark: #e1e3e6;
+  --ml-ink: #313336;
+  --ml-muted: #46484b;
+  --ml-seam: #75777a;
+  --ml-accent: #454c58;
+  --ml-accent-light: #78818e;
+  --ml-accent-ink: #303743;
+  --ml-on-accent: #ffffff;
+  --ml-inlay: #393b3e;
+  --ml-on-inlay: #fbfdff;
+  --ml-error: #943c4d;
+  --ml-success: #4a4c4f;
+  --ml-focus: #303235;
+  --ml-radius-sm: 5px;
+  --ml-radius: 8px;
+  --ml-radius-panel: 16px;
+  --ml-space-1: 4px;
+  --ml-space-2: 8px;
+  --ml-space-3: 12px;
+  --ml-space-4: 16px;
+  --ml-space-5: 20px;
+  --ml-space-6: 24px;
+  --ml-space-8: 32px;
+  --ml-font: "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --ml-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --ml-fast: 90ms;
+  --ml-move: 220ms;
+  --ml-reveal: 280ms;
+  --ml-damping: cubic-bezier(.2, .75, .25, 1);
+  /* +1: tight contact plus a separate, small cast shadow. */
+  --ml-raised: inset 0 1px 0 #fcfeff8c, inset 1px 0 0 #fbfdff6b, inset 0 -1px 0 #c8cacd, 0 2px 2px #62646735, 2px 4px 6px #7a7c7f26;
+  --ml-pressed: inset 1px 2px 3px #50525542, inset -1px -1px 1px #fbfdff80, 0 1px 0 #fafcff7a;
+  /* −1: the top and left walls intercept the light. */
+  --ml-recessed: inset 2px 3px 5px #64666932, inset -1px -1px 1px #fbfdffa6, 0 1px 0 #fbfdff66;
+  /* +2: a lower, broader environmental shadow and an exact contact seam. */
+  --ml-layered: inset 0 1px 0 #fcfeffb3, 0 1px 1px #64666945, 3px 6px 12px #76787b29;
+  /* +3: floating sheets keep their sharp material edge. */
+  --ml-floating: inset 0 1px 0 #fcfeffb3, 0 1px 2px #3f414466, 5px 12px 22px #37393c38;
+  --ml-touch: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-system { --ml-fast: 0ms; --ml-move: 0ms; --ml-reveal: 0ms; }
+  .ml-system *, .ml-system *::before, .ml-system *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

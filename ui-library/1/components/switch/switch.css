@@ -1,0 +1,126 @@
+/* dt-switch — native checkbox with role="switch"
+   sizes: sm | md | lg     states: hover · focus-visible · pressed · on · disabled */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-switch, .dt-switch::before, .dt-switch::after, .dt-switch *, .dt-switch *::before, .dt-switch *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-switch {
+    --_w: var(--dt-switch-w-md);
+    --_h: var(--dt-switch-h-md);
+    --_thumb: var(--dt-switch-thumb-md);
+    --_dir: 1;
+    --_travel: calc((var(--_w) - var(--_thumb) - var(--dt-switch-pad) * 2 - var(--dt-line-2) * 2) * var(--_dir));
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    min-block-size: var(--dt-target);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-switch:dir(rtl) { --_dir: -1; }
+  .dt-switch[data-size="sm"] { --_w: var(--dt-switch-w-sm); --_h: var(--dt-switch-h-sm); --_thumb: var(--dt-switch-thumb-sm); font-size: var(--dt-text-sm); }
+  .dt-switch[data-size="lg"] { --_w: var(--dt-switch-w-lg); --_h: var(--dt-switch-h-lg); --_thumb: var(--dt-switch-thumb-lg); font-size: var(--dt-text-lg); }
+  .dt-switch[data-label="start"] { flex-direction: row-reverse; justify-content: space-between; }
+
+  .dt-switch-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .dt-switch-track {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    inline-size: var(--_w);
+    block-size: var(--_h);
+    border: var(--dt-line-2) solid var(--dt-line-strong);
+    border-radius: var(--dt-pill);
+  }
+  /* "on" fill fades in under the thumb */
+  .dt-switch-track::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--dt-line-2) * -1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transition: opacity var(--dt-dur-base) var(--dt-ease-smooth);
+  }
+  /* hover layer */
+  .dt-switch-track::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--dt-line-2) * -1);
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-switch:hover .dt-switch-track::after { opacity: var(--dt-state-hover); }
+  }
+  .dt-switch[data-force~="hover"] .dt-switch-track::after { opacity: var(--dt-state-hover); }
+
+  .dt-switch-thumb {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--dt-switch-pad);
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc(var(--_thumb) / -2);
+    border-radius: var(--dt-round);
+    background: var(--dt-ink-2);
+    transform: scale(var(--dt-switch-thumb-off));
+    transform-origin: center;
+    transition: transform var(--dt-move-slower) var(--dt-ease-bouncy);
+  }
+
+  .dt-switch:has(.dt-switch-input:checked) .dt-switch-track { border-color: var(--dt-accent-ui); }
+  .dt-switch:has(.dt-switch-input:checked) .dt-switch-track::before { opacity: 1; }
+  .dt-switch:has(.dt-switch-input:checked) .dt-switch-track::after { background: var(--dt-on-accent); }
+  .dt-switch:has(.dt-switch-input:checked) .dt-switch-thumb {
+    background: var(--dt-on-accent);
+    transform: translateX(var(--_travel));
+  }
+
+  /* pressed: the thumb stretches like a drop about to move */
+  .dt-switch:is(:active, [data-force~="pressed"]):not(:has(:disabled)) .dt-switch-thumb {
+    transform: scale(var(--dt-switch-thumb-stretch), var(--dt-switch-thumb-off));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-switch:is(:active, [data-force~="pressed"]):not(:has(:disabled)):has(.dt-switch-input:checked) .dt-switch-thumb {
+    transform: translateX(var(--_travel)) scale(var(--dt-switch-thumb-stretch), 1);
+  }
+  .dt-switch:is(:active, [data-force~="pressed"]) .dt-switch-track::after { opacity: var(--dt-state-press); }
+
+  .dt-switch:has(.dt-switch-input:focus-visible) .dt-switch-track,
+  .dt-switch[data-force~="focus"] .dt-switch-track {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  .dt-switch-text { display: grid; gap: var(--dt-space-1); min-inline-size: 0; padding-block: var(--dt-space-2); }
+  .dt-switch-desc { color: var(--dt-ink-2); font-size: var(--dt-text-sm); }
+
+  /* disabled */
+  .dt-switch:has(.dt-switch-input:disabled) { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-switch:has(.dt-switch-input:disabled) .dt-switch-desc { color: var(--dt-ink-3); }
+  .dt-switch:has(.dt-switch-input:disabled) .dt-switch-track { opacity: var(--dt-opacity-disabled); }
+  .dt-switch:has(.dt-switch-input:disabled) .dt-switch-track::after { opacity: 0; }
+}

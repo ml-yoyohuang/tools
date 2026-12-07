@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="層間 Interspace：以層板、槽道與接合建立空間關係的互動元件設計標本。">
+  <title>層間 Interspace — Spatial UI 設計標本</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23914632' d='M4 5h24v6H4zm0 9h16v6H4zm0 9h24v6H4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><link rel="stylesheet" href="specimen.css">
+</head>
+<body class="sp-system">
+  <a class="sp-skip" href="#specimens">跳至元件標本</a>
+  <header class="wall-header">
+    <a href="#" class="wall-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h26v5H3zm0 9h18v5H3zm0 9h26v5H3z" fill="currentColor"/></svg><span>層間 <span class="brand-en">Interspace</span></span></a>
+    <nav aria-label="頁面導覽"><a href="#specimens">元件標本</a><a href="#application">產品情境</a><a href="#principles">設計法則</a></nav>
+    <button type="button" class="sp-button wall-play" id="autoplay" aria-pressed="true"><span class="sp-button-face"><span id="play-symbol" aria-hidden="true">Ⅱ</span><span id="play-label">暫停展示</span></span></button>
+  </header>
+  <main>
+    <section class="wall-intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">SPATIAL UI · DESIGN SPECIMEN</p><h1 id="page-title">讓關係，成為空間。</h1><p>固定承座、活動部件、延伸工作面。直接操作下方的空間配置。</p></div>
+      <div class="intro-assembly" aria-label="空間模型：槽內、基面、接面、離面">
+        <div class="assembly-slot"></div><div class="assembly-base"></div><div class="assembly-joined"></div><div class="assembly-detached"></div>
+        <span class="assembly-label l-slot">槽內</span><span class="assembly-label l-base">基面</span><span class="assembly-label l-join">接面</span><span class="assembly-label l-detach">離面</span>
+      </div>
+    </section>
+    <section id="relations" aria-label="共同基面上的元件關係"></section>
+    <section id="specimens" aria-labelledby="wall-title">
+      <div class="section-bar"><h2 id="wall-title">元件標本 <span>12 組 · 接合修訂</span></h2><div class="wall-tools"><label><input type="checkbox" id="monochrome"> 灰階檢視</label><label class="motion-review"><input type="checkbox" id="reduce-motion"> 減少動態</label><span id="play-status" role="status">微互動自動展示中</span></div></div>
+      <div class="specimen-wall" id="wall"></div>
+    </section>
+    <section id="application" aria-labelledby="app-title">
+      <div class="section-bar"><h2 id="app-title">放進真實產品 <span>工作室預約</span></h2><p>同一組元件，在一個完整流程裡。</p></div>
+      <div id="application-content"></div>
+    </section>
+    <section id="principles" aria-labelledby="principles-title">
+      <div class="section-bar"><h2 id="principles-title">共同的空間法則</h2><a href="DESIGN.md">閱讀設計筆記</a></div>
+      <div class="principles-grid"><article><div class="principle-icon p-recess" aria-hidden="true"><i></i></div><h3>控制，有自己的槽位</h3><p>軌道界定可移動範圍。部件在槽內滑移，操作改變接觸關係。</p></article><article><div class="principle-icon p-join" aria-hidden="true"><i></i></div><h3>選取，就是接合</h3><p>選取部件接上基面。輪廓、缺口與遮擋共同表達狀態。</p></article><article><div class="principle-icon p-return" aria-hidden="true"><i></i></div><h3>離開，仍然有來源</h3><p>選單與工作層沿來源展開，收合時循原路返回，不失去位置。</p></article></div>
+    </section>
+  </main>
+  <footer class="wall-footer"><span>層間 Interspace · 設計語言探索</span><span><a href="review/index.html">A / B 同條件比較</a> · <a href="../1/showcase/">Inkdot 基底</a></span></footer>
+  <div id="modal-root"></div>
+  <noscript><p>請啟用 JavaScript，以載入可操作的設計標本。</p></noscript>
+  <script type="module" src="specimen.js"></script>
+</body>
+</html>

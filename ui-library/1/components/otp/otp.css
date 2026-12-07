@@ -1,0 +1,106 @@
+/* dt-otp — verification code. One real input (autocomplete="one-time-code", paste, native editing) laid over
+   drawn cells, so screen readers and SMS autofill see a normal text field.
+   states: focus (active cell: accent baseline + blinking caret) · filled · error (dashed + shake) · success · disabled */
+
+@layer dt.components {
+  :where(.dt-otp, .dt-otp *, .dt-otp *::before, .dt-otp *::after) { box-sizing: border-box; }
+
+  .dt-otp {
+    display: grid;
+    gap: var(--dt-space-2);
+    justify-items: stretch;
+    min-inline-size: 0;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+  }
+  .dt-otp-label { font-weight: var(--dt-weight-bold); user-select: none; -webkit-user-select: none; }
+  .dt-otp-help { margin: 0; display: inline-flex; align-items: center; gap: var(--dt-space-1); color: var(--dt-ink-2); font-size: var(--dt-text-xs); }
+  .dt-otp-help svg { inline-size: var(--dt-icon-sm); block-size: var(--dt-icon-sm); fill: none; stroke: currentColor; stroke-width: var(--dt-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+
+  /* the cells share the width they get, up to --dt-otp-cell-w each (--_n is set by otp.js) */
+  .dt-otp-control {
+    --_n: 6;
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: calc(var(--dt-otp-cell-w) * var(--_n) + var(--dt-otp-gap) * (var(--_n) - 1));
+  }
+  .dt-otp-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font-size: var(--dt-input-text);
+    opacity: 0;
+    cursor: text;
+  }
+  .dt-otp-cells { display: flex; gap: var(--dt-otp-gap); }
+  .dt-otp-cell {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: var(--dt-otp-cell-h);
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-leaf-sm);
+    background: var(--dt-field-bg);
+    font: var(--dt-weight-heavy) var(--dt-text-xl) / 1 var(--dt-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .dt-otp-cell > span { display: block; }
+  .dt-otp-cell[data-pop] > span { animation: dt-otp-pop var(--dt-move-slow) var(--dt-ease-bouncy); }
+  @keyframes dt-otp-pop { from { opacity: 0; transform: translateY(var(--dt-shift-sm)) scale(var(--dt-enter-scale)); } }
+  .dt-otp-cell::after {                              /* accent baseline on the active cell */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--dt-line-3) * -1);
+    block-size: var(--dt-line-3);
+    background: var(--dt-accent-ui);
+    transform: scaleX(0);
+    transition: transform var(--dt-move-base) var(--dt-ease-smooth);
+  }
+  .dt-otp-cell::before {                             /* caret in an empty active cell */
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--dt-line-2);
+    block-size: var(--dt-otp-caret-h);
+    margin: calc(var(--dt-otp-caret-h) / -2) 0 0 calc(var(--dt-line-2) / -2);
+    background: var(--dt-ink);
+    opacity: 0;
+  }
+  .dt-otp[data-focus] .dt-otp-cell[data-active]::after { transform: none; }
+  .dt-otp[data-focus] .dt-otp-cell[data-active]:empty::before { animation: dt-otp-caret var(--dt-loop) var(--dt-ease-step) infinite; }
+  @keyframes dt-otp-caret { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dt-otp[data-focus] .dt-otp-cell[data-active]:empty::before { animation: none; opacity: 1; } }
+  .dt-otp:has(.dt-otp-input:focus-visible) .dt-otp-cells,
+  .dt-otp[data-force~="focus"] .dt-otp-cells { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); border-radius: var(--dt-corner); }
+  @media (hover: hover) { .dt-otp-control:hover .dt-otp-cell { background: var(--dt-surface-3); } }
+  .dt-otp[data-force~="hover"] .dt-otp-cell { background: var(--dt-surface-3); }
+
+  .dt-otp[data-state="error"] .dt-otp-cell { border-block-end-style: dashed; }
+  .dt-otp[data-state="error"] .dt-otp-cells { animation: dt-otp-shake var(--dt-dur-slower) var(--dt-ease-smooth); }
+  .dt-otp[data-state="error"] .dt-otp-help { color: var(--dt-danger); font-weight: var(--dt-weight-bold); }
+  @keyframes dt-otp-shake {
+    20% { transform: translateX(calc(var(--dt-shake) * -1)); }
+    45% { transform: translateX(var(--dt-shake)); }
+    70% { transform: translateX(calc(var(--dt-shake) / -2)); }
+  }
+  .dt-otp[data-state="success"] .dt-otp-cell { background: var(--dt-accent-soft); border-block-end-color: var(--dt-accent-ui); }
+  .dt-otp[data-state="success"] .dt-otp-help { color: var(--dt-accent-ink); font-weight: var(--dt-weight-bold); }
+
+  .dt-otp:has(.dt-otp-input:disabled) { color: var(--dt-ink-3); }
+  .dt-otp:has(.dt-otp-input:disabled) .dt-otp-cell { border-block-end-color: var(--dt-line); }
+  .dt-otp-input:disabled { cursor: not-allowed; }
+}

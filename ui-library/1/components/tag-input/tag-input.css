@@ -1,0 +1,31 @@
+/* dt-tag-input — pick several values as input chips, with suggestions (and new values when data-allow-new).
+   Built on .dt-field (text-field.css) + .dt-chip (chip.css) + .dt-listbox (combobox.css).
+   The control wraps onto more lines as chips are added; height changes are instant, chips animate in / out. */
+
+@layer dt.components {
+  :where(.dt-tag-input *) { box-sizing: border-box; }
+
+  .dt-tag-input .dt-field-control {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: var(--dt-space-2);
+    padding-block: var(--dt-space-2);
+    cursor: text;
+  }
+  .dt-tag-list { display: contents; }
+  .dt-tag-input .dt-field-input {
+    flex: 1 0 8em;
+    block-size: var(--dt-chip-h-lg);
+  }
+  .dt-tag-input[data-full] .dt-field-input { flex-basis: 0; min-inline-size: 0; }
+  .dt-tag-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dt-tag-input[data-full] .dt-tag-count { color: var(--dt-ink); font-weight: var(--dt-weight-bold); }
+  .dt-tag-sr {
+    position: absolute;
+    inline-size: var(--dt-line-1);
+    block-size: var(--dt-line-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

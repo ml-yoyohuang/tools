@@ -1,0 +1,148 @@
+/* dt-card — surface (default) | outline;  interactive when it contains .dt-card-link;
+   selectable when it contains a .dt-checkbox (selection mark sits in the header, in flow).
+   Adapts to its container: media beside the body when the container is wide.
+   states: hover · focus-visible · pressed · selected · disabled */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-card, .dt-card::before, .dt-card::after, .dt-card *, .dt-card *::before, .dt-card *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-card {
+    --_bg: var(--dt-card-bg);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--dt-space-3);
+    min-inline-size: 0;
+    padding: var(--dt-card-pad);
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-card-leaf);
+    border-end-end-radius: var(--dt-card-leaf);
+    background: var(--_bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-normal) var(--dt-font-sans);
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-card[data-variant="outline"] {
+    --_bg: transparent;
+    border: var(--dt-line-2) solid var(--dt-line-strong);
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+  }
+
+  /* layer for hover / press / selected */
+  .dt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  .dt-card::after {                               /* accent baseline when selected */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--dt-line-3) * -1);
+    block-size: var(--dt-line-3);
+    border-end-end-radius: inherit;
+    background: var(--dt-accent-ui);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-smooth);
+  }
+  .dt-card:dir(rtl)::after { transform-origin: right; }
+
+  .dt-card-media {
+    overflow: hidden;
+    margin: calc(var(--dt-card-pad) * -1) calc(var(--dt-card-pad) * -1) 0;
+    aspect-ratio: var(--dt-card-media-ratio);
+    border-start-start-radius: inherit;
+    background: var(--dt-surface-2);
+  }
+  .dt-card-media > :is(img, video, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  .dt-card-head { display: flex; align-items: start; justify-content: space-between; gap: var(--dt-space-3); min-inline-size: 0; }
+  .dt-card-head > .dt-checkbox { flex: none; margin-block: calc(var(--dt-space-3) * -1); margin-inline-end: calc(var(--dt-space-2) * -1); }
+  .dt-card-head > .dt-checkbox:has(.dt-checkbox-input) { position: static; }   /* its input then covers the whole card */
+  .dt-card:has(.dt-card-head .dt-checkbox) { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .dt-card:has(.dt-card-head .dt-checkbox-input:focus-visible) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+  .dt-card-eyebrow {
+    margin: 0;
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .dt-card-title {
+    margin: 0;
+    font: var(--dt-weight-heavy) var(--dt-text-lg) / var(--dt-leading-tight) var(--dt-font-sans);
+    letter-spacing: var(--dt-tracking-tight);
+  }
+  .dt-card-text { margin: 0; color: var(--dt-ink-2); font-size: var(--dt-text-sm); }
+  .dt-card-actions { display: flex; flex-wrap: wrap; gap: var(--dt-space-2); margin-block-start: var(--dt-space-1); }
+  .dt-card-actions > * { position: relative; z-index: 1; }
+
+  /* interactive: the title link stretches over the whole card */
+  .dt-card-link { color: inherit; text-decoration: none; outline: 0; -webkit-tap-highlight-color: transparent; }
+  .dt-card-link::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+  .dt-card:has(.dt-card-link) {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  @media (hover: hover) {
+    .dt-card:has(.dt-card-link, .dt-checkbox):hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-card[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  .dt-card:has(.dt-card-link):active:not(:has(.dt-card-actions :active)),
+  .dt-card[data-force~="pressed"] {
+    transform: scale(var(--dt-press-scale-soft));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-card:has(.dt-card-link):active::before,
+  .dt-card[data-force~="pressed"]::before { opacity: var(--dt-state-press); }
+  .dt-card:has(.dt-card-link:focus-visible),
+  .dt-card[data-force~="focus"] {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  /* selectable */
+  .dt-card:has(.dt-card-head .dt-checkbox-input:checked),
+  .dt-card[aria-current="true"],
+  .dt-card[data-selected] { --_bg: var(--dt-accent-soft); }
+  .dt-card:has(.dt-card-head .dt-checkbox-input:checked)::after,
+  .dt-card[aria-current="true"]::after,
+  .dt-card[data-selected]::after { transform: none; }
+
+  /* disabled */
+  .dt-card[aria-disabled="true"] { cursor: not-allowed; }
+  .dt-card[aria-disabled="true"] > * { opacity: var(--dt-opacity-disabled); }
+  .dt-card[aria-disabled="true"]::before { opacity: 0; }
+
+  /* wide container: media sits beside the content */
+  @container (min-width: 36rem) {
+    .dt-card:has(> .dt-card-media) {
+      grid-template-columns: var(--dt-card-media-w) minmax(0, 1fr);
+      column-gap: var(--dt-card-pad);
+    }
+    .dt-card:has(> .dt-card-media) > :not(.dt-card-media) { grid-column: 2; }
+    .dt-card > .dt-card-media {
+      grid-row: 1 / span 6;
+      margin: calc(var(--dt-card-pad) * -1) 0 calc(var(--dt-card-pad) * -1) calc(var(--dt-card-pad) * -1);
+      aspect-ratio: auto;
+      border-end-start-radius: var(--dt-corner);
+    }
+  }
+}

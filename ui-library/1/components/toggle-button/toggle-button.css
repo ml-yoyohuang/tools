@@ -1,0 +1,129 @@
+/* dt-toggle-button — a button that stays on (aria-pressed), or one of an exclusive set (role="radio" + aria-checked)
+   text toggles show an ink dot when on; data-icon-only makes a square toggle (pair with .dt-icon-button sizing)
+   sizes: sm | md | lg     states: hover · focus-visible · pressed · on · disabled */
+
+@layer dt.components {
+  :where(.dt-toggle-button, .dt-toggle-button::before, .dt-toggle-button::after, .dt-toggle-button *) { box-sizing: border-box; }
+
+  .dt-toggle-button {
+    --_h: var(--dt-button-height-md);
+    --_pad: var(--dt-button-pad-md);
+    --_icon: var(--dt-icon-md);
+    --_bg: transparent;
+    --_line: var(--dt-line-strong);
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dt-space-2);
+    min-block-size: var(--_h);
+    min-inline-size: var(--_h);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: calc(var(--_pad) - var(--dt-toggle-dot) / 2) var(--_pad);
+    border: var(--dt-button-border) solid var(--_line);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-button-leaf);
+    border-end-end-radius: var(--dt-button-leaf);
+    background: var(--_bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-toggle-button[data-size="sm"] { --_h: var(--dt-button-height-sm); --_pad: var(--dt-button-pad-sm); --_icon: var(--dt-icon-sm); min-inline-size: var(--dt-target); }
+  .dt-toggle-button[data-size="sm"]::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--dt-target) - var(--_h)) / -2); }
+  .dt-toggle-button[data-size="lg"] { --_h: var(--dt-button-height-lg); --_pad: var(--dt-button-pad-lg); --_icon: var(--dt-icon-lg); font-size: var(--dt-text-md); }
+
+  .dt-toggle-button svg {
+    flex: none;
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  /* the ink dot: its slot is always reserved, so turning on never shifts the label */
+  .dt-toggle-button:not([data-icon-only]) > .dt-toggle-dot {
+    flex: none;
+    inline-size: var(--dt-toggle-dot);
+    block-size: var(--dt-toggle-dot);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+
+  /* square icon toggles */
+  .dt-toggle-button[data-icon-only] {
+    --_size: var(--dt-icon-button-md);
+    --_line: transparent;
+    inline-size: var(--_size);
+    min-inline-size: 0;
+    block-size: var(--_size);
+    min-block-size: 0;
+    padding: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-icon-button-leaf);
+    border-end-end-radius: var(--dt-icon-button-leaf);
+  }
+  .dt-toggle-button[data-icon-only][data-size="sm"] { --_size: var(--dt-icon-button-sm); }
+  .dt-toggle-button[data-icon-only][data-size="sm"]::after { inset: calc((var(--dt-target) - var(--_size)) / -2); }
+  .dt-toggle-button[data-icon-only][data-size="lg"] { --_size: var(--dt-icon-button-lg); }
+
+  /* state layer */
+  .dt-toggle-button::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--dt-button-border) * -1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-toggle-button:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-toggle-button[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  .dt-toggle-button:is(:active, [data-force~="pressed"])::before { opacity: var(--dt-state-press); }
+  .dt-toggle-button:is(:active, [data-force~="pressed"]):not(:disabled, [aria-disabled="true"]) {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-toggle-button:is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  /* on */
+  .dt-toggle-button:is([aria-pressed="true"], [aria-checked="true"]) { --_bg: var(--dt-accent-soft); --_line: var(--dt-accent-ui); }
+  .dt-toggle-button:is([aria-pressed="true"], [aria-checked="true"]) > .dt-toggle-dot { opacity: 1; transform: none; }
+  /* icon toggles: "on" is a solid accent fill, so it can't be mistaken for a focus ring */
+  .dt-toggle-button[data-icon-only]:is([aria-pressed="true"], [aria-checked="true"]) { --_bg: var(--dt-accent-ui); --_line: var(--dt-accent-ui); color: var(--dt-on-accent); }
+  .dt-toggle-button[data-icon-only]:is([aria-pressed="true"], [aria-checked="true"])::before { background: var(--dt-accent-layer); }
+  .dt-toggle-button svg { transition: transform var(--dt-move-slow) var(--dt-ease-bouncy); }
+
+  /* disabled */
+  .dt-toggle-button:is(:disabled, [aria-disabled="true"]) { --_line: var(--dt-line); color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-toggle-button:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
+  .dt-toggle-button:is(:disabled, [aria-disabled="true"]):is([aria-pressed="true"], [aria-checked="true"]) { --_bg: var(--dt-surface-2); --_line: var(--dt-surface-2); }
+  .dt-toggle-button:is(:disabled, [aria-disabled="true"]) > .dt-toggle-dot { background: var(--dt-ink-3); }
+}

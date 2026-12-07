@@ -1,0 +1,54 @@
+/* dt-form — form field group: fieldset + legend + description, a responsive field grid, required / optional
+   markers in words (not just colour or *), an error summary that lists and links every problem, and actions.
+   The grid follows its container: one column, two from 36rem (fields can span with data-span="full").
+   Depends on: text-field (for per-field errors). */
+
+@layer dt.components {
+  :where(.dt-form, .dt-form *) { box-sizing: border-box; }
+
+  .dt-form { display: grid; gap: var(--dt-form-gap); min-inline-size: 0; container-type: inline-size; color: var(--dt-ink); font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-normal) var(--dt-font-sans); }
+
+  .dt-form-group { display: grid; gap: var(--dt-space-4); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .dt-form-legend { padding: 0; font: var(--dt-weight-heavy) var(--dt-text-lg) / var(--dt-leading-tight) var(--dt-font-sans); letter-spacing: var(--dt-tracking-tight); }
+  .dt-form-desc { margin: calc(var(--dt-space-3) * -1) 0 0; color: var(--dt-ink-2); font-size: var(--dt-text-sm); }
+  .dt-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dt-space-4) var(--dt-space-5); }
+  /* container queries can't read var(): 36rem */
+  @container (min-width: 36rem) {
+    .dt-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dt-form-grid > [data-span="full"] { grid-column: 1 / -1; }
+  }
+
+  /* required / optional, spelled out */
+  .dt-field-required,
+  .dt-field-optional {
+    padding: 0 var(--dt-space-1);
+    border-radius: var(--dt-corner);
+    font-size: var(--dt-text-xs);
+    font-weight: var(--dt-weight-bold);
+    line-height: var(--dt-leading-normal);
+  }
+  .dt-field-required { background: var(--dt-inverse-bg); color: var(--dt-inverse-ink); }
+  .dt-field-optional { color: var(--dt-ink-2); font-weight: var(--dt-weight-regular); }
+
+  /* error summary: appears at the top, takes focus, links to each field */
+  .dt-form-summary {
+    display: grid;
+    gap: var(--dt-space-2);
+    padding: var(--dt-space-4) var(--dt-space-5);
+    border-inline-start: var(--dt-line-4) solid var(--dt-danger);
+    border-radius: 0 var(--dt-corner) var(--dt-corner) 0;
+    border-end-end-radius: var(--dt-leaf-md);
+    background: var(--dt-surface-2);
+    outline: 0;
+    animation: dt-form-in var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-form-summary[hidden] { display: none; }
+  .dt-form-summary:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-offset); }
+  @keyframes dt-form-in { from { opacity: 0; transform: translateY(calc(var(--dt-shift-sm) * -1)); } }
+  .dt-form-summary-title { display: flex; align-items: center; gap: var(--dt-space-2); margin: 0; font: var(--dt-weight-bold) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans); }
+  .dt-form-summary-title svg { flex: none; inline-size: var(--dt-icon-md); block-size: var(--dt-icon-md); fill: none; stroke: currentColor; stroke-width: var(--dt-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+  .dt-form-summary ul { display: grid; gap: var(--dt-space-1); margin: 0; padding-inline-start: calc(var(--dt-icon-md) + var(--dt-space-2)); font-size: var(--dt-text-sm); }
+
+  .dt-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-space-2); }
+  .dt-form-note { color: var(--dt-ink-2); font-size: var(--dt-text-xs); }
+}

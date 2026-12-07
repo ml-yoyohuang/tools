@@ -1,0 +1,100 @@
+/* dt-date-picker — text field + calendar button + calendar popover (a non-modal dialog with its own Tab loop).
+   The visible input takes typed dates (2026/12/4, 12/4 …); the ISO value goes to a hidden input.
+   Narrow viewports (< 30rem): the popover becomes a bottom sheet.
+   Also styles .dt-picker, the popover shared with dt-date-range. Depends on: text-field, icon-button, calendar. */
+
+@layer dt.components {
+  :where(.dt-picker, .dt-picker *) { box-sizing: border-box; }
+
+  .dt-picker-toggle {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--dt-target);
+    block-size: var(--dt-target);
+    margin-inline-end: calc(var(--dt-space-2) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-icon-button-leaf);
+    border-end-end-radius: var(--dt-icon-button-leaf);
+    background: transparent;
+    color: var(--dt-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-picker-toggle svg { inline-size: var(--dt-icon-md); block-size: var(--dt-icon-md); fill: none; stroke: currentColor; stroke-width: var(--dt-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+  .dt-picker-toggle::before {
+    content: "";
+    position: absolute;
+    inset: var(--dt-space-1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) { .dt-picker-toggle:hover::before { opacity: var(--dt-state-hover); } }
+  .dt-picker-toggle:active::before, .dt-picker-toggle[aria-expanded="true"]::before { opacity: var(--dt-state-press); }
+  .dt-picker-toggle:active { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-picker-toggle:focus-visible { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: var(--dt-focus-inset); }
+  .dt-field:has(.dt-field-input:disabled) .dt-picker-toggle { color: var(--dt-ink-3); pointer-events: none; }
+
+
+  /* ── popover ── */
+  .dt-picker {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0);
+    top: var(--_y, 0);
+    display: none;
+    gap: var(--dt-space-3);
+    inline-size: min(var(--dt-picker-w), calc(100vw - var(--dt-viewport-gap) * 2));
+    margin: 0;
+    padding: var(--dt-picker-pad);
+    border: var(--dt-line-2) solid var(--dt-ink);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-lg);
+    border-end-end-radius: var(--dt-leaf-lg);
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    opacity: 0;
+    transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(var(--dt-press-scale-soft));
+    transform-origin: top left;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy);
+  }
+  .dt-picker:popover-open { display: grid; }
+  .dt-picker[data-placement="top"] { transform: translateY(var(--dt-shift-sm)) scale(var(--dt-press-scale-soft)); transform-origin: bottom left; }
+  .dt-picker[data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-fast), var(--dt-move-slow);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+  }
+  .dt-picker .dt-calendar { max-inline-size: none; }
+  .dt-picker-presets { display: flex; flex-wrap: wrap; gap: var(--dt-space-2); }
+  .dt-picker-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dt-space-2); padding-block-start: var(--dt-space-2); border-block-start: var(--dt-line-1) solid var(--dt-line); }
+  .dt-picker-summary { color: var(--dt-ink-2); font-size: var(--dt-text-sm); font-variant-numeric: tabular-nums; }
+
+  /* media queries can't read var(): 30rem */
+  @media (max-width: 30rem) {
+    .dt-picker {
+      left: 0;
+      top: auto;
+      bottom: 0;
+      inline-size: 100%;
+      border-block-end: 0;
+      border-inline: 0;
+      border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+      border-start-start-radius: var(--dt-leaf-lg);
+      padding-block-end: max(var(--dt-picker-pad), env(safe-area-inset-bottom));
+      transform: translateY(var(--dt-sheet-shift));
+    }
+  }
+}

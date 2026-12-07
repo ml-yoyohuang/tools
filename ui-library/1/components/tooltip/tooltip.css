@@ -1,0 +1,49 @@
+/* dt-tooltip — role="tooltip" popover, described-by its trigger.
+   Opens on mouse hover (after a delay), keyboard focus, or touch long-press. Esc closes.
+   Hoverable: moving the pointer onto the tooltip keeps it open (WCAG 1.4.13). */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-tooltip, .dt-tooltip::before, .dt-tooltip::after, .dt-tooltip *, .dt-tooltip *::before, .dt-tooltip *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-tooltip {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0);
+    top: var(--_y, 0);
+    margin: 0;
+    padding: var(--dt-tooltip-pad-block) var(--dt-tooltip-pad-inline);
+    box-sizing: border-box;
+    max-inline-size: min(var(--dt-tooltip-max-w), calc(100vw - var(--dt-viewport-gap) * 2));
+    overflow: visible;
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-tooltip-leaf);
+    border-end-end-radius: var(--dt-tooltip-leaf);
+    background: var(--dt-inverse-bg);
+    color: var(--dt-inverse-ink);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+    opacity: 0;
+    transform: translateY(var(--dt-shift-sm)) scale(var(--dt-enter-scale));
+    transform-origin: var(--_ox, 50%) bottom;
+    transition:
+      opacity var(--dt-dur-instant) var(--dt-ease-smooth),
+      transform var(--dt-move-fast) var(--dt-ease-snappy);
+  }
+  .dt-tooltip[data-placement="bottom"] {
+    transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(var(--dt-enter-scale));
+    transform-origin: var(--_ox, 50%) top;
+  }
+  .dt-tooltip[data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-fast), var(--dt-move-base);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+  }
+  .dt-tooltip kbd {
+    margin-inline-start: var(--dt-space-2);
+    color: var(--dt-inverse-ink-2);
+    font: inherit;
+    font-weight: var(--dt-weight-regular);
+  }
+}

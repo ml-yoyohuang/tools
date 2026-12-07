@@ -1,0 +1,20 @@
+/* dt-textarea — multi-line text that grows with its content (rows = minimum lines, then up to --dt-textarea-max-h).
+   Use inside a .dt-field (text-field.css): label, counter, error and disabled states come from there.
+   Growth is instant (no height animation); field-sizing: content where supported, textarea.js elsewhere. */
+
+@layer dt.components {
+  .dt-field-control:has(> .dt-textarea) { align-items: flex-start; }
+  .dt-field .dt-textarea {
+    --_rows: 3;
+    block-size: auto;
+    min-block-size: calc(var(--_rows) * 1lh + var(--dt-textarea-pad-block) * 2);
+    max-block-size: var(--dt-textarea-max-h);
+    padding-block: var(--dt-textarea-pad-block);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    resize: none;
+    field-sizing: content;
+    line-height: var(--dt-leading-normal);
+  }
+  .dt-field .dt-textarea[data-resize] { resize: vertical; field-sizing: fixed; }
+}

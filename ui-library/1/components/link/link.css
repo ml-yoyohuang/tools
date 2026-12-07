@@ -1,0 +1,78 @@
+/* dt-link — text link. inline (default, always underlined) | data-variant="standalone" (bold, with arrow)
+   external links (target="_blank") get the outward arrow and a visually hidden 「（另開新視窗）」.
+   sizes: sm | md | lg (standalone)     states: hover · focus-visible · pressed · visited-free · disabled (aria-disabled) */
+
+@layer dt.components {
+  .dt-link {
+    position: relative;              /* keeps the visually hidden text inside the link (and inside any scroll box) */
+    color: var(--dt-accent-ink);
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--dt-link-underline);
+    text-underline-offset: var(--dt-link-offset);
+    border-radius: var(--dt-corner);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  @media (hover: hover) {
+    .dt-link:hover { text-decoration-thickness: var(--dt-link-underline-hover); }
+  }
+  .dt-link[data-force~="hover"] { text-decoration-thickness: var(--dt-link-underline-hover); }
+  .dt-link:is(:active, [data-force~="pressed"]) { background: var(--dt-accent-soft); text-decoration-thickness: var(--dt-link-underline-hover); }
+  .dt-link:is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+    text-decoration-thickness: var(--dt-link-underline-hover);
+  }
+
+  .dt-link svg {
+    display: inline-block;
+    inline-size: var(--dt-link-icon);
+    block-size: var(--dt-link-icon);
+    margin-inline-start: var(--dt-link-icon-gap);
+    vertical-align: var(--dt-link-icon-drop);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  @media (hover: hover) {
+    .dt-link:hover svg { transform: translateX(var(--dt-shift-sm)); }
+    .dt-link[target="_blank"]:hover svg { transform: translate(var(--dt-shift-sm), calc(var(--dt-shift-sm) * -1)); }
+  }
+  .dt-link:is([data-force~="hover"], :focus-visible) svg { transform: translateX(var(--dt-shift-sm)); }
+  .dt-link[target="_blank"]:is([data-force~="hover"], :focus-visible) svg { transform: translate(var(--dt-shift-sm), calc(var(--dt-shift-sm) * -1)); }
+  .dt-link:dir(rtl) svg { scale: -1 1; }
+
+  /* standalone: on its own line (navigation, "see all") — a 44px tall target */
+  .dt-link[data-variant="standalone"] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dt-target);
+    font-size: var(--dt-text-md);
+    font-weight: var(--dt-weight-bold);
+    text-decoration-line: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  @media (hover: hover) {
+    .dt-link[data-variant="standalone"]:hover { text-decoration-line: underline; }
+  }
+  .dt-link[data-variant="standalone"]:is([data-force~="hover"], :focus-visible, :active) { text-decoration-line: underline; }
+  .dt-link[data-variant="standalone"][data-size="sm"] { font-size: var(--dt-text-sm); }
+  .dt-link[data-variant="standalone"][data-size="lg"] { font-size: var(--dt-text-lg); }
+
+  .dt-link-sr {
+    position: absolute;
+    inline-size: var(--dt-line-1);
+    block-size: var(--dt-line-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .dt-link[aria-disabled="true"] { color: var(--dt-ink-3); text-decoration-line: none; cursor: not-allowed; pointer-events: none; }
+}

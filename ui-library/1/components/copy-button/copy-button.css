@@ -1,0 +1,41 @@
+/* dt-copy-button — put on a .dt-button (with text) or a .dt-icon-button (icon only).
+   idle → copied (✓ + 「已複製」) or error (! + 「無法複製」), then back to idle.
+   Icons and labels are stacked in one grid cell and cross-fade, so the button never changes width. */
+
+@layer dt.components {
+  :where(.dt-copy-button *) { box-sizing: border-box; }
+
+  .dt-copy-icons,
+  .dt-copy-labels { display: inline-grid; place-items: center; }
+  .dt-copy-icons > *,
+  .dt-copy-labels > * { grid-area: 1 / 1; }
+  .dt-copy-labels > * { justify-self: start; white-space: nowrap; }
+
+  .dt-copy-icons > svg,
+  .dt-copy-labels > span {
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  /* hidden layers */
+  .dt-copy-done, .dt-copy-error { opacity: 0; transform: scale(var(--dt-pop-scale)); }
+  .dt-copy-labels > :not(.dt-copy-label-idle) { opacity: 0; transform: translateY(var(--dt-shift-sm)); }
+
+  /* copied */
+  .dt-copy-button[data-copy-state="copied"] .dt-copy-idle,
+  .dt-copy-button[data-copy-state="error"] .dt-copy-idle { opacity: 0; transform: scale(var(--dt-enter-scale)); }
+  .dt-copy-button[data-copy-state="copied"] .dt-copy-done,
+  .dt-copy-button[data-copy-state="error"] .dt-copy-error { opacity: 1; transform: none; }
+  .dt-copy-button[data-copy-state] .dt-copy-label-idle { opacity: 0; transform: translateY(calc(var(--dt-shift-sm) * -1)); }
+  .dt-copy-button[data-copy-state="copied"] .dt-copy-label-done,
+  .dt-copy-button[data-copy-state="error"] .dt-copy-label-error { opacity: 1; transform: none; }
+
+  .dt-copy-sr {
+    position: absolute;
+    inline-size: var(--dt-line-1);
+    block-size: var(--dt-line-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

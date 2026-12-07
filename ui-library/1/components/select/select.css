@@ -1,0 +1,230 @@
+/* dt-select — native <select>, enhanced into a select-only combobox + listbox popover
+   sizes: sm | md | lg     states: hover · focus-visible · pressed · open · selected option · error · disabled
+   Without JS the native select is styled and fully usable. */
+
+@layer dt.components {
+  /* geometry never depends on the host page's reset */
+  :where(.dt-select, .dt-select::before, .dt-select::after, .dt-select *, .dt-select *::before, .dt-select *::after) { box-sizing: border-box; }   /* geometry */
+
+  .dt-select {
+    --_h: var(--dt-field-height-md);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dt-space-2);
+    min-inline-size: 0;
+  }
+  .dt-select[data-size="sm"] { --_h: var(--dt-field-height-sm); }
+  .dt-select[data-size="lg"] { --_h: var(--dt-field-height-lg); }
+
+  .dt-select-label {
+    justify-self: start;
+    color: var(--dt-ink);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-select-help { margin: 0; color: var(--dt-ink-2); font-size: var(--dt-text-xs); }
+
+  .dt-select-control {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-block-size: var(--_h);
+    background: var(--dt-field-bg);
+    border-block-end: var(--dt-field-baseline) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-field-leaf);
+    color: var(--dt-ink);
+  }
+  .dt-select-control::before {                    /* hover / press layer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  .dt-select-control::after {                     /* accent baseline while open / focused */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--dt-field-baseline) * -1);
+    block-size: var(--dt-field-baseline);
+    background: var(--dt-accent-ui);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-smooth);
+  }
+  .dt-select-control:dir(rtl)::after { transform-origin: right; }
+  @media (hover: hover) {
+    .dt-select-control:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-select[data-force~="hover"] .dt-select-control::before { opacity: var(--dt-state-hover); }
+  .dt-select-control:active::before,
+  .dt-select[data-force~="pressed"] .dt-select-control::before { opacity: var(--dt-state-press); }
+  .dt-select-control:has(:focus-visible),
+  .dt-select[data-force~="focus"] .dt-select-control {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+  .dt-select-control:has(:focus-visible)::after,
+  .dt-select[data-open] .dt-select-control::after { transform: none; }
+
+  .dt-select-native,
+  .dt-select-trigger {
+    appearance: none;
+    flex: 1;
+    inline-size: 0;
+    min-inline-size: 0;
+    min-block-size: var(--_h);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--dt-field-pad) calc(var(--dt-field-pad) * 2 + var(--dt-select-chevron));
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: var(--dt-weight-regular) var(--dt-input-text) / var(--dt-leading-normal) var(--dt-font-sans);
+    text-align: start;
+    cursor: pointer;
+    outline: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-select[data-enhanced] .dt-select-native { display: none; }
+  .dt-select-trigger { display: flex; align-items: center; }
+  .dt-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  .dt-select-trigger[data-placeholder] .dt-select-value { color: var(--dt-ink-2); }
+
+  .dt-select-chevron {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--dt-field-pad);
+    margin-block: auto;
+    inline-size: var(--dt-select-chevron);
+    block-size: var(--dt-select-chevron);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-select[data-open] .dt-select-chevron { transform: rotate(180deg); }
+
+  /* error / disabled */
+  .dt-select:has([aria-invalid="true"]) .dt-select-control { border-block-end-style: dashed; }
+  .dt-select:has(.dt-select-native:disabled) .dt-select-label,
+  .dt-select:has(.dt-select-native:disabled) .dt-select-control { color: var(--dt-ink-3); }
+  .dt-select:has(.dt-select-native:disabled) .dt-select-control { border-block-end-color: var(--dt-line); }
+  .dt-select:has(.dt-select-native:disabled) :is(.dt-select-native, .dt-select-trigger) { cursor: not-allowed; }
+  .dt-select:has(.dt-select-native:disabled) .dt-select-control::before { opacity: 0; }
+
+  /* ── listbox popover (top layer, positioned by JS through --_x / --_y / --_w / --_avail) ── */
+  .dt-select-popover {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0);
+    top: var(--_y, 0);
+    margin: 0;
+    padding: var(--dt-space-1);
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: var(--_w, auto);
+    max-inline-size: calc(100vw - var(--dt-viewport-gap) * 2);
+    max-block-size: min(var(--dt-select-max-h), var(--_avail, var(--dt-select-max-h)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--dt-line-2) solid var(--dt-ink);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-md);
+    border-end-end-radius: var(--dt-leaf-md);
+    background: var(--dt-bg);
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans);
+    opacity: 0;
+    transform: translateY(calc(var(--dt-shift-sm) * -1)) scale(var(--dt-press-scale-soft));
+    transform-origin: top;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy);
+  }
+  .dt-select-popover[data-placement="top"] { transform: translateY(var(--dt-shift-sm)) scale(var(--dt-press-scale-soft)); transform-origin: bottom; }
+  .dt-select-popover[data-state="open"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dt-dur-fast), var(--dt-move-slow);
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-bouncy);
+  }
+
+  .dt-select-listbox { margin: 0; padding: 0; list-style: none; outline: 0; }
+  .dt-select-group {
+    padding: var(--dt-space-2) var(--dt-space-3) var(--dt-space-1);
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-xs) / var(--dt-leading-tight) var(--dt-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-select-option {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-space-3);
+    min-block-size: var(--dt-select-option-h);
+    padding-inline: var(--dt-space-3);
+    border-radius: var(--dt-corner);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .dt-select-option::before {                     /* selected ink dot, space always reserved */
+    content: "";
+    flex: none;
+    inline-size: var(--dt-dot-md);
+    block-size: var(--dt-dot-md);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-select-option::after {                      /* active (hover / keyboard) layer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-instant) var(--dt-ease-smooth);
+  }
+  .dt-select-option[data-active]::after { opacity: var(--dt-state-hover); }
+  .dt-select-option:active::after { opacity: var(--dt-state-press); }
+  .dt-select-option[aria-selected="true"] { font-weight: var(--dt-weight-bold); }
+  .dt-select-option[aria-selected="true"]::before { opacity: 1; transform: none; }
+  .dt-select-option-desc {
+    margin-inline-start: auto;
+    padding-inline-start: var(--dt-space-4);
+    color: var(--dt-ink-2);
+    font-size: var(--dt-text-sm);
+    font-weight: var(--dt-weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
+  .dt-select-option[aria-disabled="true"] { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-select-option[aria-disabled="true"]::after { opacity: 0; }
+}

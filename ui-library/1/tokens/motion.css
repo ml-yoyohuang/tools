@@ -1,0 +1,79 @@
+/* 墨點 Inkdot — motion tokens
+   Three springs, sampled into CSS linear() from a damped spring (mass 1):
+     x(t) = 1 − e^(−ζω₀t)·(cos ω_d t + ζω₀/ω_d · sin ω_d t),  ω₀ = √k,  ζ = c / 2√k
+   25 samples across the settle time (|1−x| < 0.2%); the curve is then stretched over the chosen duration.
+     snappy  k=700 c=46  ζ=0.87  overshoot 0.4%
+     smooth  k=280 c=34  ζ=1.02  overshoot 0
+     bouncy  k=420 c=25  ζ=0.61  overshoot 8.8%  (≤ 10%)
+   Browsers without linear() get the cubic-bezier fallback. */
+
+@layer dt.tokens {
+  :root {
+    --dt-ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --dt-ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --dt-ease-bouncy: cubic-bezier(0.34, 1.3, 0.64, 1);
+    --dt-ease-linear: linear;
+    --dt-ease-step: steps(1);          /* on / off, e.g. a text caret */
+
+    /* durations — UI feedback stays within 120–400ms */
+    --dt-dur-instant: 120ms;
+    --dt-dur-fast: 160ms;
+    --dt-dur-base: 240ms;
+    --dt-dur-slow: 320ms;
+    --dt-dur-slower: 400ms;
+
+    /* transform (movement) durations — collapse under reduced motion */
+    --dt-move-fast: var(--dt-dur-fast);
+    --dt-move-base: var(--dt-dur-base);
+    --dt-move-slow: var(--dt-dur-slow);
+    --dt-move-slower: var(--dt-dur-slower);
+
+    /* movement amounts — zeroed under reduced motion */
+    --dt-press-scale: 0.94;
+    --dt-press-scale-soft: 0.98;
+    --dt-enter-scale: 0.92;
+    --dt-pop-scale: 0;
+    --dt-shift-sm: 4px;
+    --dt-shift-md: 12px;
+    --dt-shift-lg: 24px;
+    --dt-shake: 6px;
+    --dt-sheet-shift: 100%;
+
+    /* loops & delays */
+    --dt-loop: 1200ms;
+    --dt-loop-slow: 1600ms;
+    --dt-delay-stagger: 60ms;
+    --dt-delay-tooltip: 400ms;
+    --dt-delay-tooltip-hide: 120ms;
+    --dt-delay-longpress: 500ms;
+    --dt-hold-success: 1600ms;
+    --dt-snackbar-duration: 5000ms;
+  }
+
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --dt-ease-snappy: linear(0, 0.0449, 0.1485, 0.2767, 0.4082, 0.5309, 0.6385, 0.7288, 0.8019, 0.8594, 0.9033, 0.936, 0.9597, 0.9763, 0.9877, 0.9951, 0.9996, 1.0022, 1.0035, 1.004, 1.0039, 1.0035, 1.003, 1.0025, 1);
+      --dt-ease-smooth: linear(0, 0.0492, 0.1573, 0.2849, 0.4111, 0.5253, 0.6236, 0.7054, 0.7718, 0.8247, 0.8663, 0.8987, 0.9236, 0.9426, 0.9571, 0.9681, 0.9763, 0.9824, 0.987, 0.9904, 0.993, 0.9948, 0.9962, 0.9972, 1);
+      --dt-ease-bouncy: linear(0, 0.0706, 0.2346, 0.4339, 0.6285, 0.795, 0.9227, 1.0103, 1.062, 1.0853, 1.0883, 1.0786, 1.0625, 1.0446, 1.0279, 1.0141, 1.0039, 0.9973, 0.9935, 0.9921, 0.9923, 0.9934, 0.995, 0.9965, 1);
+    }
+  }
+
+  /* Reduced motion: no movement, fades only. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dt-move-fast: 1ms;
+      --dt-move-base: 1ms;
+      --dt-move-slow: 1ms;
+      --dt-move-slower: 1ms;
+      --dt-press-scale: 1;
+      --dt-press-scale-soft: 1;
+      --dt-enter-scale: 1;
+      --dt-pop-scale: 1;
+      --dt-shift-sm: 0px;
+      --dt-shift-md: 0px;
+      --dt-shift-lg: 0px;
+      --dt-shake: 0px;
+      --dt-sheet-shift: 0%;
+    }
+  }
+}

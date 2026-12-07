@@ -1,0 +1,160 @@
+/* dt-segmented — segmented control: one choice from 2–6 equal segments, built on native radios
+   (arrow keys, form value and screen-reader semantics are native). No JS: the sliding thumb is placed with :has().
+   sizes: sm | md | lg     states: hover · focus-visible · pressed · selected · disabled */
+
+@layer dt.components {
+  :where(.dt-segmented, .dt-segmented::before, .dt-segmented *, .dt-segmented *::before) { box-sizing: border-box; }
+
+  .dt-segmented {
+    --_h: var(--dt-segmented-h-md);
+    --_n: 2;
+    --_i: 0;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--dt-segmented-pad);
+    border: 0;
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-segmented-leaf);
+    background: var(--dt-surface-2);
+  }
+  .dt-segmented[data-size="sm"] { --_h: var(--dt-segmented-h-sm); }
+  .dt-segmented[data-size="lg"] { --_h: var(--dt-segmented-h-lg); }
+
+  /* segment count & selected index, so the thumb width is fixed and only translateX animates */
+  .dt-segmented:has(> :nth-child(3):last-child) { --_n: 3; }
+  .dt-segmented:has(> :nth-child(4):last-child) { --_n: 4; }
+  .dt-segmented:has(> :nth-child(5):last-child) { --_n: 5; }
+  .dt-segmented:has(> :nth-child(6):last-child) { --_n: 6; }
+  .dt-segmented:has(> :nth-child(2) .dt-segment-input:checked) { --_i: 1; }
+  .dt-segmented:has(> :nth-child(3) .dt-segment-input:checked) { --_i: 2; }
+  .dt-segmented:has(> :nth-child(4) .dt-segment-input:checked) { --_i: 3; }
+  .dt-segmented:has(> :nth-child(5) .dt-segment-input:checked) { --_i: 4; }
+  .dt-segmented:has(> :nth-child(6) .dt-segment-input:checked) { --_i: 5; }
+
+  /* the thumb: a page-coloured leaf that slides to the selected segment */
+  .dt-segmented::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: var(--dt-segmented-pad);
+    inset-inline-start: var(--dt-segmented-pad);
+    inline-size: calc((100% - var(--dt-segmented-pad) * 2) / var(--_n));
+    border-radius: var(--dt-corner);
+    border-start-start-radius: calc(var(--dt-segmented-leaf) - var(--dt-segmented-pad));
+    border-end-end-radius: calc(var(--dt-segmented-leaf) - var(--dt-segmented-pad));
+    background: var(--dt-bg);
+    opacity: 0;
+    transform: translateX(calc(var(--_i) * 100%));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slower) var(--dt-ease-bouncy);
+  }
+  .dt-segmented:dir(rtl)::before { transform: translateX(calc(var(--_i) * -100%)); }
+  .dt-segmented:has(.dt-segment-input:checked)::before { opacity: 1; }
+
+  .dt-segment {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--dt-target);
+    min-block-size: calc(var(--_h) - var(--dt-segmented-pad) * 2 - var(--dt-line-3));
+    padding-inline: var(--dt-space-3);
+    color: var(--dt-ink-2);
+    font: var(--dt-weight-bold) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dt-segmented[data-size="lg"] .dt-segment { font-size: var(--dt-text-md); }
+  .dt-segment-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .dt-segment-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dt-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  /* ink dot before the selected label — in flow, 8px from the text; the slot is reserved on every segment so labels never shift */
+  .dt-segment-label::before {
+    content: "";
+    flex: none;
+    inline-size: var(--dt-dot-sm);
+    block-size: var(--dt-dot-sm);
+    border-radius: var(--dt-round);
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  .dt-segment:has(.dt-segment-input:checked) .dt-segment-label::before { opacity: 1; transform: none; transition-delay: var(--dt-delay-stagger); }
+  .dt-segment:has(.dt-segment-input:disabled:checked) .dt-segment-label::before { background: var(--dt-ink-3); }
+  .dt-segment-label svg {
+    flex: none;
+    inline-size: var(--dt-icon-sm);
+    block-size: var(--dt-icon-sm);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* hover / press layer per segment */
+  .dt-segment::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--dt-corner);
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-segment:hover { color: var(--dt-ink); }
+    .dt-segment:not(:has(:checked)):hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-segment[data-force~="hover"] { color: var(--dt-ink); }
+  .dt-segment[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  .dt-segment:is(:active, [data-force~="pressed"]):not(:has(:checked))::before { opacity: var(--dt-state-press); }
+  .dt-segment:is(:active, [data-force~="pressed"]) .dt-segment-label {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-segment:has(.dt-segment-input:focus-visible),
+  .dt-segment[data-force~="focus"] {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: calc(var(--dt-focus-width) * -1);
+    border-radius: var(--dt-corner);
+  }
+  .dt-segment:has(.dt-segment-input:checked) { color: var(--dt-ink); }
+
+  .dt-segment:has(.dt-segment-input:disabled) { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-segment:has(.dt-segment-input:disabled)::before { opacity: 0; }
+}

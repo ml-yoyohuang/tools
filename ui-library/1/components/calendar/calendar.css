@@ -1,0 +1,111 @@
+/* dt-calendar — month grid (APG date-picker grid). single (default) | data-mode="range"
+   Today: a thin ring. Selected: a leaf-shaped accent fill. Range: soft band between the two ends.
+   Day cells are 44px tall and share the row width up to 44px (narrower than 308px they get slimmer, never shorter);
+   month changes slide in from the direction of travel. */
+
+@layer dt.components {
+  :where(.dt-calendar, .dt-calendar *, .dt-calendar *::before) { box-sizing: border-box; }
+
+  .dt-calendar {
+    display: grid;
+    gap: var(--dt-space-2);
+    inline-size: 100%;
+    max-inline-size: calc(var(--dt-calendar-cell) * 7 + var(--dt-calendar-gap) * 6);
+    min-inline-size: 0;
+    color: var(--dt-ink);
+    font: var(--dt-weight-regular) var(--dt-text-sm) / var(--dt-leading-tight) var(--dt-font-sans);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .dt-calendar-head { display: flex; align-items: center; justify-content: space-between; gap: var(--dt-space-2); }
+  .dt-calendar-title { margin: 0; font: var(--dt-weight-heavy) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans); }
+  .dt-calendar-nav { display: flex; gap: var(--dt-space-1); }
+
+  .dt-calendar-grid { inline-size: 100%; border-collapse: separate; border-spacing: 0 var(--dt-calendar-gap); table-layout: fixed; }
+  .dt-calendar-grid th {
+    padding-block: var(--dt-space-1);
+    color: var(--dt-ink-2);
+    font-size: var(--dt-text-xs);
+    font-weight: var(--dt-weight-bold);
+    text-align: center;
+  }
+  .dt-calendar-grid td { position: relative; padding: 0; text-align: center; }
+  .dt-calendar-grid tbody[data-enter] { animation: dt-calendar-in var(--dt-move-slow) var(--dt-ease-smooth); }
+  .dt-calendar-grid tbody[data-enter="back"] { --_from: calc(var(--dt-shift-md) * -1); }
+  @keyframes dt-calendar-in { from { opacity: 0; transform: translateX(var(--_from, var(--dt-shift-md))); } }
+
+  /* range band behind the days */
+  .dt-calendar-grid td:is([data-in-range], [data-range-start], [data-range-end])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    background: var(--dt-accent-soft);
+  }
+  .dt-calendar-grid td[data-range-start]::before { inset-inline-start: 50%; }
+  .dt-calendar-grid td[data-range-end]::before { inset-inline-end: 50%; }
+  .dt-calendar-grid td[data-range-start][data-range-end]::before { display: none; }
+  .dt-calendar-grid td[data-preview]::before { content: ""; position: absolute; inset: 0; background: var(--dt-surface-2); }
+
+  .dt-calendar-day {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--dt-calendar-cell);
+    block-size: var(--dt-calendar-cell);      /* always 44px tall; width shares the row (7 × 44 needs 308px) */
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-leaf-sm);
+    border-end-end-radius: var(--dt-leaf-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-calendar-day::before {                       /* hover / press layer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-ink);
+    opacity: 0;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  .dt-calendar-day::after {                        /* selected fill: grows from the centre */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-accent-ui);
+    opacity: 0;
+    transform: scale(var(--dt-pop-scale));
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+  @media (hover: hover) { .dt-calendar-day:hover::before { opacity: var(--dt-state-hover); } }
+  .dt-calendar-day[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  .dt-calendar-day:active::before { opacity: var(--dt-state-press); }
+  .dt-calendar-day:active { transform: scale(var(--dt-press-scale)); transition-duration: var(--dt-move-fast); }
+  .dt-calendar-day:is(:focus-visible, [data-force~="focus"]) { outline: var(--dt-focus-width) solid var(--dt-focus); outline-offset: calc(var(--dt-focus-width) * -1); }
+
+  .dt-calendar-day[aria-current="date"] { font-weight: var(--dt-weight-heavy); box-shadow: inset 0 0 0 var(--dt-calendar-ring) var(--dt-line-strong); }
+  td[aria-selected="true"] > .dt-calendar-day { color: var(--dt-on-accent); font-weight: var(--dt-weight-bold); box-shadow: none; }
+  td[aria-selected="true"] > .dt-calendar-day::after { opacity: 1; transform: none; }
+  td[aria-selected="true"] > .dt-calendar-day::before { background: var(--dt-accent-layer); }
+
+  .dt-calendar-day:is(:disabled, [aria-disabled="true"]) { color: var(--dt-ink-3); text-decoration: line-through; cursor: not-allowed; }
+  .dt-calendar-day:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
+
+  .dt-calendar-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--dt-space-2); }
+}

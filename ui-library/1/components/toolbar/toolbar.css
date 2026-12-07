@@ -1,0 +1,60 @@
+/* dt-toolbar — role="toolbar": one Tab stop, arrow keys move between controls (roving tabindex, see toolbar.js)
+   groups (.dt-toolbar-group) are separated by .dt-toolbar-divider
+   Narrow containers: the toolbar scrolls inside itself; faded edges show there is more. */
+
+@layer dt.components {
+  :where(.dt-toolbar, .dt-toolbar > *, .dt-toolbar-group > *) { box-sizing: border-box; }
+
+  .dt-toolbar {
+    --_ring: calc(var(--dt-focus-width) + var(--dt-focus-offset));
+    --_fade-start: 0px;
+    --_fade-end: 0px;
+    display: flex;
+    align-items: center;
+    gap: var(--dt-toolbar-gap);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: var(--dt-toolbar-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-block-end: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: var(--dt-corner) var(--dt-corner) 0 0;
+    border-start-start-radius: var(--dt-leaf-md);
+    background: var(--dt-surface-2);
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--dt-black) var(--_fade-start), var(--dt-black) calc(100% - var(--_fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--dt-black) var(--_fade-start), var(--dt-black) calc(100% - var(--_fade-end)), transparent);
+  }
+  .dt-toolbar::-webkit-scrollbar { display: none; }
+  .dt-toolbar[data-overflow~="start"] { --_fade-start: var(--dt-toolbar-fade); }
+  .dt-toolbar[data-overflow~="end"] { --_fade-end: var(--dt-toolbar-fade); }
+
+  .dt-toolbar-group { display: flex; flex: none; align-items: center; gap: var(--dt-toolbar-gap); }
+  .dt-toolbar > :not(.dt-toolbar-divider, .dt-toolbar-spacer),
+  .dt-toolbar-group > * { flex: none; }
+  .dt-toolbar-divider {
+    flex: none;
+    inline-size: var(--dt-line-1);
+    block-size: var(--dt-toolbar-divider-h);
+    margin-inline: var(--dt-space-1);
+    background: var(--dt-line-strong);
+  }
+  .dt-toolbar-spacer { flex: 1; }
+
+  /* focus rings inside the scroll box are drawn inset so they are never clipped */
+  .dt-toolbar :is(.dt-icon-button, .dt-toggle-button, .dt-button):focus-visible { outline-offset: var(--dt-focus-inset); }
+
+  .dt-toolbar[aria-orientation="vertical"] {
+    flex-direction: column;
+    inline-size: max-content;
+    overflow: visible;
+    border-block-end: 0;
+    border-inline-start: var(--dt-line-3) solid var(--dt-ink);
+    border-radius: 0 var(--dt-corner) var(--dt-corner) 0;
+    border-end-end-radius: var(--dt-leaf-md);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .dt-toolbar[aria-orientation="vertical"] .dt-toolbar-group { flex-direction: column; }
+  .dt-toolbar[aria-orientation="vertical"] .dt-toolbar-divider { inline-size: var(--dt-toolbar-divider-h); block-size: var(--dt-line-1); margin: var(--dt-space-1) 0; }
+}

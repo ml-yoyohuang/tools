@@ -1,0 +1,16 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const read=name=>readFile(new URL(name,import.meta.url),'utf8');
+const baseline=await read('before.html');
+const beforeCSS=baseline.match(/<style>([\s\S]*?)<\/style>/)[1].split('html{scroll-behavior:')[0];
+const afterCSS=(await Promise.all(['../tokens.css','../components.css'].map(read))).join('\n');
+const check='<svg class="sp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+const button=(label,attrs='',content='')=>`<button type="button" class="sp-button" data-variant="primary" ${attrs}><span class="sp-button-face">${content}${label}</span></button>`;
+const loading='<span class="sp-loading-bars" aria-hidden="true"><i></i><i></i><i></i></span>';
+const html=css=>`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interspace — 同條件狀態比較</title><style>${css}\nbody{margin:0;padding:32px}main{max-width:1160px;margin:auto}.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}h1{font-size:20px;margin:0 0 28px}h2{font:500 14px var(--sp-font);margin:0 0 14px}section{min-height:100px}input{width:100%}p{font-size:13px;color:var(--sp-muted)}.sp-loading-bars i{animation:none;clip-path:none}.sp-field{max-width:320px}@media(max-width:600px){body{padding:20px}.state-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.state-grid .field-state{grid-column:1/-1}}</style><body class="sp-system"><main><h1>相同內容、相同尺寸的狀態</h1><div class="state-grid">
+<section><h2>Default</h2>${button('儲存變更')}</section><section><h2>Hover</h2>${button('儲存變更','data-force="hover"')}</section><section><h2>Pressed</h2>${button('儲存變更','data-force="pressed"')}</section>
+<section><h2>Loading</h2>${button('儲存中','aria-busy="true"',loading)}</section><section><h2>Success</h2>${button('已儲存','data-state="success"',check)}</section><section><h2>Selected / Partial</h2><label class="sp-choice" data-kind="checkbox"><input type="checkbox" checked><span class="sp-choice-mark"></span><span>自然採光</span></label><label class="sp-choice" data-kind="checkbox"><input type="checkbox" id="partial"><span class="sp-choice-mark"></span><span>部分選取</span></label></section>
+<section class="field-state"><h2>Default field</h2><div class="sp-field"><label class="sp-field-label" for="normal">空間名稱</label><input id="normal" value="午後工作室"></div></section><section class="field-state"><h2>Keyboard focus</h2><div class="sp-field" data-force="focus"><label class="sp-field-label" for="focus">空間名稱</label><input id="focus" value="午後工作室"></div></section><section class="field-state"><h2>Error + focus</h2><div class="sp-field" data-force="focus"><label class="sp-field-label" for="error">電子郵件</label><input id="error" value="hello@" aria-invalid="true"><span class="sp-field-help" data-error>請輸入完整的電子郵件地址</span></div></section>
+</div></main><script>document.querySelector('#partial').indeterminate=true;</script></body></html>`;
+await writeFile(new URL('states-before.html',import.meta.url),html(beforeCSS));
+await writeFile(new URL('states-after.html',import.meta.url),html(afterCSS));
+process.stdout.write('Generated equal-content state sheets for A and B.\n');

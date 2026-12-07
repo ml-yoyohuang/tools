@@ -1,0 +1,102 @@
+/* dt-icon-button — square, icon only (aria-label required)
+   variants: ghost (default) | filled | tonal | outline     sizes: sm | md | lg
+   states: hover · focus-visible · pressed · disabled · loading (icon spins) */
+
+@layer dt.components {
+  :where(.dt-icon-button, .dt-icon-button::before, .dt-icon-button::after, .dt-icon-button *) { box-sizing: border-box; }
+
+  .dt-icon-button {
+    --_size: var(--dt-icon-button-md);
+    --_icon: var(--dt-icon-md);
+    --_bg: transparent;
+    --_fg: var(--dt-ink);
+    --_line: transparent;
+    --_layer: var(--_fg);
+
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    margin: 0;
+    padding: 0;
+    border: var(--dt-button-border) solid var(--_line);
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-icon-button-leaf);
+    border-end-end-radius: var(--dt-icon-button-leaf);
+    background: var(--_bg);
+    color: var(--_fg);
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dt-move-base) var(--dt-ease-bouncy);
+  }
+  .dt-icon-button[data-variant="filled"] { --_bg: var(--dt-accent-ui); --_fg: var(--dt-on-accent); --_line: var(--dt-accent-ui); --_layer: var(--dt-accent-layer); }
+  .dt-icon-button[data-variant="tonal"] { --_bg: var(--dt-accent-soft); --_line: var(--dt-accent-soft); }
+  .dt-icon-button[data-variant="outline"] { --_line: var(--dt-ink); }
+
+  .dt-icon-button[data-size="sm"] { --_size: var(--dt-icon-button-sm); --_icon: var(--dt-icon-sm); }
+  .dt-icon-button[data-size="sm"]::after {       /* invisible hit area up to 44px */
+    content: "";
+    position: absolute;
+    inset: calc((var(--dt-target) - var(--_size)) / -2);
+  }
+  .dt-icon-button[data-size="lg"] { --_size: var(--dt-icon-button-lg); --_icon: var(--dt-icon-lg); }
+
+  .dt-icon-button svg {
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+
+  .dt-icon-button::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--dt-button-border) * -1);
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--_layer);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-icon-button:hover::before { opacity: var(--dt-state-hover); }
+  }
+  .dt-icon-button[data-force~="hover"]::before { opacity: var(--dt-state-hover); }
+  .dt-icon-button:is(:active, [data-force~="pressed"])::before { opacity: var(--dt-state-press); }
+  .dt-icon-button:is(:active, [data-force~="pressed"]):not(:disabled, [aria-disabled="true"]) {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-move-fast);
+    transition-timing-function: var(--dt-ease-snappy);
+  }
+  .dt-icon-button:is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  .dt-icon-button:is(:disabled, [aria-disabled="true"]) { --_fg: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-icon-button:is(:disabled, [aria-disabled="true"]):is([data-variant="filled"], [data-variant="tonal"]) { --_bg: var(--dt-surface-2); --_line: var(--dt-surface-2); }
+  .dt-icon-button:is(:disabled, [aria-disabled="true"])[data-variant="outline"] { --_line: var(--dt-line); }
+  .dt-icon-button:is(:disabled, [aria-disabled="true"])::before { opacity: 0; }
+
+  /* loading: the icon turns (set aria-busy="true" or data-state="loading") */
+  .dt-icon-button:is([aria-busy="true"], [data-state="loading"]) { cursor: progress; }
+  .dt-icon-button:is([aria-busy="true"], [data-state="loading"]) svg { animation: dt-icon-button-spin var(--dt-loop) linear infinite; }
+  @keyframes dt-icon-button-spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) {
+    .dt-icon-button:is([aria-busy="true"], [data-state="loading"]) svg { animation-name: dt-icon-button-pulse; animation-timing-function: var(--dt-ease-smooth); }
+  }
+  @keyframes dt-icon-button-pulse { 50% { opacity: 0.35; } }
+}

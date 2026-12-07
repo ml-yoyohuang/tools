@@ -1,0 +1,7 @@
+/* dt-date-range — start and end inputs share one .dt-field control; the popover (presets + range calendar)
+   uses .dt-picker from date-picker.css. Depends on: text-field, icon-button, chip, calendar, date-picker. */
+
+@layer dt.components {
+  .dt-date-range .dt-field-input { min-inline-size: 0; text-align: center; }
+  .dt-date-range-sep { flex: none; color: var(--dt-ink-2); user-select: none; -webkit-user-select: none; }
+}

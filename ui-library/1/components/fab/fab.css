@@ -1,0 +1,137 @@
+/* dt-fab — floating action button; data-extended adds a label (延伸 FAB)
+   sizes: sm | md | lg     placement: data-position="end" (fixed to the viewport, or absolute with data-contained)
+   states: hover · focus-visible · pressed · disabled · hidden (pops out) · collapsed (extended → icon only)
+   The fill lives on ::before so the extended FAB can shrink with transform only (FLIP, see fab.js). */
+
+@layer dt.components {
+  :where(.dt-fab, .dt-fab::before, .dt-fab::after, .dt-fab *) { box-sizing: border-box; }
+
+  .dt-fab {
+    --_size: var(--dt-fab-md);
+    --_icon: var(--dt-icon-lg);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--dt-space-3);
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dt-corner);
+    border-start-start-radius: var(--dt-fab-leaf);
+    border-end-end-radius: var(--dt-fab-leaf);
+    background: transparent;
+    color: var(--dt-on-accent);
+    font: var(--dt-weight-bold) var(--dt-text-md) / var(--dt-leading-tight) var(--dt-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      opacity var(--dt-dur-base) var(--dt-ease-smooth),
+      transform var(--dt-move-slower) var(--dt-ease-bouncy),
+      visibility 0s linear 0s;
+  }
+  .dt-fab[data-size="sm"] { --_size: var(--dt-fab-sm); --_icon: var(--dt-icon-md); font-size: var(--dt-text-sm); }
+  .dt-fab[data-size="lg"] { --_size: var(--dt-fab-lg); --_icon: var(--dt-fab-icon-lg); font-size: var(--dt-text-lg); }
+
+  /* the fill */
+  .dt-fab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background: var(--dt-accent-ui);
+    transform-origin: left center;
+  }
+  .dt-fab:dir(rtl)::before { transform-origin: right center; }
+  /* state layer */
+  .dt-fab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--dt-accent-layer);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dt-dur-fast) var(--dt-ease-smooth);
+  }
+  @media (hover: hover) {
+    .dt-fab:hover::after { opacity: var(--dt-state-hover); }
+  }
+  .dt-fab[data-force~="hover"]::after { opacity: var(--dt-state-hover); }
+  .dt-fab:is(:active, [data-force~="pressed"])::after { opacity: var(--dt-state-press); }
+  .dt-fab:is(:active, [data-force~="pressed"]):not(:disabled, [aria-disabled="true"]) {
+    transform: scale(var(--dt-press-scale));
+    transition-duration: var(--dt-dur-base), var(--dt-move-fast), 0s;
+    transition-timing-function: var(--dt-ease-smooth), var(--dt-ease-snappy), linear;
+  }
+  .dt-fab:is(:focus-visible, [data-force~="focus"]) {
+    outline: var(--dt-focus-width) solid var(--dt-focus);
+    outline-offset: var(--dt-focus-offset);
+  }
+
+  .dt-fab svg {
+    flex: none;
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--dt-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: transform var(--dt-move-slow) var(--dt-ease-bouncy);
+  }
+
+  /* extended: icon + label */
+  .dt-fab[data-extended] {
+    inline-size: auto;
+    min-inline-size: var(--_size);
+    padding-inline: calc((var(--_size) - var(--_icon)) / 2) var(--dt-space-6);
+  }
+  .dt-fab-label { transition: opacity var(--dt-dur-base) var(--dt-ease-smooth); }
+  .dt-fab[data-extended][data-collapsed] { padding-inline-end: calc((var(--_size) - var(--_icon)) / 2); gap: 0; }
+  .dt-fab[data-collapsed] .dt-fab-label {
+    position: absolute;
+    inline-size: var(--dt-line-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+  }
+
+  /* hidden: pops out, keeps its place in the tab order out (visibility) */
+  .dt-fab[data-hidden] {
+    opacity: 0;
+    transform: scale(var(--dt-enter-scale));
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--dt-dur-fast) var(--dt-ease-smooth),
+      transform var(--dt-move-base) var(--dt-ease-snappy),
+      visibility 0s linear var(--dt-dur-fast);
+  }
+
+  /* placement */
+  .dt-fab[data-position="end"],
+  .dt-fab-menu[data-position="end"] {
+    position: fixed;
+    z-index: 2;
+    inset-inline-end: max(var(--dt-fab-offset), env(safe-area-inset-right));
+    inset-block-end: max(var(--dt-fab-offset), env(safe-area-inset-bottom));
+  }
+  .dt-fab[data-position][data-contained],
+  .dt-fab-menu[data-position][data-contained] { position: absolute; inset-inline-end: var(--dt-fab-offset); inset-block-end: var(--dt-fab-offset); }
+
+  .dt-fab:is(:disabled, [aria-disabled="true"]) { color: var(--dt-ink-3); cursor: not-allowed; }
+  .dt-fab:is(:disabled, [aria-disabled="true"])::before { background: var(--dt-surface-3); }
+  .dt-fab:is(:disabled, [aria-disabled="true"])::after { opacity: 0; }
+}

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>墨點 Inkdot｜元件展示牆</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/motion.css">
+<link rel="stylesheet" href="../components/button/button.css">
+<link rel="stylesheet" href="../components/icon-button/icon-button.css">
+<link rel="stylesheet" href="../components/toggle-button/toggle-button.css">
+<link rel="stylesheet" href="../components/button-group/button-group.css">
+<link rel="stylesheet" href="../components/split-button/split-button.css">
+<link rel="stylesheet" href="../components/segmented/segmented.css">
+<link rel="stylesheet" href="../components/fab/fab.css">
+<link rel="stylesheet" href="../components/fab-menu/fab-menu.css">
+<link rel="stylesheet" href="../components/copy-button/copy-button.css">
+<link rel="stylesheet" href="../components/link/link.css">
+<link rel="stylesheet" href="../components/toolbar/toolbar.css">
+<link rel="stylesheet" href="../components/text-field/text-field.css">
+<link rel="stylesheet" href="../components/textarea/textarea.css">
+<link rel="stylesheet" href="../components/password/password.css">
+<link rel="stylesheet" href="../components/number/number.css">
+<link rel="stylesheet" href="../components/search/search.css">
+<link rel="stylesheet" href="../components/combobox/combobox.css">
+<link rel="stylesheet" href="../components/tag-input/tag-input.css">
+<link rel="stylesheet" href="../components/chip/chip.css">
+<link rel="stylesheet" href="../components/slider/slider.css">
+<link rel="stylesheet" href="../components/range-slider/range-slider.css">
+<link rel="stylesheet" href="../components/rating/rating.css">
+<link rel="stylesheet" href="../components/otp/otp.css">
+<link rel="stylesheet" href="../components/calendar/calendar.css">
+<link rel="stylesheet" href="../components/date-picker/date-picker.css">
+<link rel="stylesheet" href="../components/date-range/date-range.css">
+<link rel="stylesheet" href="../components/time-picker/time-picker.css">
+<link rel="stylesheet" href="../components/color-picker/color-picker.css">
+<link rel="stylesheet" href="../components/upload/upload.css">
+<link rel="stylesheet" href="../components/form/form.css">
+<link rel="stylesheet" href="../components/checkbox/checkbox.css">
+<link rel="stylesheet" href="../components/radio/radio.css">
+<link rel="stylesheet" href="../components/switch/switch.css">
+<link rel="stylesheet" href="../components/select/select.css">
+<link rel="stylesheet" href="../components/tabs/tabs.css">
+<link rel="stylesheet" href="../components/card/card.css">
+<link rel="stylesheet" href="../components/dialog/dialog.css">
+<link rel="stylesheet" href="../components/tooltip/tooltip.css">
+<link rel="stylesheet" href="../components/snackbar/snackbar.css">
+<link rel="stylesheet" href="../components/progress/progress.css">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+
+<header class="sc-bar">
+  <div class="sc-bar-inner">
+    <h1 class="sc-brand">墨點 Inkdot</h1>
+
+    <nav class="sc-filter dt-tabs" data-size="sm" aria-label="元件類別">
+      <div class="dt-tabs-list" role="tablist" aria-label="篩選元件類別">
+        <button class="dt-tab" role="tab" type="button" aria-selected="true" aria-controls="wall-panel" data-filter="all">全部 <span class="dt-tab-count">41</span></button>
+        <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="wall-panel" data-filter="action">動作</button>
+        <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="wall-panel" data-filter="form">表單與選取</button>
+        <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="wall-panel" data-filter="nav">導覽</button>
+        <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="wall-panel" data-filter="container">容器與浮層</button>
+        <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="wall-panel" data-filter="feedback">回饋與狀態</button>
+      </div>
+    </nav>
+
+    <div class="sc-controls">
+      <label class="dt-switch" data-size="sm">
+        <input class="dt-switch-input" type="checkbox" role="switch" id="autoplay-switch" checked>
+        <span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span>
+        <span class="dt-switch-text">自動播放</span>
+      </label>
+      <label class="dt-switch" data-size="sm">
+        <input class="dt-switch-input" type="checkbox" role="switch" id="theme-switch">
+        <span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span>
+        <span class="dt-switch-text">深色</span>
+      </label>
+      <div class="dt-select" data-size="sm">
+        <label class="dt-select-label" for="accent-select">強調色</label>
+        <div class="dt-select-control">
+          <select class="dt-select-native" id="accent-select">
+            <option value="#2B4BFF">鈷藍</option>
+            <option value="#E5391F">朱紅</option>
+            <option value="#1F8A55">森綠</option>
+            <option value="#F0A500">琥珀</option>
+            <option value="#D12A78">洋紅</option>
+          </select>
+          <svg class="dt-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="sc-main" id="wall">
+<div role="tabpanel" id="wall-panel">
+
+  <!-- ───────── 動作 ───────── -->
+  <section class="sc-section" data-category="action" aria-labelledby="h-action">
+    <h2 id="h-action">動作</h2>
+    <div class="sc-grid">
+      <article class="sc-cell" data-scene="button">
+        <header class="sc-cell-head"><h3>按鈕</h3><span>Button</span></header>
+        <div class="sc-demo">
+          <div class="sc-row">
+            <button class="dt-button" type="button" data-demo="save">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>儲存變更
+            </button>
+            <button class="dt-button" data-variant="tonal" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>預覽
+            </button>
+          </div>
+          <div class="sc-row">
+            <button class="dt-button" data-variant="outline" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5M5 19h14"/></svg>匯出 CSV
+            </button>
+            <button class="dt-button" data-variant="ghost" type="button">取消</button>
+            <button class="dt-button" data-variant="link" type="button">查看紀錄</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="icon-button">
+        <header class="sc-cell-head"><h3>圖示按鈕</h3><span>Icon button</span></header>
+        <div class="sc-demo">
+          <div class="sc-row">
+            <button class="dt-icon-button" type="button" aria-label="編輯"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
+            <button class="dt-icon-button" data-variant="tonal" type="button" aria-label="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
+            <button class="dt-icon-button" data-variant="outline" type="button" aria-label="重新整理庫存" data-demo="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.5"/><path d="M20 4v5.5h-5.5"/></svg></button>
+            <button class="dt-icon-button" data-variant="filled" type="button" aria-label="新增商品"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="dt-icon-button" type="button" aria-label="刪除（無權限）" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="toggle-button">
+        <header class="sc-cell-head"><h3>切換按鈕</h3><span>Toggle button</span></header>
+        <div class="sc-demo">
+          <div class="sc-row">
+            <button class="dt-toggle-button" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>釘選</button>
+            <button class="dt-toggle-button" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>靜音</button>
+            <button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="button-group">
+        <header class="sc-cell-head"><h3>按鈕群組</h3><span>Button group</span></header>
+        <div class="sc-demo">
+          <div class="sc-row">
+            <div class="dt-button-group" data-attached role="group" aria-label="切換訂單">
+              <button class="dt-button" data-variant="outline" data-size="sm" type="button" data-demo="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一筆</button>
+              <button class="dt-button" data-variant="outline" data-size="sm" type="button" data-demo="next">下一筆<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <p class="sc-status" aria-live="polite">第 <b data-demo="index">3</b> / 12 筆</p>
+          </div>
+          <div class="dt-button-group" role="group" aria-label="訂單動作">
+            <button class="dt-button" data-variant="tonal" data-size="sm" type="button">匯出</button>
+            <button class="dt-button" data-variant="tonal" data-size="sm" type="button">列印</button>
+            <button class="dt-button" data-variant="ghost" data-size="sm" type="button">封存</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="split-button">
+        <header class="sc-cell-head"><h3>分割按鈕</h3><span>Split button</span></header>
+        <div class="sc-demo">
+          <div class="dt-split-button">
+            <button class="dt-button dt-split-main" type="button" data-demo="publish">發佈</button>
+            <button class="dt-button dt-split-toggle" type="button" aria-label="更多發佈方式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="dt-split-menu" aria-label="發佈方式">
+              <button class="dt-split-item" type="button" data-value="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>排程發佈<span class="dt-split-item-hint">明天 09:00</span></button>
+              <button class="dt-split-item" type="button" data-value="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>存成草稿</button>
+              <hr class="dt-split-sep">
+              <button class="dt-split-item" type="button" data-value="notify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>發佈並通知訂閱者</button>
+            </div>
+          </div>
+          <p class="sc-status" aria-live="polite" data-demo="publish-status">春季選物頁・尚未發佈</p>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="segmented">
+        <header class="sc-cell-head"><h3>分段控制</h3><span>Segmented control</span></header>
+        <div class="sc-demo">
+          <div class="dt-segmented" role="radiogroup" aria-label="營收期間">
+            <label class="dt-segment"><input class="dt-segment-input" type="radio" name="sc-period" value="day"><span class="dt-segment-label">日</span></label>
+            <label class="dt-segment"><input class="dt-segment-input" type="radio" name="sc-period" value="week" checked><span class="dt-segment-label">週</span></label>
+            <label class="dt-segment"><input class="dt-segment-input" type="radio" name="sc-period" value="month"><span class="dt-segment-label">月</span></label>
+            <label class="dt-segment"><input class="dt-segment-input" type="radio" name="sc-period" value="year"><span class="dt-segment-label">年</span></label>
+          </div>
+          <p class="sc-figure" aria-live="polite"><span data-demo="period-label">本週營收</span><b data-demo="period-value">NT$ 48,260</b></p>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="fab">
+        <header class="sc-cell-head"><h3>FAB</h3><span>Floating action button</span></header>
+        <div class="sc-demo">
+          <div class="sc-window sc-window-short">
+            <div class="sc-window-body">
+              <ul class="sc-list" data-demo="fab-list">
+                <li><span>#A-20940</span><span>待出貨</span></li>
+                <li><span>#A-20935</span><span>待出貨</span></li>
+                <li><span>#A-20931</span><span>已出貨</span></li>
+              </ul>
+            </div>
+            <button class="dt-fab" type="button" data-position="end" data-contained aria-label="新增訂單" data-demo="fab-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="fab-extended">
+        <header class="sc-cell-head"><h3>延伸 FAB</h3><span>Extended FAB</span></header>
+        <div class="sc-demo">
+          <div class="sc-window sc-window-short">
+            <div class="sc-scroll" id="sc-week-orders" tabindex="0" role="region" aria-label="本週訂單">
+              <ul class="sc-list">
+                <li><span>#A-20951 帆布托特包</span><span>NT$ 890</span></li>
+                <li><span>#A-20950 陶瓷杯 Set</span><span>NT$ 1,280</span></li>
+                <li><span>#A-20949 亞麻桌巾</span><span>NT$ 1,450</span></li>
+                <li><span>#A-20948 木製托盤</span><span>NT$ 620</span></li>
+                <li><span>#A-20947 手工皂禮盒</span><span>NT$ 980</span></li>
+                <li><span>#A-20946 黃銅書籤</span><span>NT$ 350</span></li>
+                <li><span>#A-20945 藍染手帕</span><span>NT$ 420</span></li>
+                <li><span>#A-20944 竹編收納籃</span><span>NT$ 760</span></li>
+                <li><span>#A-20943 琺瑯水壺</span><span>NT$ 1,690</span></li>
+                <li><span>#A-20942 麻布圍裙</span><span>NT$ 890</span></li>
+              </ul>
+            </div>
+            <button class="dt-fab" data-extended data-collapse-on-scroll data-scroll-target="#sc-week-orders" type="button" data-position="end" data-contained><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span class="dt-fab-label">建立訂單</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="fab-menu">
+        <header class="sc-cell-head"><h3>FAB 選單</h3><span>FAB menu</span></header>
+        <div class="sc-demo">
+          <div class="sc-window">
+            <div class="sc-window-body">
+              <p class="sc-status" aria-live="polite" data-demo="fab-menu-status">最近動作：無</p>
+            </div>
+            <div class="dt-fab-menu" data-position="end" data-contained>
+              <div class="dt-fab-menu-list" aria-label="快速新增">
+                <button class="dt-fab-menu-item" type="button" data-value="member"><span class="dt-fab-menu-label">邀請成員</span><span class="dt-fab-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><path d="M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 8v6M16 11h6"/></svg></span></button>
+                <button class="dt-fab-menu-item" type="button" data-value="order"><span class="dt-fab-menu-label">新增訂單</span><span class="dt-fab-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span></button>
+                <button class="dt-fab-menu-item" type="button" data-value="product"><span class="dt-fab-menu-label">新增商品</span><span class="dt-fab-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span></button>
+              </div>
+              <button class="dt-fab" type="button" aria-label="快速新增"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="copy-button">
+        <header class="sc-cell-head"><h3>複製按鈕</h3><span>Copy button</span></header>
+        <div class="sc-demo">
+          <div class="sc-copy-row">
+            <code class="sc-code" id="sc-share-url">https://dt.tw/s/9fK2x</code>
+            <button class="dt-button dt-copy-button" data-variant="outline" data-size="sm" type="button" data-copy-target="#sc-share-url">複製連結</button>
+          </div>
+          <div class="sc-copy-row">
+            <span class="sc-code">訂單 #A-20931</span>
+            <button class="dt-icon-button dt-copy-button" data-size="sm" type="button" aria-label="複製訂單編號" data-copy-text="A-20931"></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="link">
+        <header class="sc-cell-head"><h3>連結</h3><span>Link</span></header>
+        <div class="sc-demo">
+          <p class="sc-text">出貨前可在<a class="dt-link" href="#rules">出貨規則</a>查看包裝方式與可寄送地區。</p>
+          <div class="sc-stack">
+            <a class="dt-link" data-variant="standalone" href="#orders">查看全部訂單<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="dt-link" data-variant="standalone" href="#tracking" target="_blank" rel="noopener">物流追蹤<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg><span class="dt-link-sr">（另開新視窗）</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="toolbar" data-span="2">
+        <header class="sc-cell-head"><h3>工具列</h3><span>Toolbar</span></header>
+        <div class="sc-demo">
+          <div class="dt-toolbar" aria-label="商品說明格式">
+            <div class="dt-toolbar-group" role="group" aria-label="文字樣式">
+              <button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="粗體" data-format="bold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button>
+              <button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="斜體" data-format="italic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14 5l-4 14"/></svg></button>
+              <button class="dt-toggle-button" data-icon-only type="button" aria-pressed="false" aria-label="底線" data-format="underline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></svg></button>
+            </div>
+            <span class="dt-toolbar-divider"></span>
+            <div class="dt-toolbar-group" role="radiogroup" aria-label="對齊">
+              <button class="dt-toggle-button" data-icon-only type="button" aria-checked="true" aria-label="靠左" data-align="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+              <button class="dt-toggle-button" data-icon-only type="button" aria-checked="false" aria-label="置中" data-align="center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+              <button class="dt-toggle-button" data-icon-only type="button" aria-checked="false" aria-label="靠右" data-align="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+            </div>
+            <span class="dt-toolbar-divider"></span>
+            <button class="dt-icon-button" type="button" aria-label="插入連結"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
+            <span class="dt-toolbar-spacer"></span>
+            <button class="dt-icon-button" type="button" aria-label="更多格式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h1M11.5 12h1M17.5 12h1"/></svg></button>
+          </div>
+          <p class="sc-preview" data-demo="preview">手工染製的亞麻桌巾，每一條的紋路都不一樣。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── 表單與選取 ───────── -->
+  <section class="sc-section" data-category="form" aria-labelledby="h-form">
+    <h2 id="h-form">表單與選取</h2>
+    <div class="sc-grid">
+      <article class="sc-cell" data-scene="field">
+        <header class="sc-cell-head"><h3>文字欄位</h3><span>Text field</span></header>
+        <div class="sc-demo">
+          <div class="dt-field" data-demo="name">
+            <label class="dt-field-label" for="f-name">專案名稱</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="f-name" type="text" maxlength="24" autocomplete="off">
+              <button class="dt-field-clear" type="button" aria-label="清除專案名稱"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">顯示在分享連結的標題</span><span class="dt-field-count" aria-live="polite"></span></div>
+          </div>
+          <div class="dt-field" data-demo="email">
+            <label class="dt-field-label" for="f-email">聯絡信箱</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="f-email" type="email" autocomplete="off" inputmode="email">
+              <span class="dt-field-affix">@</span>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">訂單通知會寄到這裡</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="checkbox">
+        <header class="sc-cell-head"><h3>核取方塊</h3><span>Checkbox</span></header>
+        <div class="sc-demo">
+          <fieldset class="dt-checkbox-group">
+            <legend>匯出欄位</legend>
+            <label class="dt-checkbox">
+              <input class="dt-checkbox-input" type="checkbox" data-controls="export-cols">
+              <span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span>
+              <span class="dt-checkbox-text">全部欄位</span>
+            </label>
+            <div class="dt-checkbox-group">
+              <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="export-cols" value="id"><span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span><span class="dt-checkbox-text">訂單編號</span></label>
+              <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="export-cols" value="name"><span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span><span class="dt-checkbox-text">收件人</span></label>
+              <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" name="export-cols" value="amount"><span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span><span class="dt-checkbox-text">金額 NT$</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="radio">
+        <header class="sc-cell-head"><h3>單選清單</h3><span>Radio list</span></header>
+        <div class="sc-demo">
+          <fieldset class="dt-radio-group" data-variant="list">
+            <legend>配送方式</legend>
+            <label class="dt-radio"><input class="dt-radio-input" type="radio" name="ship" value="home" checked><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text"><span>宅配到府</span><span class="dt-radio-desc">2–3 個工作天</span></span><span class="dt-radio-meta">NT$ 120</span></label>
+            <label class="dt-radio"><input class="dt-radio-input" type="radio" name="ship" value="cvs"><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text"><span>超商取貨</span><span class="dt-radio-desc">7-ELEVEN・全家</span></span><span class="dt-radio-meta">NT$ 60</span></label>
+            <label class="dt-radio"><input class="dt-radio-input" type="radio" name="ship" value="store"><span class="dt-radio-mark" aria-hidden="true"></span><span class="dt-radio-text"><span>門市自取</span><span class="dt-radio-desc">迪化街門市</span></span><span class="dt-radio-meta">免運</span></label>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="switch">
+        <header class="sc-cell-head"><h3>開關</h3><span>Switch</span></header>
+        <div class="sc-demo">
+          <div class="sc-stack">
+            <label class="dt-switch" data-label="start"><input class="dt-switch-input" type="checkbox" role="switch" checked><span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span><span class="dt-switch-text"><span>自動同步 Auto-sync</span><span class="dt-switch-desc">每 15 分鐘同步庫存</span></span></label>
+            <label class="dt-switch" data-label="start"><input class="dt-switch-input" type="checkbox" role="switch"><span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span><span class="dt-switch-text"><span>深夜勿擾</span><span class="dt-switch-desc">22:00–07:00 不推播</span></span></label>
+            <label class="dt-switch" data-label="start"><input class="dt-switch-input" type="checkbox" role="switch" checked disabled><span class="dt-switch-track" aria-hidden="true"><span class="dt-switch-thumb"></span></span><span class="dt-switch-text"><span>雙重驗證</span><span class="dt-switch-desc">由管理員鎖定</span></span></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="select">
+        <header class="sc-cell-head"><h3>下拉選單</h3><span>Select</span></header>
+        <div class="sc-demo">
+          <div class="dt-select">
+            <label class="dt-select-label" for="s-store">取貨門市</label>
+            <div class="dt-select-control">
+              <select class="dt-select-native" id="s-store">
+                <optgroup label="台北">
+                  <option value="dihua" data-desc="至 21:00">迪化街</option>
+                  <option value="chifeng" data-desc="至 22:00">赤峰街</option>
+                </optgroup>
+                <optgroup label="中南部">
+                  <option value="taichung" data-desc="至 20:00">台中・審計新村</option>
+                  <option value="tainan" data-desc="至 21:30">台南・正興街</option>
+                  <option value="kaohsiung" data-desc="週一公休" disabled>高雄・駁二</option>
+                </optgroup>
+              </select>
+              <svg class="dt-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <p class="dt-select-help">取貨時請出示訂單 QR code</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="textarea">
+        <header class="sc-cell-head"><h3>多行文字</h3><span>Textarea</span></header>
+        <div class="sc-demo">
+          <div class="dt-field">
+            <label class="dt-field-label" for="sc-note">出貨備註</label>
+            <div class="dt-field-control"><textarea class="dt-field-input dt-textarea" id="sc-note" rows="2" maxlength="120" placeholder="例如：請放管理室"></textarea></div>
+            <div class="dt-field-foot"><span class="dt-field-help">會印在出貨單上</span><span class="dt-field-count" aria-live="polite"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="password">
+        <header class="sc-cell-head"><h3>密碼欄位</h3><span>Password</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-password" data-strength>
+            <label class="dt-field-label" for="sc-pw">新密碼</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="sc-pw" type="password" autocomplete="new-password">
+              <button class="dt-password-reveal" type="button"></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">至少 8 個字元，混合大小寫、數字或符號</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="number">
+        <header class="sc-cell-head"><h3>數字加減</h3><span>Number stepper</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-number" data-size="sm">
+            <label class="dt-field-label" for="sc-qty">購買數量</label>
+            <div class="dt-field-control">
+              <button class="dt-number-step" type="button" data-step="-1" aria-label="減少數量"></button>
+              <input class="dt-field-input" id="sc-qty" type="number" min="1" max="10" step="1" value="2" inputmode="numeric">
+              <span class="dt-field-affix">件</span>
+              <button class="dt-number-step" type="button" data-step="1" aria-label="增加數量"></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">每人限購 10 件</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="search">
+        <header class="sc-cell-head"><h3>搜尋框</h3><span>Search</span></header>
+        <div class="sc-demo">
+          <form class="dt-field dt-search" role="search" data-shortcut="/">
+            <label class="dt-field-label" for="sc-q">搜尋商品</label>
+            <div class="dt-field-control">
+              <svg class="dt-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+              <input class="dt-field-input" id="sc-q" type="search" list="sc-q-list" placeholder="商品名稱或編號" enterkeyhint="search">
+              <button class="dt-field-clear" type="button" aria-label="清除搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+              <kbd class="dt-search-kbd" aria-hidden="true">/</kbd>
+            </div>
+            <datalist id="sc-q-list">
+              <option value="帆布托特包" data-desc="12 件"></option>
+              <option value="帆布零錢包" data-desc="4 件"></option>
+              <option value="陶瓷杯 Set" data-desc="8 件"></option>
+              <option value="亞麻桌巾" data-desc="6 件"></option>
+              <option value="麻布圍裙" data-desc="9 件"></option>
+              <option value="藍染手帕" data-desc="15 件"></option>
+              <option value="琺瑯水壺" data-desc="3 件"></option>
+            </datalist>
+          </form>
+          <p class="sc-status" aria-live="polite" data-demo="search-result">按 / 開始搜尋</p>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="combobox">
+        <header class="sc-cell-head"><h3>自動完成</h3><span>Combobox</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-combobox" data-strict>
+            <label class="dt-field-label" for="sc-city">寄件縣市</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="sc-city" name="city" list="sc-city-list" placeholder="輸入或選擇">
+              <button class="dt-combobox-toggle" type="button" aria-label="顯示所有縣市"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">只能選擇清單中的縣市</span></div>
+            <datalist id="sc-city-list">
+              <option value="TPE">台北市</option><option value="NWT">新北市</option><option value="TAO">桃園市</option>
+              <option value="TXG">台中市</option><option value="TNN">台南市</option><option value="KHH">高雄市</option>
+              <option value="KEE">基隆市</option><option value="HSZ">新竹市</option><option value="HUA">花蓮縣</option><option value="TTT">台東縣</option>
+            </datalist>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="tag-input">
+        <header class="sc-cell-head"><h3>標籤多選</h3><span>Tag input</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-tag-input" data-allow-new data-max="5">
+            <label class="dt-field-label" for="sc-tags">商品標籤</label>
+            <div class="dt-field-control">
+              <span class="dt-tag-list">
+                <span class="dt-chip" data-value="handmade"><span class="dt-chip-label">手作</span><button class="dt-chip-remove" type="button"></button></span>
+                <span class="dt-chip" data-value="eco"><span class="dt-chip-label">環保材質</span><button class="dt-chip-remove" type="button"></button></span>
+              </span>
+              <input class="dt-field-input" id="sc-tags" name="tags" list="sc-tag-list" placeholder="輸入後按 Enter">
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">可以新增清單外的標籤</span><span class="dt-tag-count"></span></div>
+            <datalist id="sc-tag-list">
+              <option value="handmade">手作</option><option value="eco">環保材質</option><option value="gift">送禮推薦</option>
+              <option value="summer">夏季限定</option><option value="mit">台灣製造</option><option value="limited">限量</option>
+            </datalist>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="chip">
+        <header class="sc-cell-head"><h3>Chip</h3><span>Filter · input · suggestion</span></header>
+        <div class="sc-demo">
+          <div class="dt-chip-group" role="group" aria-label="篩選商品">
+            <button class="dt-chip" type="button" aria-pressed="true">有庫存</button>
+            <button class="dt-chip" type="button" aria-pressed="false">免運</button>
+            <button class="dt-chip" type="button" aria-pressed="false">新品</button>
+            <button class="dt-chip" type="button" aria-pressed="false">特價</button>
+          </div>
+          <div class="dt-chip-group" role="group" aria-label="建議動作">
+            <button class="dt-chip" data-variant="suggestion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>加上贈品卡</button>
+            <button class="dt-chip" data-variant="suggestion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>改用超商取貨</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="slider">
+        <header class="sc-cell-head"><h3>滑桿</h3><span>Slider</span></header>
+        <div class="sc-demo">
+          <div class="dt-slider">
+            <div class="dt-slider-head"><label class="dt-slider-label" for="sc-budget">單筆預算上限</label><output class="dt-slider-value" for="sc-budget"></output></div>
+            <div class="dt-slider-control"><input class="dt-slider-input" id="sc-budget" type="range" min="0" max="30000" step="1000" value="12000" data-format="currency"></div>
+            <div class="dt-slider-scale" aria-hidden="true"><span>0</span><span>15k</span><span>30k</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="range-slider">
+        <header class="sc-cell-head"><h3>範圍滑桿</h3><span>Range slider</span></header>
+        <div class="sc-demo">
+          <div class="dt-range" role="group" aria-labelledby="sc-price-l" data-min-gap="2">
+            <div class="dt-slider-head"><span class="dt-slider-label" id="sc-price-l">價格區間</span><output class="dt-slider-value"></output></div>
+            <div class="dt-range-control">
+              <input class="dt-range-input" type="range" min="0" max="5000" step="100" value="800" aria-label="最低價格" data-format="currency">
+              <input class="dt-range-input" type="range" min="0" max="5000" step="100" value="3200" aria-label="最高價格" data-format="currency">
+            </div>
+            <div class="dt-slider-scale" aria-hidden="true"><span>0</span><span>2,500</span><span>5,000</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="rating">
+        <header class="sc-cell-head"><h3>星星評分</h3><span>Rating</span></header>
+        <div class="sc-demo">
+          <fieldset class="dt-rating">
+            <legend class="dt-rating-legend">這次購物體驗</legend>
+            <div class="dt-rating-row">
+              <span class="dt-rating-stars">
+                <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="sc-rate" value="1" aria-label="1 星：很差"></label>
+                <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="sc-rate" value="2" aria-label="2 星：不太好"></label>
+                <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="sc-rate" value="3" aria-label="3 星：普通"></label>
+                <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="sc-rate" value="4" aria-label="4 星：很好"></label>
+                <label class="dt-rating-star"><input class="dt-rating-input" type="radio" name="sc-rate" value="5" aria-label="5 星：超棒"></label>
+              </span>
+              <output class="dt-rating-value">尚未評分</output>
+            </div>
+          </fieldset>
+          <div class="dt-rating" data-readonly data-size="sm" style="--_value: 4.6">
+            <div class="dt-rating-row"><span class="dt-rating-stars"></span><span class="dt-rating-value">4.6・1,284 則評價</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="otp">
+        <header class="sc-cell-head"><h3>驗證碼輸入</h3><span>One-time code</span></header>
+        <div class="sc-demo">
+          <div class="dt-otp" data-length="6">
+            <label class="dt-otp-label" for="sc-otp">輸入簡訊驗證碼</label>
+            <div class="dt-otp-control"><input class="dt-otp-input" id="sc-otp" type="text"></div>
+            <p class="dt-otp-help">已傳送到 0912-***-678</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="calendar">
+        <header class="sc-cell-head"><h3>日曆</h3><span>Calendar</span></header>
+        <div class="sc-demo">
+          <div class="dt-calendar" aria-label="出貨日"></div>
+          <p class="sc-status" aria-live="polite" data-demo="calendar-value">尚未選擇日期</p>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="date-picker">
+        <header class="sc-cell-head"><h3>日期選擇器</h3><span>Date picker</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-date-picker">
+            <label class="dt-field-label" for="sc-ship-date">預計出貨日</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="sc-ship-date" type="date" name="ship_date">
+              <button class="dt-picker-toggle" type="button"></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">可直接輸入，例如 2026/12/18</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="date-range">
+        <header class="sc-cell-head"><h3>日期區間選擇器</h3><span>Date range picker</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-date-range">
+            <label class="dt-field-label" for="sc-from">報表期間</label>
+            <div class="dt-field-control">
+              <input class="dt-field-input" id="sc-from" type="date" name="from" aria-label="開始日期">
+              <span class="dt-date-range-sep" aria-hidden="true">–</span>
+              <input class="dt-field-input" type="date" name="to" aria-label="結束日期">
+              <button class="dt-picker-toggle" type="button"></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">按日曆圖示可用快速選項</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="time-picker">
+        <header class="sc-cell-head"><h3>時間選擇器</h3><span>Time picker</span></header>
+        <div class="sc-demo">
+          <div class="dt-field dt-time-picker" data-min="10:00" data-max="19:00" data-step="30" data-booked="12:00 15:30">
+            <label class="dt-field-label" for="sc-pickup">門市取件時間</label>
+            <div class="dt-field-control">
+              <svg class="dt-time-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+              <input class="dt-field-input" id="sc-pickup" type="time" name="pickup" value="14:30">
+              <button class="dt-combobox-toggle" type="button" aria-label="顯示所有時段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </div>
+            <div class="dt-field-foot"><span class="dt-field-help">營業時間 10:00–19:00</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="color-picker">
+        <header class="sc-cell-head"><h3>顏色選擇器</h3><span>Color picker</span></header>
+        <div class="sc-demo">
+          <fieldset class="dt-color">
+            <legend class="dt-color-legend">標籤顏色</legend>
+            <div class="dt-color-swatches">
+              <label class="dt-color-swatch" style="--_swatch: #2B4BFF"><input class="dt-color-input" type="radio" name="sc-color" value="#2B4BFF" aria-label="鈷藍" checked><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" style="--_swatch: #E5391F"><input class="dt-color-input" type="radio" name="sc-color" value="#E5391F" aria-label="朱紅"><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" style="--_swatch: #1F8A55"><input class="dt-color-input" type="radio" name="sc-color" value="#1F8A55" aria-label="森綠"><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" style="--_swatch: #F0A500"><input class="dt-color-input" type="radio" name="sc-color" value="#F0A500" aria-label="琥珀"><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" style="--_swatch: #D12A78"><input class="dt-color-input" type="radio" name="sc-color" value="#D12A78" aria-label="洋紅"><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" style="--_swatch: #3A3A3A"><input class="dt-color-input" type="radio" name="sc-color" value="#3A3A3A" aria-label="石墨"><span class="dt-color-chip"></span></label>
+              <label class="dt-color-swatch" data-custom><input class="dt-color-native" type="color" aria-label="自訂顏色"><span class="dt-color-chip"></span></label>
+            </div>
+            <div class="dt-field dt-color-hex" data-size="sm">
+              <label class="dt-field-label" for="sc-hex">色碼</label>
+              <div class="dt-field-control"><span class="dt-color-preview" aria-hidden="true"></span><span class="dt-field-affix">#</span><input class="dt-field-input" id="sc-hex" type="text" maxlength="7" autocomplete="off" spellcheck="false"></div>
+              <div class="dt-field-foot"><span class="dt-field-help">6 位十六進位</span></div>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="upload">
+        <header class="sc-cell-head"><h3>檔案上傳</h3><span>File upload</span></header>
+        <div class="sc-demo">
+          <div class="dt-upload" data-max-size="10" data-max-files="5">
+            <label class="dt-upload-zone">
+              <input class="dt-upload-input" type="file" multiple accept="image/*,.pdf">
+              <svg class="dt-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v5h14v-5"/></svg>
+              <span class="dt-upload-title">拖曳檔案到這裡，或 <u>選擇檔案</u></span>
+              <span class="dt-upload-hint">JPG、PNG、PDF・單檔 10 MB 以內・最多 5 個</span>
+            </label>
+            <ul class="dt-upload-list"></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="form" data-span="2">
+        <header class="sc-cell-head"><h3>表單欄位組</h3><span>Form field group</span></header>
+        <div class="sc-demo">
+          <form class="dt-form" data-mark-optional>
+            <div class="dt-form-summary" hidden></div>
+            <fieldset class="dt-form-group">
+              <legend class="dt-form-legend">收件資訊</legend>
+              <p class="dt-form-desc">只用來寄送這筆訂單。</p>
+              <div class="dt-form-grid">
+                <div class="dt-field" data-size="sm">
+                  <label class="dt-field-label" for="sc-f-name">收件人</label>
+                  <div class="dt-field-control"><input class="dt-field-input" id="sc-f-name" name="name" required autocomplete="name"></div>
+                  <div class="dt-field-foot"><span class="dt-field-help">與證件相同的姓名</span></div>
+                </div>
+                <div class="dt-field" data-size="sm">
+                  <label class="dt-field-label" for="sc-f-phone">手機</label>
+                  <div class="dt-field-control"><input class="dt-field-input" id="sc-f-phone" name="phone" type="tel" inputmode="numeric" required pattern="09\d{8}" data-error-pattern="手機格式：09 開頭共 10 碼" autocomplete="tel"></div>
+                  <div class="dt-field-foot"><span class="dt-field-help">出貨時會傳簡訊</span></div>
+                </div>
+                <div class="dt-field" data-size="sm" data-span="full">
+                  <label class="dt-field-label" for="sc-f-addr">地址</label>
+                  <div class="dt-field-control"><input class="dt-field-input" id="sc-f-addr" name="address" required autocomplete="street-address"></div>
+                  <div class="dt-field-foot"><span class="dt-field-help">含縣市、區與門牌</span></div>
+                </div>
+                <div class="dt-field" data-size="sm" data-span="full">
+                  <label class="dt-field-label" for="sc-f-mail">電子信箱</label>
+                  <div class="dt-field-control"><input class="dt-field-input" id="sc-f-mail" name="email" type="email" autocomplete="email"></div>
+                  <div class="dt-field-foot"><span class="dt-field-help">寄送電子發票</span></div>
+                </div>
+              </div>
+            </fieldset>
+            <div class="dt-form-actions">
+              <button class="dt-button" type="submit" data-demo="form-submit">確認收件資訊</button>
+              <span class="dt-form-note">送出前可以再修改</span>
+            </div>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── 導覽 ───────── -->
+  <section class="sc-section" data-category="nav" aria-labelledby="h-nav">
+    <h2 id="h-nav">導覽</h2>
+    <div class="sc-grid">
+      <article class="sc-cell" data-scene="tabs" data-span="2">
+        <header class="sc-cell-head"><h3>分頁切換</h3><span>Tabs</span></header>
+        <div class="sc-demo">
+          <div class="dt-tabs">
+            <div class="dt-tabs-list" role="tablist" aria-label="店舖資料">
+              <button class="dt-tab" role="tab" type="button" aria-selected="true" aria-controls="tp-1">總覽</button>
+              <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="tp-2">訂單 <span class="dt-tab-count">128</span></button>
+              <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="tp-3">退貨 <span class="dt-tab-count">3</span></button>
+              <button class="dt-tab" role="tab" type="button" aria-selected="false" aria-controls="tp-4">設定</button>
+            </div>
+            <div class="dt-tabs-panel" role="tabpanel" id="tp-1" tabindex="0"><ul class="sc-list"><li><span>今日訪客</span><span>214</span></li><li><span>轉換率</span><span>3.8%</span></li></ul></div>
+            <div class="dt-tabs-panel" role="tabpanel" id="tp-2" tabindex="0" hidden><ul class="sc-list"><li><span>待出貨</span><span>128 筆</span></li><li><span>最久等待</span><span>高雄・前鎮區 2 天</span></li></ul></div>
+            <div class="dt-tabs-panel" role="tabpanel" id="tp-3" tabindex="0" hidden><ul class="sc-list"><li><span>#A-20931 帆布托特包</span><span>尺寸不合</span></li><li><span>#A-20877 陶瓷杯 Set</span><span>運送破損</span></li></ul></div>
+            <div class="dt-tabs-panel" role="tabpanel" id="tp-4" tabindex="0" hidden><ul class="sc-list"><li><span>通知信箱</span><span>ops@dadaocheng.tw</span></li><li><span>週報寄送</span><span>每週一 09:00</span></li></ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── 容器與浮層 ───────── -->
+  <section class="sc-section" data-category="container" aria-labelledby="h-container">
+    <h2 id="h-container">容器與浮層</h2>
+    <div class="sc-grid">
+      <article class="sc-cell" data-scene="card" data-span="2">
+        <header class="sc-cell-head"><h3>卡片</h3><span>Card</span></header>
+        <div class="sc-demo">
+          <div class="sc-pair">
+            <div class="dt-card">
+              <div class="dt-card-head">
+                <div><p class="dt-card-eyebrow">個人</p><h4 class="dt-card-title" id="plan-a">Starter</h4></div>
+                <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" aria-labelledby="plan-a"><span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span></label>
+              </div>
+              <p class="sc-card-price">NT$ 290 <small>/ 月</small></p>
+              <p class="dt-card-text">3 位成員・10 GB 空間</p>
+            </div>
+            <div class="dt-card">
+              <div class="dt-card-head">
+                <div><p class="dt-card-eyebrow">團隊</p><h4 class="dt-card-title" id="plan-b">Team</h4></div>
+                <label class="dt-checkbox"><input class="dt-checkbox-input" type="checkbox" aria-labelledby="plan-b"><span class="dt-checkbox-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="dt-checkbox-check" d="M5 12.5l4.5 4.5L19 7"/><path class="dt-checkbox-dash" d="M6 12h12"/></svg></span></label>
+              </div>
+              <p class="sc-card-price">NT$ 990 <small>/ 月</small></p>
+              <p class="dt-card-text">15 位成員・100 GB 空間</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="dialog">
+        <header class="sc-cell-head"><h3>對話框</h3><span>Dialog</span></header>
+        <div class="sc-demo">
+          <div class="sc-window">
+            <div class="sc-window-body">
+              <ul class="sc-list">
+                <li><span>秋冬目錄 v3</span><span>42 項</span></li>
+                <li><span>2026 春季選物</span><span>18 項</span></li>
+              </ul>
+              <div><button class="dt-button" data-variant="outline" data-size="sm" type="button" data-dt-open="dlg-delete">刪除目錄…</button></div>
+            </div>
+            <dialog class="dt-dialog" id="dlg-delete" data-contained data-size="sm" aria-labelledby="dlg-delete-title">
+              <div class="dt-dialog-panel">
+                <header class="dt-dialog-head">
+                  <h2 class="dt-dialog-title" id="dlg-delete-title">刪除「秋冬目錄 v3」？</h2>
+                  <button class="dt-dialog-close" type="button" data-dt-close="cancel" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </header>
+                <div class="dt-dialog-body"><p>42 個品項會一起移除，分享連結也會失效。</p></div>
+                <footer class="dt-dialog-actions">
+                  <button class="dt-button" data-variant="ghost" type="button" data-dt-close="cancel">取消</button>
+                  <button class="dt-button" data-variant="danger" type="button" data-dt-close="delete">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13"/></svg>刪除
+                  </button>
+                </footer>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="tooltip">
+        <header class="sc-cell-head"><h3>工具提示</h3><span>Tooltip</span></header>
+        <div class="sc-demo">
+          <div class="sc-row">
+            <button class="dt-button" data-variant="outline" data-size="sm" type="button" aria-describedby="tip-share">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>分享
+            </button>
+            <button class="dt-button" data-variant="outline" data-size="sm" type="button" aria-describedby="tip-export">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5M5 19h14"/></svg>下載
+            </button>
+            <button class="dt-button" data-variant="outline" data-size="sm" type="button" aria-describedby="tip-archive">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4"/></svg>封存
+            </button>
+          </div>
+          <div class="dt-tooltip" role="tooltip" id="tip-share" popover="manual">產生 7 天內有效的連結</div>
+          <div class="dt-tooltip" role="tooltip" id="tip-export" popover="manual">下載 CSV <kbd>Ctrl E</kbd></div>
+          <div class="dt-tooltip" role="tooltip" id="tip-archive" popover="manual">封存後可在「封存區」還原</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── 回饋與狀態 ───────── -->
+  <section class="sc-section" data-category="feedback" aria-labelledby="h-feedback">
+    <h2 id="h-feedback">回饋與狀態</h2>
+    <div class="sc-grid">
+      <article class="sc-cell" data-scene="snackbar">
+        <header class="sc-cell-head"><h3>Snackbar</h3><span>Toast</span></header>
+        <div class="sc-demo">
+          <div class="sc-window">
+            <div class="sc-window-body">
+              <ul class="sc-list">
+                <li><span>#A-20931</span><span>已出貨</span></li>
+                <li><span>#A-20935</span><span>已出貨</span></li>
+                <li><span>#A-20940</span><span>已出貨</span></li>
+              </ul>
+              <div><button class="dt-button" data-variant="outline" data-size="sm" type="button" data-demo="archive">封存 3 筆訂單</button></div>
+            </div>
+            <div class="dt-snackbar-region" data-contained aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sc-cell" data-scene="progress">
+        <header class="sc-cell-head"><h3>線性進度條</h3><span>Progress</span></header>
+        <div class="sc-demo">
+          <div class="dt-progress" data-value="0">
+            <div class="dt-progress-head"><span class="dt-progress-label">上傳商品照片</span><span class="dt-progress-value"></span></div>
+            <div class="dt-progress-track"></div>
+            <p class="dt-progress-help">IMG_2041.jpg 等 4 個檔案・8.4 MB</p>
+          </div>
+          <div class="dt-progress" data-size="sm" data-value="64">
+            <div class="dt-progress-head"><span class="dt-progress-label">本月儲存空間</span><span class="dt-progress-value"></span></div>
+            <div class="dt-progress-track"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+
+<script type="module">
+import * as button from '../components/button/button.js';
+import * as field from '../components/text-field/text-field.js';
+import * as checkbox from '../components/checkbox/checkbox.js';
+import * as select from '../components/select/select.js';
+import * as tabs from '../components/tabs/tabs.js';
+import * as dialog from '../components/dialog/dialog.js';
+import * as tooltip from '../components/tooltip/tooltip.js';
+import * as snackbar from '../components/snackbar/snackbar.js';
+import * as progress from '../components/progress/progress.js';
+import * as toggleButton from '../components/toggle-button/toggle-button.js';
+import * as splitButton from '../components/split-button/split-button.js';
+import * as fab from '../components/fab/fab.js';
+import * as fabMenu from '../components/fab-menu/fab-menu.js';
+import * as copyButton from '../components/copy-button/copy-button.js';
+import * as toolbar from '../components/toolbar/toolbar.js';
+import * as textarea from '../components/textarea/textarea.js';
+import * as password from '../components/password/password.js';
+import * as number from '../components/number/number.js';
+import * as search from '../components/search/search.js';
+import * as combobox from '../components/combobox/combobox.js';
+import * as tagInput from '../components/tag-input/tag-input.js';
+import * as chip from '../components/chip/chip.js';
+import * as slider from '../components/slider/slider.js';
+import * as rangeSlider from '../components/range-slider/range-slider.js';
+import * as rating from '../components/rating/rating.js';
+import * as otp from '../components/otp/otp.js';
+import * as calendar from '../components/calendar/calendar.js';
+import * as datePicker from '../components/date-picker/date-picker.js';
+import * as dateRange from '../components/date-range/date-range.js';
+import * as timePicker from '../components/time-picker/time-picker.js';
+import * as colorPicker from '../components/color-picker/color-picker.js';
+import * as upload from '../components/upload/upload.js';
+import * as form from '../components/form/form.js';
+
+for (const m of [copyButton, button, field, checkbox, select, tabs, dialog, tooltip, snackbar, progress, toggleButton, splitButton, fab, fabMenu, toolbar, textarea, password, number, search, combobox, chip, tagInput, slider, rangeSlider, rating, otp, calendar, datePicker, dateRange, timePicker, colorPicker, upload, form]) m.upgrade(document);
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const transition = (fn) => {
+  if (!document.startViewTransition || reduce.matches) return fn();
+  const vt = document.startViewTransition(fn);
+  for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) p.catch(() => {});   // a newer transition may skip this one
+};
+
+/* keep focused elements clear of the sticky bar (WCAG 2.4.11) */
+const bar = document.querySelector('.sc-bar');
+new ResizeObserver(() => root.style.scrollPaddingBlockStart = `${bar.offsetHeight + 16}px`).observe(bar);
+
+/* autoplay off when the person prefers reduced motion */
+const autoplaySwitch = document.getElementById('autoplay-switch');
+if (reduce.matches) autoplaySwitch.checked = false;
+
+/* theme */
+const themeSwitch = document.getElementById('theme-switch');
+themeSwitch.checked = matchMedia('(prefers-color-scheme: dark)').matches;
+root.dataset.theme = themeSwitch.checked ? 'dark' : 'light';
+themeSwitch.addEventListener('change', () => transition(() => { root.dataset.theme = themeSwitch.checked ? 'dark' : 'light'; }));
+
+/* accent */
+document.getElementById('accent-select').addEventListener('change', (e) => {
+  transition(() => root.style.setProperty('--accent', e.target.value));
+});
+
+/* category filter: the wall is the tab panel of whichever category tab is selected */
+const wallPanel = document.getElementById('wall-panel');
+const labelPanel = () => wallPanel.setAttribute('aria-labelledby', document.querySelector('.sc-filter [aria-selected="true"]').id);
+labelPanel();
+document.querySelector('.sc-filter').addEventListener('dt-change', labelPanel);
+document.querySelector('.sc-filter').addEventListener('dt-change', (e) => {
+  const f = e.detail.tab.dataset.filter;
+  transition(() => {
+    for (const s of document.querySelectorAll('.sc-section')) s.hidden = f !== 'all' && s.dataset.category !== f;
+  });
+});
+
+/* demo behaviour (what the app would do) */
+document.querySelector('[data-demo="save"]').addEventListener('click', (e) => {
+  const b = button.get(e.currentTarget);
+  b.load();
+  setTimeout(() => b.succeed(), 1400);
+});
+
+const region = document.querySelector('.dt-snackbar-region');
+document.querySelector('[data-demo="archive"]').addEventListener('click', () => {
+  snackbar.show(region, { message: '已封存 3 筆訂單', action: '復原' });
+});
+region.addEventListener('dt-action', () => {
+  snackbar.show(region, { message: '已復原 3 筆訂單', tone: 'success' });
+});
+
+/* ── batch 1 demo behaviour ── */
+const $ = (sel) => document.querySelector(sel);
+const now = () => new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+$('[data-demo="refresh"]').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => b.removeAttribute('aria-busy'), 1400);
+});
+
+let orderIndex = 3;
+const showIndex = () => { $('[data-demo="index"]').textContent = orderIndex; };
+$('[data-demo="prev"]').addEventListener('click', () => { orderIndex = Math.max(1, orderIndex - 1); showIndex(); });
+$('[data-demo="next"]').addEventListener('click', () => { orderIndex = Math.min(12, orderIndex + 1); showIndex(); });
+
+const publishStatus = $('[data-demo="publish-status"]');
+$('[data-demo="publish"]').addEventListener('click', (e) => {
+  const b = button.get(e.currentTarget);
+  b.load();
+  setTimeout(() => { b.succeed(); publishStatus.textContent = `春季選物頁・已發佈 ${now()}`; }, 1000);
+});
+$('.dt-split-button').addEventListener('dt-select', (e) => {
+  const words = { schedule: '已排程：明天 09:00 發佈', draft: `已存成草稿 ${now()}`, notify: `已發佈並通知 312 位訂閱者` };
+  publishStatus.textContent = `春季選物頁・${words[e.detail.value]}`;
+});
+
+const periods = { day: ['今日營收', 'NT$ 6,420'], week: ['本週營收', 'NT$ 48,260'], month: ['本月營收', 'NT$ 186,900'], year: ['今年營收', 'NT$ 2,104,300'] };
+document.querySelector('.dt-segmented').addEventListener('change', (e) => {
+  const [label, value] = periods[e.target.value];
+  $('[data-demo="period-label"]').textContent = label;
+  $('[data-demo="period-value"]').textContent = value;
+});
+
+let orderNo = 20941;
+$('[data-demo="fab-add"]').addEventListener('click', () => {
+  const list = $('[data-demo="fab-list"]');
+  const li = document.createElement('li');
+  li.className = 'sc-new';
+  li.innerHTML = `<span>#A-${orderNo++}</span><span>新訂單</span>`;
+  list.prepend(li);
+  while (list.children.length > 3) list.lastElementChild.remove();
+});
+
+$('.dt-fab-menu').addEventListener('dt-select', (e) => {
+  $('[data-demo="fab-menu-status"]').textContent = `最近動作：${e.detail.label} ${now()}`;
+});
+
+/* scripted (autoplay) copies never touch the real clipboard */
+document.addEventListener('dt-copy', (e) => { if (!e.detail.trusted) e.preventDefault(); });
+
+/* demo links stay on the page */
+for (const a of document.querySelectorAll('.sc-cell a.dt-link')) a.addEventListener('click', (e) => e.preventDefault());
+
+const preview = $('[data-demo="preview"]');
+document.querySelector('.dt-toolbar').addEventListener('dt-change', (e) => {
+  const t = e.target;
+  if (t.dataset.format) preview.classList.toggle(`is-${t.dataset.format}`, e.detail.pressed);
+  if (t.dataset.align && e.detail.pressed) preview.style.textAlign = t.dataset.align;
+});
+
+/* ── batch 2 demo behaviour ── */
+const counts = { '帆布托特包': 12, '帆布零錢包': 4, '陶瓷杯 Set': 8, '亞麻桌巾': 6, '麻布圍裙': 9, '藍染手帕': 15, '琺瑯水壺': 3 };
+document.querySelector('.dt-search').addEventListener('dt-search', (e) => {
+  const q = e.detail.query;
+  $('[data-demo="search-result"]').textContent = `「${q}」・${counts[q] ?? 0} 件商品`;
+});
+
+/* ── batch 3 demo behaviour ── */
+const otpEl = document.querySelector('.dt-otp');
+otpEl.addEventListener('dt-complete', (e) => {
+  const api = otp.get(otpEl);
+  setTimeout(() => (e.detail.code === '246810' ? api.success('驗證成功') : api.error('驗證碼不正確，還可以再試 2 次')), 500);
+});
+
+document.querySelector('[data-scene="calendar"] .dt-calendar').addEventListener('dt-change', (e) => {
+  const [y, m, d] = e.detail.value.split('-');
+  $('[data-demo="calendar-value"]').textContent = `出貨日：${y}/${m}/${d}`;
+});
+
+const up = document.querySelector('.dt-upload');
+up.addEventListener('dt-files', (e) => {
+  const api = upload.get(up);
+  e.detail.files.forEach(({ id, file }, i) => {
+    let p = 0;
+    const failAt = /掃描/.test(file.name) ? 60 : Infinity;   // one demo file loses its connection
+    const t = setInterval(() => {
+      p += 8 + Math.random() * 14;
+      if (p >= failAt) { clearInterval(t); api.fail(id, '網路中斷'); return; }
+      if (p >= 100) { clearInterval(t); api.done(id); return; }
+      api.setProgress(id, p);
+    }, 180 + i * 60);
+  });
+});
+up.addEventListener('dt-retry', (e) => {
+  const api = upload.get(up);
+  let p = 0;
+  const t = setInterval(() => { p += 18; if (p >= 100) { clearInterval(t); api.done(e.detail.id); } else api.setProgress(e.detail.id, p); }, 180);
+});
+
+const demoForm = document.querySelector('.dt-form');
+demoForm.addEventListener('dt-submit', () => {
+  const b = button.get($('[data-demo="form-submit"]'));
+  b.load();
+  setTimeout(() => b.succeed(), 900);
+});
+</script>
+<script type="module" src="autoplay.js"></script>
+</body>
+</html>
