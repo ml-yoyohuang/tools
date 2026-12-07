@@ -1,0 +1,11 @@
+{
+  "name": "clay-design-specimen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "check": "node --check components.js && node --check specimen.js && node --check dev-server.mjs && node --check export-preview.mjs",
+    "export": "node export-preview.mjs && node review/build-review.mjs"
+  }
+}

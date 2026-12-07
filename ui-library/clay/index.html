@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f1ed">
+  <meta name="description" content="柔土 Clay Design：以壓縮、凹陷與回彈構成的互動設計標本。">
+  <title>柔土 — Clay Design Specimen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23705bc1' d='M6 12Q10 1 24 5T36 24Q33 39 17 35T6 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./specimen.css">
+  <script type="module" src="./specimen.js"></script>
+</head>
+<body class="cl-root">
+  <a class="cl-skip" href="#specimens">跳至元件標本</a>
+  <header class="cl-header"><div class="cl-bar-inner">
+    <h1 class="cl-brand"><a href="#" aria-label="柔土首頁"><span class="cl-brand-mark" aria-hidden="true"></span>柔土 Clay</a></h1>
+    <nav class="cl-filter" aria-label="篩選元件類別">
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="wall">全部 <span>12</span></button>
+      <button type="button" data-filter="action" aria-pressed="false" aria-controls="wall">動作</button>
+      <button type="button" data-filter="form" aria-pressed="false" aria-controls="wall">表單與選取</button>
+      <button type="button" data-filter="nav" aria-pressed="false" aria-controls="wall">導覽</button>
+      <button type="button" data-filter="container" aria-pressed="false" aria-controls="wall">容器與浮層</button>
+      <button type="button" data-filter="feedback" aria-pressed="false" aria-controls="wall">回饋與狀態</button>
+    </nav>
+    <div class="cl-bar-controls"><button class="cl-playback" id="playback" type="button" aria-pressed="true"><span id="playback-icon" aria-hidden="true"></span><span id="playback-label">暫停展示</span></button><label class="cl-monochrome"><input id="monochrome" type="checkbox">灰階</label></div>
+  </div></header>
+  <main>
+    <section id="specimens" aria-labelledby="specimen-heading">
+      <div class="cl-sr-only"><h2 id="specimen-heading">元件標本</h2><p id="playback-status">錯落播放中 · 接觸元件即可接管</p></div>
+      <div class="cl-wall" id="wall"></div>
+    </section>
+    <section id="application" class="cl-application" aria-labelledby="application-heading">
+      <h2 id="application-heading">產品情境</h2>
+      <form id="booking" class="cl-booking" novalidate></form>
+    </section>
+  </main>
+  <footer class="cl-footer"><label class="cl-monochrome"><input id="reduced-motion" type="checkbox">減少動態（系統設定優先）</label><a href="./review/index.html">前後比較</a><a href="./DESIGN.md">設計法則</a><a href="../1/showcase/index.html">參考基底</a></footer>
+  <div id="dialog-mount"></div>
+  <div class="cl-toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>請啟用 JavaScript 以載入互動標本。設計規範可由上方「設計法則」閱讀。</p></noscript>
+</body>
+</html>

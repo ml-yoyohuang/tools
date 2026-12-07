@@ -1,0 +1,26 @@
+[
+  {
+    "border": "rgb(133, 117, 98)",
+    "height": 50,
+    "outline": "3px",
+    "width": 256
+  },
+  {
+    "border": "rgb(133, 117, 98)",
+    "height": 50,
+    "outline": "2px",
+    "width": 256
+  },
+  {
+    "border": "rgb(154, 59, 52)",
+    "height": 50,
+    "outline": "3px",
+    "width": 256
+  },
+  {
+    "border": "rgb(154, 59, 52)",
+    "height": 50,
+    "outline": "2px",
+    "width": 256
+  }
+]
